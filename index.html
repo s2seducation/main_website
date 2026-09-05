@@ -117,7 +117,7 @@
     <div>
       <div class="tap-wrap">
         <button class="tap-fig" id="tap-fig" aria-label="Tap to see the next question">
-          <img src="images/illustration-the-tap.png" width="330" height="706" alt="A hand-drawn running tap, the water narrowing as it falls">
+          <img id="tap-img" src="images/tap-animated.gif" width="338" height="714" alt="A hand-drawn running tap, the water narrowing as it falls">
         </button>
         <div class="tap-q" aria-live="polite"><p id="tap-text">Ever wondered why water narrows as it falls?</p></div>
       </div>
@@ -487,12 +487,20 @@
     "What if, instead of answering questions, we create a space for learners to…"
   ];
   var final='<strong>Observe · Discuss · Discover · Explore</strong>';
-  var i=0,touched=false,el=document.getElementById('tap-text'),fig=document.getElementById('tap-fig');
+  var i=0,touched=false,el=document.getElementById('tap-text'),fig=document.getElementById('tap-fig'),
+      img=document.getElementById('tap-img');
   function next(){
     if(i>=lines.length-1){return;}
     i++;
     if(i===lines.length-1){el.innerHTML=lines[i]+' '+final;}
     else{el.textContent=lines[i];}
+    /* the upside-down-tap question shows the fountain drawing */
+    if(img){
+      if(i===3){img.src='images/tap-fountain.gif';img.width=460;img.height=580;
+        img.alt='The same tap turned upside down, water arcing up and over like a fountain';}
+      else if(img.src.indexOf('fountain')!==-1){img.src='images/tap-animated.gif';img.width=338;img.height=714;
+        img.alt='A hand-drawn running tap, the water narrowing as it falls';}
+    }
   }
   if(fig){fig.addEventListener('click',function(){touched=true;next();});}
   setTimeout(function(){if(!touched&&i===0){next();}},5000);
