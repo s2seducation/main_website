@@ -8,8 +8,11 @@ and, on watch shelves only, YouTube thumbnail images from `https://i.ytimg.com/v
 ## Exemplar pages - copy these, do not design from scratch
 
 - `offerings/anubhooti-textbooks.html` - the offering page with a PHOTO hero and part 6 present.
-- `offerings/learn2learn.html` - the TYPE hero (tinted band, no photo) and the stacked
-  cumulative tier pattern.
+- `offerings/teachers-mentoring.html` - the TYPE hero (tinted band, no photo) and the stacked
+  cumulative tier pattern (in the Learn2Learn section). Also the merged-group page pattern:
+  one h1, anchored component sections with h3 sub-structure. `offerings/learn2learn.html` is
+  now a redirect stub, as are the other six retired slugs (cpd-workshops, classroom-partnership,
+  teacher-competency-assessment, leadership-visioning, school-culture, impact-tracking).
 - `offerings/math-lab.html` - photo hero, the "we do / the school does" split.
 - `index.html` - root-level header/footer paths, the shared form markup, homepage patterns.
 - `school-partnerships.html` - quote + video band patterns.

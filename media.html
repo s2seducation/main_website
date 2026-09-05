@@ -16,6 +16,17 @@
 .band-editorial .watch-shelf a{color:var(--white)}
 .band-editorial .watch-shelf a:hover{color:var(--white);text-decoration:underline}
 .band-editorial .caption{color:var(--white)}
+/* press / credits / writing lists: one ruled row per item, yellow rule (fill/rule use only) */
+.press-list{list-style:none;padding:0;margin:0 0 var(--s4)}
+.press-item{border-top:2px solid var(--yellow);padding:var(--s3) 0}
+.press-item p{margin:0;max-width:68ch}
+.press-item .eyebrow{margin:0 0 var(--s1)}
+.press-item h3,.press-item h4{margin:0 0 var(--s1);font-size:22px}
+.press-item h3 a,.press-item h4 a{color:var(--brown);text-decoration:none}
+.press-item h3 a:hover,.press-item h4 a:hover{color:var(--green);text-decoration:underline}
+/* playlist links on the blue band */
+.playlist-links{list-style:none;padding:0;margin:0}
+.playlist-links li{margin-bottom:var(--s2);max-width:68ch}
 </style>
 </head>
 <body>
@@ -50,26 +61,209 @@
   </div>
 </section>
 
-<!-- Press coverage: whole section held back until the item list is supplied.
-     Un-comment and fill one row per item: outlet, headline, link, date.
+<!-- Press coverage. Source: Seed2Sapling_Website_Achievements_and_Media_Inventory_September_2026.docx
+     (local, website/ folder). Items are labelled by type per the inventory's editorial rule:
+     independent media is listed separately from institutional and school records.
+     WITHHELD from this page, per the inventory's own architecture recommendation:
+     - founder-history coverage (2011 NoteBook Drive, 2013 IISc newsletter, 2014 TOI Students'
+       Council, Dec 2021 IISc Connect NoteBook Drive story) belongs on the About page.
+     - the Dec 2023 MyArticle Ganitha Mela retrospective is S2S-reported, not independent press,
+       and its 8,000+ visitor figure is not independently audited.
+     - the Mar 2026 MadLabs field-trips page is owned/partner content, for the Madlabs page. -->
 <section class="band band-cream-alt">
   <div class="container">
     <h2 class="brush-h mt0">Press coverage</h2>
+    <p class="measure">Independent reporting and institutional records of our work, each linking to the original.</p>
+
+    <h3>In the press</h3>
+    <ul class="press-list">
+      <li class="press-item">
+        <p class="eyebrow">Times of India &middot; January 2025</p>
+        <h4><a href="https://timesofindia.indiatimes.com/city/bengaluru/relaunched-madlabs-seeks-to-make-science-engaging-in-bengaluru/articleshow/117378754.cms" target="_blank" rel="noopener">Relaunched MadLabs seeks to make science engaging in Bengaluru</a></h4>
+        <p>A report on the Madlabs relaunch, which stated that the centre had welcomed more than one lakh visitors in its first three years.</p>
+      </li>
+      <li class="press-item">
+        <p class="eyebrow">Times of India &middot; December 2023</p>
+        <h4><a href="https://timesofindia.indiatimes.com/city/bengaluru/demystifying-maths-ganitha-mela-2023-a-week-long-mathematics-fair/articleshow/105972991.cms" target="_blank" rel="noopener">Demystifying maths: Ganitha Mela 2023, a week-long mathematics fair</a></h4>
+        <p>Coverage of the five-day public mathematics fair jointly organised by S2S, The Academy Trust and Vishwa Vidyapeeth, with support reported from the Karnataka State Council for Science and Technology.</p>
+      </li>
+      <li class="press-item">
+        <p class="eyebrow">Nature Careers &middot; November 2023</p>
+        <h4><a href="https://www.nature.com/articles/d41586-023-03612-3" target="_blank" rel="noopener">Why these PhD scientists swapped research for secondary-school teaching</a></h4>
+        <p>A Nature Careers feature on scientists who moved into school teaching profiled founder Pankaj Jain and S2S.</p>
+        <!-- Per the inventory: this is a journalism feature, not a peer-reviewed Nature research
+             paper. Do not describe it as a Nature publication. -->
+      </li>
+      <li class="press-item">
+        <p class="eyebrow">Times of India &middot; April 2022</p>
+        <h4><a href="https://timesofindia.indiatimes.com/city/bengaluru/scientists-come-together-to-set-up-park/articleshow/90736410.cms" target="_blank" rel="noopener">Scientists come together to set up park</a></h4>
+        <p>The launch of Madlabs: a 2,000 sq ft self-directed learning park set up in Bengaluru by a multidisciplinary team of scientists, educators and designers.</p>
+      </li>
+      <li class="press-item">
+        <p class="eyebrow">Times of India video &middot; April 2022</p>
+        <h4><a href="https://timesofindia.indiatimes.com/videos/toi-original/bengaluru-scientist-turned-educators-create-one-of-a-kind-theme-park/videoshow/90744620.cms" target="_blank" rel="noopener">Scientist-turned-educators create one-of-a-kind theme park</a></h4>
+        <p>A video feature on the team behind Madlabs.</p>
+        <!-- Link only, do not embed: the inventory flags this asset as subject to the
+             publisher's embed and licensing terms. -->
+      </li>
+      <li class="press-item">
+        <p class="eyebrow">Times of India &middot; February 2022</p>
+        <h4><a href="https://timesofindia.indiatimes.com/india/this-science-day-will-see-new-approach-to-kindle-curiosity-make-science-fun/articleshow/89731380.cms" target="_blank" rel="noopener">This Science Day will see new approach to kindle curiosity, make science fun</a></h4>
+        <p>On Science Week 2022, implemented by the Indian Academy of Sciences and The Academy Trust in collaboration with S2S, with public talks, explorations for students and teacher sessions.</p>
+      </li>
+      <li class="press-item">
+        <p class="eyebrow">The New Indian Express &middot; February 2022</p>
+        <h4><a href="https://www.newindianexpress.com/cities/bengaluru/2022/Feb/22/science-week-will-keep-wonders-alive-for-students-and-teachers-2422245.html" target="_blank" rel="noopener">Science Week will keep wonders alive for students and teachers</a></h4>
+        <p>Independent coverage of Science Week's design and the partnership behind it.</p>
+      </li>
+      <li class="press-item">
+        <p class="eyebrow">Bangalore Mirror &middot; October 2020</p>
+        <h4><a href="https://bangaloremirror.indiatimes.com/bangalore/others/tv-time-is-lesson-time-for-many-now/articleshow/78608780.cms" target="_blank" rel="noopener">TV time is lesson time for many now</a></h4>
+        <p>On S2S's televised science and mathematics lessons under PM eVidya and DIKSHA during the pandemic, focused on observation, questioning and thinking.</p>
+      </li>
+      <li class="press-item">
+        <p class="eyebrow">Bangalore Mirror &middot; May 2020</p>
+        <h4><a href="https://bangaloremirror.indiatimes.com/bangalore/others/young-students-can-discover-joys-of-science-with-iisc-dons/articleshow/75665423.cms" target="_blank" rel="noopener">Young students can discover joys of science with IISc dons</a></h4>
+        <p>On Explore@Home, free online science and mathematics explorations offered by a team of PhD-trained educators from IISc and NUS.</p>
+      </li>
+      <li class="press-item">
+        <p class="eyebrow">CollegeDekho &middot; May 2020</p>
+        <h4><a href="https://www.collegedekho.com/news/iisc-maths-science-interactive-sessions-19514/" target="_blank" rel="noopener">Free interactive maths and science sessions</a></h4>
+        <p>Further coverage of the free pandemic learning sessions.</p>
+      </li>
+    </ul>
+
+    <h3>Institutional and school records</h3>
+    <ul class="press-list">
+      <li class="press-item">
+        <p class="eyebrow">Cambridge School Noida &middot; May 2026</p>
+        <h4><a href="https://noida.cambridgeschool.edu.in/teacher-workshops-and-seminars-2026-2027/" target="_blank" rel="noopener">Dialogue on Learning Math for primary teachers</a></h4>
+        <p>The school's workshop record names the S2S team facilitating Dialogue on Learning Math for its primary mathematics teachers.</p>
+      </li>
+      <li class="press-item">
+        <p class="eyebrow">St Joseph's School, Bengaluru &middot; July 2024</p>
+        <h4><a href="https://sjscbse.edu.in/newsDetail.php?news_id=MjE4" target="_blank" rel="noopener">Hands-on mathematics workshop for teachers</a></h4>
+        <p>The school's record of a workshop facilitated by Pankaj Jain documents its objectives, activities and positive teacher feedback.</p>
+      </li>
+      <li class="press-item">
+        <p class="eyebrow">Vishwa Vidyapeeth &middot; December 2023</p>
+        <h4><a href="https://vishwavidyapeeth.edu.in/ganitha-mela/" target="_blank" rel="noopener">Ganitha Mela 2023</a></h4>
+        <p>The partner school's own event record and description of the mathematics fair.</p>
+      </li>
+      <li class="press-item">
+        <p class="eyebrow">VBUSS symposium proceedings &middot; 2023 &middot; PDF</p>
+        <h4><a href="https://vbuss.org/sites/vbuss.org/files/NEP_2020_Biology_for%20print.pdf" target="_blank" rel="noopener">NEP 2020 and biology textbooks: national symposium proceedings</a></h4>
+        <p>Pankaj Jain served on the Scientific Advisory Committee and presented inquiry-based pedagogy at the 2022 IIT (BHU) symposium; the published proceedings name S2S as a collaborator.</p>
+      </li>
+      <li class="press-item">
+        <p class="eyebrow">IISc Connect &middot; December 2021</p>
+        <h4><a href="https://connect.iisc.ac.in/2021/12/making-learning-fun/" target="_blank" rel="noopener">Making learning fun</a></h4>
+        <p>A long-form IISc story documenting S2S's origins, multi-year school engagement and inquiry-based pedagogy.</p>
+      </li>
+    </ul>
   </div>
 </section>
--->
 
-<!-- Published writing -->
+<!-- Official textbook credits. Source: the same inventory, section 8 / official credits table.
+     The inventory's rule: state the exact credit - development team, reviewer, programme-office
+     contributor or acknowledged contributor. Never 'author' unless the publication says so.
+     The inventory also flags a founder-page correction (Tarun Choubisa is omitted from the
+     current About page); that is an About-page item, not a media-page item.
+     IMAGE SLOT: textbook cover thumbnails - use only if NCERT permission is obtained. -->
 <section class="band band-white">
   <div class="container">
+    <h2 class="brush-h mt0">Official textbook credits</h2>
+    <p class="measure">S2S founders and team members appear in the official credits of national science and mathematics textbooks. Each entry states the exact credit the publication records.</p>
+    <ul class="press-list">
+      <li class="press-item">
+        <p class="eyebrow">NCERT &middot; 2024-26 &middot; PDF</p>
+        <h3><a href="https://ncert.nic.in/textbook/pdf/fecu1ps.pdf" target="_blank" rel="noopener">Curiosity, Science, Grade 6</a></h3>
+        <p>Pankaj Jain and Tarun Choubisa are named in the textbook-development credits, which record their S2S roles.</p>
+      </li>
+      <li class="press-item">
+        <p class="eyebrow">NCERT &middot; 2025-26 &middot; PDF</p>
+        <h3><a href="https://ncert.nic.in/textbook/pdf/gecu1ps.pdf" target="_blank" rel="noopener">Curiosity, Science, Grade 7</a></h3>
+        <p>Tarun Choubisa is named in the textbook-development credits as S2S Director, Pedagogy, and as Senior Consultant in the NSTC Programme Office.</p>
+      </li>
+      <li class="press-item">
+        <p class="eyebrow">NCERT &middot; 2026 &middot; PDF</p>
+        <h3><a href="https://ncert.nic.in/textbook/pdf/iesc1ps.pdf" target="_blank" rel="noopener">Exploration, Science, Grade 9</a></h3>
+        <p>Pankaj Jain is named in the development team, Mrinal Shah on the review panel, and Tarun Choubisa in the NSTC Programme Office.</p>
+      </li>
+      <li class="press-item">
+        <p class="eyebrow">NCERT &middot; 2026 &middot; PDF</p>
+        <h3><a href="https://ncert.nic.in/textbook/pdf/hegp2ps.pdf" target="_blank" rel="noopener">Ganita Prakash, Mathematics, Grade 8 Part II</a></h3>
+        <p>Acknowledges Gowri Satya as a Maths Educator at Seed2Sapling Education.</p>
+      </li>
+      <li class="press-item">
+        <p class="eyebrow">NCERT &middot; 2026 &middot; PDF</p>
+        <h3><a href="https://ncert.nic.in/textbook/pdf/iekv1ps.pdf" target="_blank" rel="noopener">Kaushal Vikas</a></h3>
+        <p>Acknowledges Tarun Choubisa in the NSTC programme-office context.</p>
+      </li>
+      <li class="press-item">
+        <p class="eyebrow">PSSCIVE &middot; 2024 &middot; PDF</p>
+        <h3><a href="https://psscive.ac.in/storage/uploads/documents/1722426187_Kaushal%20Bodh%20Vocational%20Education%20Activity%20Book%20for%20Grade%206.pdf" target="_blank" rel="noopener">Kaushal Bodh, Grade 6</a></h3>
+        <p>Acknowledges Tarun Choubisa in the NSTC programme-office context.</p>
+      </li>
+      <li class="press-item">
+        <p class="eyebrow">PSSCIVE &middot; 2025 &middot; PDF</p>
+        <h3><a href="https://www.psscive.ac.in/storage/uploads/documents/1746442393_gekb1ps_merged_compressed.pdf" target="_blank" rel="noopener">Kaushal Bodh, Grade 7</a></h3>
+        <p>Acknowledges Tarun Choubisa in the NSTC programme-office context.</p>
+      </li>
+      <li class="press-item">
+        <p class="eyebrow">NCERT &middot; 2025-26 &middot; PDF</p>
+        <h3><a href="https://ncert.nic.in/textbook/pdf/gees1ps.pdf" target="_blank" rel="noopener">Exploring Society</a></h3>
+        <p>Acknowledges Tarun Choubisa among the programme-office contributors.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- Published writing. Source: the inventory's founder and team-authored writing table.
+     Withheld here: Mrinal Shah's individual Life of Science reporting pieces (2018-20, eight
+     articles) - the author-archive link below covers them without swamping the list. -->
+<section class="band band-cream">
+  <div class="container">
     <h2 class="brush-h mt0">Published writing</h2>
-    <p class="measure mb0">Our team writes in <em>I Wonder</em> and <em>At Right Angles</em>, published by Azim Premji University.</p>
-    <!-- ARTICLE LINKS: to be supplied -->
+    <p class="measure">Our team writes in <em>I Wonder</em> and <em>At Right Angles</em>, published by Azim Premji University, and has published classroom narratives, science-communication articles and mathematics explorations through Sawaliram, The Life of Science and the Times of India.</p>
+    <ul class="press-list">
+      <li class="press-item">
+        <p class="eyebrow">At Right Angles, Azim Premji University &middot; 2022 &middot; PDF</p>
+        <h3><a href="https://publications.azimpremjiuniversity.edu.in/3357/1/04%20MATHS%20FROM%20SIMPLE%20GRIDS_CLASSROOM.pdf" target="_blank" rel="noopener">Maths from Simple Grids</a></h3>
+        <p>By Gowri Satya, Ashwin Guha, Shravan S K and Shivkumar: a classroom mathematics resource, with a published addendum of further examples and extensions.</p>
+        <p><a class="arrow-link" href="https://publications.azimpremjiuniversity.edu.in/3344/" target="_blank" rel="noopener">Read the addendum</a></p>
+      </li>
+      <li class="press-item">
+        <p class="eyebrow">Times of India Voices &middot; February 2022</p>
+        <h3><a href="https://timesofindia.indiatimes.com/blogs/voices/lets-swim-but-wait-no-swimming/" target="_blank" rel="noopener">Let's swim, but wait, no swimming</a></h3>
+        <p>An education essay by Pankaj Jain on curiosity, questioning and learning.</p>
+      </li>
+      <li class="press-item">
+        <p class="eyebrow">Sawaliram &middot; June 2021</p>
+        <h3><a href="https://sawaliram.org/article/outings-and-musings-121" target="_blank" rel="noopener">Outings and musings</a></h3>
+        <p>Mrinal Shah's classroom nature-walk reflection on inquiry in school science.</p>
+      </li>
+      <li class="press-item">
+        <p class="eyebrow">Azim Premji University &middot; 2021</p>
+        <h3><a href="https://azimpremjiuniversity.edu.in/revelling-in-our-soundscape" target="_blank" rel="noopener">Revelling in our soundscape</a></h3>
+        <p>Mrinal Shah's hands-on classroom exploration of sound.</p>
+      </li>
+      <li class="press-item">
+        <p class="eyebrow">Azim Premji University &middot; 2021</p>
+        <h3><a href="https://publications.azimpremjiuniversity.edu.in/2849/" target="_blank" rel="noopener">And they took a deep breath!</a></h3>
+        <p>Mrinal Shah's classroom resource and reflection on breathing and respiration.</p>
+      </li>
+      <li class="press-item">
+        <p class="eyebrow">The Life of Science &middot; 2018-20</p>
+        <h3><a href="https://thelifeofscience.com/author/mrinal-shah/" target="_blank" rel="noopener">Author archive: Mrinal Shah</a></h3>
+        <p>Reporting, interviews and explainers on scientists' work, women in science and public understanding of research.</p>
+      </li>
+    </ul>
   </div>
 </section>
 
 <!-- Events and talks -->
-<section class="band band-cream">
+<section class="band band-cream-alt">
   <div class="container">
     <h2 class="brush-h mt0">Events and talks</h2>
     <!-- The event "Rethinking Assessment Through a Competency Lens (15th May 2026)" is still
@@ -122,6 +316,14 @@
         <a href="https://www.youtube.com/watch?v=cI_tVxexspk"><img src="https://i.ytimg.com/vi/cI_tVxexspk/hqdefault.jpg" width="480" height="360" alt="" loading="lazy"><span>Small Actions, Big Shifts: A Round Table</span></a>
       </li>
     </ul>
+    <!-- Video archives: the inventory's public playlist library. -->
+    <h3>Video archives</h3>
+    <ul class="playlist-links">
+      <li><a class="arrow-link" href="https://www.youtube.com/playlist?list=PLew1fMNqV_pV5ttdfJxrfL9TXMFCwqmbr" target="_blank" rel="noopener">Explore@Home playlist</a><br>Free online explorations launched during the pandemic, retained as a public archive.</li>
+      <li><a class="arrow-link" href="https://www.youtube.com/playlist?list=PLew1fMNqV_pV6Kl86X3aH8DIKPeF3MJ80" target="_blank" rel="noopener">Science Week 2022 playlist</a><br>All the talks and explorations from the week, including the seven above.</li>
+      <li><a class="arrow-link" href="https://www.youtube.com/playlist?list=PLew1fMNqV_pXeIPYantoR4IyZ3UP1QPic" target="_blank" rel="noopener">Science for Teachers playlist</a><br>Teacher sessions and education conversations.</li>
+      <li><a class="arrow-link" href="https://www.youtube.com/playlist?list=PLew1fMNqV_pXV6mjJ2J3Qa9-_g8WBXqpP" target="_blank" rel="noopener">Education and NEP playlist</a><br>Public conversations on education and the National Education Policy.</li>
+    </ul>
   </div>
 </section>
 
@@ -150,10 +352,10 @@
       <div class="fcol">
         <h4>Teachers' mentoring</h4>
         <ul>
-          <li><a href="offerings/learn2learn.html">Learn2Learn</a></li>
-          <li><a href="offerings/teacher-competency-assessment.html">Teacher competency assessment</a></li>
-          <li><a href="offerings/cpd-workshops.html">Dialogue on Learning workshops</a></li>
-          <li><a href="offerings/classroom-partnership.html">Classroom partnership</a></li>
+          <li><a href="offerings/teachers-mentoring.html">Learn2Learn and teacher mentoring</a></li>
+          <li><a href="offerings/teachers-mentoring.html#cpd-workshops">Dialogue on Learning workshops</a></li>
+          <li><a href="offerings/teachers-mentoring.html#in-classroom">In-Classroom Learning and Reflection</a></li>
+          <li><a href="offerings/teachers-mentoring.html#competency-assessment">Teachers' PCK competency assessment</a></li>
         </ul>
         <h4>Assessment</h4>
         <ul>
@@ -190,10 +392,10 @@
       <div class="fcol">
         <h4>Leadership</h4>
         <ul>
-          <li><a href="offerings/leadership-visioning.html">Visioning and goal setting</a></li>
-          <li><a href="offerings/school-culture.html">School culture</a></li>
-          <li><a href="offerings/school-culture.html#parent-orientation">Parent orientation</a></li>
-          <li><a href="offerings/impact-tracking.html">Impact tracking and review</a></li>
+          <li><a href="offerings/leadership.html#visioning">Visioning and goal setting</a></li>
+          <li><a href="offerings/leadership.html#culture">Mistake-friendly enabling culture</a></li>
+          <li><a href="offerings/leadership.html#impact">Impact tracking and review</a></li>
+          <li><a href="offerings/parent-engagement.html">Parent engagement</a></li>
           <li><a href="offerings/teacher-recruitment.html">Teacher recruitment and onboarding</a></li>
         </ul>
         <h4>About S2S</h4>

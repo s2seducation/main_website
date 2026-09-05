@@ -41,19 +41,59 @@
   padding:30px 34px}
 .tap-q p{font-size:19px;margin:0;color:var(--brown)}
 .tap-hint{font-size:15px;color:var(--brown);text-align:center;margin-top:var(--s1)}
-.stat-strip{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--s2) var(--s3);
-  font-size:19px;font-weight:500;margin:0;text-align:center}
-.stat-strip .dot{color:var(--yellow)}
-@media(max-width:699px){.stat-strip .dot{display:none}.stat-strip{flex-direction:column;gap:6px}}
+@media (prefers-reduced-motion: no-preference){
+  .tap-q p,.tap-fig img{transition:opacity .3s ease}
+  .tap-fading .tap-q p,.tap-fading .tap-fig img{opacity:0}
+}
+/* proof numbers: light ground, big Marcellus numerals, brush underline */
+.band-proof-lite{background:var(--tint-curriculum);padding:var(--s5) 0;text-align:center}
+.proof-row{display:grid;gap:var(--s4);grid-template-columns:1fr;list-style:none;padding:0;margin:0}
+@media(min-width:700px){.proof-row{grid-template-columns:repeat(3,1fr);align-items:end}}
+.proof-row li{margin:0}
+.proof-num{display:inline-block;font-family:var(--font-head);font-size:clamp(46px,6vw,64px);
+  line-height:1.1;color:var(--brown);
+  background:url(images/illustration-brush-underline.png) no-repeat center bottom;
+  background-size:100% 12px;padding-bottom:14px}
+.proof-num-words{font-size:clamp(23px,2.6vw,29px);padding-top:14px}
+.proof-lbl{display:block;font-size:18px;font-weight:500;color:var(--brown);margin-top:8px}
+.proof-pre{display:block;font-size:18px;font-weight:500;color:var(--brown);margin-bottom:6px}
+/* quote blocks: soft tint ground, hand-drawn quote mark, brown attribution */
+.qblock{border-radius:var(--radius-card);padding:var(--s4) var(--s4) var(--s3)}
+.qblock blockquote{margin:0}
+.qblock .qmark{width:44px;height:auto;display:block;margin:0 0 var(--s2)}
+.qblock footer{font-size:16px;color:var(--brown);margin-top:var(--s2)}
+.qblock p:last-of-type{margin-bottom:0}
+.quote-snehal{max-width:760px;margin:var(--s5) 0}
 .quote-feature{max-width:900px;margin:0 auto var(--s3)}
 .quote-pair{display:grid;gap:var(--s3)}
 @media(min-width:700px){.quote-pair{grid-template-columns:1fr 1fr}}
-.logo-wall{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3);align-items:center;
+/* ebook download block */
+.ebook-block{display:grid;gap:var(--s4);align-items:center;background:var(--white);
+  border-radius:var(--radius-card);box-shadow:var(--shadow);padding:var(--s4);max-width:820px;
+  margin-top:var(--s5)}
+@media(min-width:700px){.ebook-block{grid-template-columns:200px 1fr}}
+.ebook-cover{width:200px;max-width:100%;aspect-ratio:3/4;background:var(--green);border-radius:6px;
+  color:var(--cream);display:flex;flex-direction:column;justify-content:center;gap:14px;
+  padding:20px 18px;margin:0 auto}
+.ebook-cover .ttl{font-family:var(--font-head);font-size:22px;line-height:1.25;display:block}
+.ebook-cover .rule{display:block;width:44%;height:4px;background:var(--yellow);border-radius:2px}
+.ebook-cover .pub{font-size:13px;letter-spacing:.08em;text-transform:uppercase;display:block}
+.ebook-copy h3{margin-top:0}
+/* logo wall with partner names */
+.logo-wall{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--s4) var(--s2);
   list-style:none;padding:0;margin:0 0 var(--s4)}
-@media(min-width:700px){.logo-wall{grid-template-columns:repeat(6,1fr)}}
-.logo-wall li{display:flex;justify-content:center}
-.logo-wall img{height:52px;width:auto;max-width:100%;object-fit:contain}
+@media(min-width:700px){.logo-wall{grid-template-columns:repeat(5,1fr);gap:var(--s4) var(--s3)}}
+.logo-wall li{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;margin:0}
+.logo-tile{height:68px;display:flex;align-items:center;justify-content:center}
+.logo-wall img{max-height:68px;width:auto;max-width:150px;object-fit:contain}
+.logo-name{font-size:14px;line-height:1.3;color:var(--brown);max-width:180px}
+.logo-nameonly{font-family:var(--font-head);font-size:17px;line-height:1.25;color:var(--brown);
+  background:var(--cream-alt);border-radius:var(--radius-card);padding:10px 14px;
+  display:flex;align-items:center;justify-content:center;height:68px}
 .map-india{max-width:420px;margin:var(--s4) auto 0}
+.founder-ph{width:100%;aspect-ratio:3/4;border-radius:var(--radius-card);background:var(--cream-alt);
+  display:flex;align-items:center;justify-content:center;font-family:var(--font-head);
+  font-size:56px;color:var(--green)}
 .founder-row{display:grid;gap:var(--s4);grid-template-columns:1fr;max-width:760px;margin:var(--s4) 0}
 @media(min-width:700px){.founder-row{grid-template-columns:repeat(3,1fr)}}
 .founder-row img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:var(--radius-card)}
@@ -126,14 +166,24 @@
   </div>
 </section>
 
-<!-- Proof band: the numbers, once per site -->
-<section class="band-proof" style="padding:24px 0">
+<!-- Proof band: the numbers, once per site. Light ground, count-up on scroll-into-view
+     (numbers are correct in the markup, so they are right with JS off). -->
+<section class="band-proof-lite">
   <div class="container">
-    <p class="stat-strip">
-      <span>50+ schools</span><span class="dot">&#183;</span>
-      <span>95%+ renew every year</span><span class="dot">&#183;</span>
-      <span>Founded by researchers from IISc Bangalore and NUS Singapore</span>
-    </p>
+    <ul class="proof-row">
+      <li>
+        <span class="proof-num" data-count="50" data-suffix="+">50+</span>
+        <span class="proof-lbl">schools</span>
+      </li>
+      <li>
+        <span class="proof-num" data-count="95" data-suffix="%+">95%+</span>
+        <span class="proof-lbl">renew every year</span>
+      </li>
+      <li>
+        <span class="proof-pre">Founded by researchers from</span>
+        <span class="proof-num proof-num-words">IISc Bangalore and NUS Singapore</span>
+      </li>
+    </ul>
   </div>
 </section>
 
@@ -148,20 +198,34 @@
         <p class="measure"><strong>That single question changed the energy of the class.</strong></p>
       </div>
       <figure>
-        <!-- IMAGE SLOT: children peeping behind the blackboard - awaiting file -->
-        <img class="img-round" src="images/photo-children-investigating-water.jpg" width="813" height="1077" alt="Children gathered around a water investigation in class" loading="lazy">
+        <!-- The photo from the Science compendium page 6: children peeping behind the
+             blackboard to find where the water went (same classroom as the story). -->
+        <img class="img-round" src="images/photo-children-peeping-blackboard.jpg" width="964" height="501" alt="Children crowding at the blackboard, peeping behind it to find where the water went" loading="lazy">
       </figure>
     </div>
 
-    <blockquote class="quote">
-      <p>"Earlier, I believed my role was to explain concepts clearly. Now, I begin with a story or puzzle that sparks curiosity and let children explore. I have shifted from being the giver of knowledge to being a co-explorer. The classroom is no longer quiet note-taking but buzzing questions, lively debates, and small discoveries."</p>
-      <footer><strong>Snehal Bhumkar</strong>, Kaveri Group of Schools, Pune</footer>
-    </blockquote>
+    <div class="qblock tint-spaces-bg quote-snehal">
+      <svg class="qmark" viewBox="0 0 84 66" aria-hidden="true" focusable="false">
+        <path fill="var(--green)" d="M35.6 9.2 C27.8 11.5 20.9 16.8 16.4 23.9 C11.7 31.2 9.9 40.3 12.6 48.1 C15 55 21.3 59.4 28.1 58.6 C34.7 57.8 39.6 52 39.3 45.3 C39 38.6 33.9 33.2 27.3 32.6 C25.9 32.5 24.5 32.6 23.2 33 C24.9 26.4 29.6 20.6 36.2 17.1 C38.1 16.1 39 13.8 38.2 11.8 Z"/>
+        <path fill="var(--green)" d="M73.4 10.1 C65.8 12.6 59.2 17.7 54.6 24.6 C49.8 31.8 47.7 41 50.2 48.7 C52.4 55.7 58.6 60.2 65.5 59.5 C72.1 58.8 77.2 53.1 77 46.4 C76.8 39.7 71.9 34.2 65.3 33.4 C63.8 33.2 62.3 33.3 60.9 33.7 C62.8 27.2 67.7 21.5 74.2 18.2 C76.1 17.2 77.1 15 76.4 13 Z"/>
+      </svg>
+      <blockquote>
+        <p>"Earlier, I believed my role was to explain concepts clearly. Now, I begin with a story or puzzle that sparks curiosity and let children explore. I have shifted from being the giver of knowledge to being a co-explorer. The classroom is no longer quiet note-taking but buzzing questions, lively debates, and small discoveries."</p>
+        <footer><strong>Snehal Bhumkar</strong>, Kaveri Group of Schools, Pune</footer>
+      </blockquote>
+    </div>
 
-    <div class="card card-green" style="max-width:640px">
-      <h3>[PLACEHOLDER] Ten questions that changed a classroom</h3>
-      <p>A short ebook of real classroom moments from our partner schools, and what the teacher did next. Free.</p>
-      <p class="mb0"><a class="btn btn-primary" href="#">Download the ebook</a></p><!-- [PLACEHOLDER] same form as section 12, hidden source=ebook -->
+    <div class="ebook-block">
+      <div class="ebook-cover" aria-hidden="true">
+        <span class="ttl">Learning Division the Anubhooti Way</span>
+        <span class="rule"></span>
+        <span class="pub">Seed2Sapling Education</span>
+      </div>
+      <div class="ebook-copy">
+        <h3>Learning Division the Anubhooti Way</h3><!-- was "[PLACEHOLDER] Ten questions that changed a classroom"; the built ebook's real title now shown -->
+        <p>A short ebook of real classroom moments from our partner schools, and what the teacher did next. Free.</p>
+        <p class="mb0"><a class="btn btn-primary" href="#">Download the ebook</a></p><!-- [PLACEHOLDER] same form as section 12, hidden source=ebook -->
+      </div>
     </div>
   </div>
 </section>
@@ -170,23 +234,38 @@
 <section class="band band-cream">
   <div class="container">
     <h2 class="brush-h mt0">What partner schools say</h2>
-    <div class="card card-lilac quote-feature">
-      <blockquote style="margin:0">
-        <p>"I can vouch for the immense changes that this team has brought, with their willingness to challenge traditional teaching and learning methods and in the process have empowered both the teachers and the students. The technique of creating curiosity, questioning previously held beliefs and testing the accuracy of established truths through exciting but rigorous procedures has propelled both the teachers and students on a path of discovery."</p>
-        <footer class="caption"><strong>Anita Manoj</strong>, Principal, Vidyaniketan School, Hebbal, Bangalore</footer>
-      </blockquote>
+    <!-- Tried all three quotes side by side (client's question): Anita's quote is 66 words
+         against Anushree's 15, so the row renders one tall column and two half-empty ones.
+         Kept the featured-plus-pair arrangement instead. -->
+    <div class="qblock tint-curriculum-bg quote-feature">
+        <svg class="qmark" viewBox="0 0 84 66" aria-hidden="true" focusable="false">
+          <path fill="var(--green)" d="M35.6 9.2 C27.8 11.5 20.9 16.8 16.4 23.9 C11.7 31.2 9.9 40.3 12.6 48.1 C15 55 21.3 59.4 28.1 58.6 C34.7 57.8 39.6 52 39.3 45.3 C39 38.6 33.9 33.2 27.3 32.6 C25.9 32.5 24.5 32.6 23.2 33 C24.9 26.4 29.6 20.6 36.2 17.1 C38.1 16.1 39 13.8 38.2 11.8 Z"/>
+          <path fill="var(--green)" d="M73.4 10.1 C65.8 12.6 59.2 17.7 54.6 24.6 C49.8 31.8 47.7 41 50.2 48.7 C52.4 55.7 58.6 60.2 65.5 59.5 C72.1 58.8 77.2 53.1 77 46.4 C76.8 39.7 71.9 34.2 65.3 33.4 C63.8 33.2 62.3 33.3 60.9 33.7 C62.8 27.2 67.7 21.5 74.2 18.2 C76.1 17.2 77.1 15 76.4 13 Z"/>
+        </svg>
+        <blockquote>
+          <p>"I can vouch for the immense changes that this team has brought, with their willingness to challenge traditional teaching and learning methods and in the process have empowered both the teachers and the students. The technique of creating curiosity, questioning previously held beliefs and testing the accuracy of established truths through exciting but rigorous procedures has propelled both the teachers and students on a path of discovery."</p>
+          <footer><strong>Anita Manoj</strong>, Principal, Vidyaniketan School, Hebbal, Bangalore</footer>
+        </blockquote>
     </div>
     <div class="quote-pair">
-      <div class="card card-blue">
-        <blockquote style="margin:0">
+      <div class="qblock tint-assessment-bg">
+        <svg class="qmark" viewBox="0 0 84 66" aria-hidden="true" focusable="false">
+          <path fill="var(--green)" d="M35.6 9.2 C27.8 11.5 20.9 16.8 16.4 23.9 C11.7 31.2 9.9 40.3 12.6 48.1 C15 55 21.3 59.4 28.1 58.6 C34.7 57.8 39.6 52 39.3 45.3 C39 38.6 33.9 33.2 27.3 32.6 C25.9 32.5 24.5 32.6 23.2 33 C24.9 26.4 29.6 20.6 36.2 17.1 C38.1 16.1 39 13.8 38.2 11.8 Z"/>
+          <path fill="var(--green)" d="M73.4 10.1 C65.8 12.6 59.2 17.7 54.6 24.6 C49.8 31.8 47.7 41 50.2 48.7 C52.4 55.7 58.6 60.2 65.5 59.5 C72.1 58.8 77.2 53.1 77 46.4 C76.8 39.7 71.9 34.2 65.3 33.4 C63.8 33.2 62.3 33.3 60.9 33.7 C62.8 27.2 67.7 21.5 74.2 18.2 C76.1 17.2 77.1 15 76.4 13 Z"/>
+        </svg>
+        <blockquote>
           <p class="lead">"It equips teachers not just to teach science, but to help students do science."</p>
-          <footer class="caption"><strong>Anushree Gandhi</strong>, AVP Education Leadership, Lodha World School, Mumbai</footer>
+          <footer><strong>Anushree Gandhi</strong>, AVP Education Leadership, Lodha World School, Mumbai</footer>
         </blockquote>
       </div>
-      <div class="card card-pink">
-        <blockquote style="margin:0">
+      <div class="qblock tint-teachers-bg">
+        <svg class="qmark" viewBox="0 0 84 66" aria-hidden="true" focusable="false">
+          <path fill="var(--green)" d="M35.6 9.2 C27.8 11.5 20.9 16.8 16.4 23.9 C11.7 31.2 9.9 40.3 12.6 48.1 C15 55 21.3 59.4 28.1 58.6 C34.7 57.8 39.6 52 39.3 45.3 C39 38.6 33.9 33.2 27.3 32.6 C25.9 32.5 24.5 32.6 23.2 33 C24.9 26.4 29.6 20.6 36.2 17.1 C38.1 16.1 39 13.8 38.2 11.8 Z"/>
+          <path fill="var(--green)" d="M73.4 10.1 C65.8 12.6 59.2 17.7 54.6 24.6 C49.8 31.8 47.7 41 50.2 48.7 C52.4 55.7 58.6 60.2 65.5 59.5 C72.1 58.8 77.2 53.1 77 46.4 C76.8 39.7 71.9 34.2 65.3 33.4 C63.8 33.2 62.3 33.3 60.9 33.7 C62.8 27.2 67.7 21.5 74.2 18.2 C76.1 17.2 77.1 15 76.4 13 Z"/>
+        </svg>
+        <blockquote>
           <p>"What I really like about S2S is that we have the right to be wrong. There is no inhibition. Kids feel free to share even a small observation, because you have taught us to encourage every answer."</p>
-          <footer class="caption"><strong>Anneka</strong>, Middle School Coordinator, Corpus Christi School</footer>
+          <footer><strong>Anneka</strong>, Middle School Coordinator, Corpus Christi School</footer>
         </blockquote>
       </div>
     </div>
@@ -200,40 +279,54 @@
     <h2 class="brush-h mt0">Schools and institutions we work with</h2>
     <p class="lead">50+ schools across India. 95%+ renew, year on year.</p>
 
-    <p class="caption">Schools</p>
+    <h3 class="brush-h">Schools</h3>
+    <!-- Display order: alphabetical for now. The team will send back a preferred order
+         (see website/partner-logo-order.md); reorder the <li> rows to match when it arrives. -->
     <ul class="logo-wall">
-      <li><img src="images/logo-school-delhi-public-school.png" width="215" height="255" alt="Delhi Public School" loading="lazy"></li>
-      <li><img src="images/logo-school-greenwood-high.png" width="496" height="702" alt="Greenwood High" loading="lazy"></li>
-      <li><img src="images/logo-school-inventure-academy.png" width="459" height="166" alt="Inventure Academy" loading="lazy"></li>
-      <li><img src="images/logo-school-kaveri-group-of-institutes.png" width="307" height="221" alt="Kaveri Group of Institutes" loading="lazy"></li>
-      <li><img src="images/logo-school-kunskapsskolan-international-school.png" width="736" height="339" alt="Kunskapsskolan International School" loading="lazy"></li>
-      <li><img src="images/logo-school-legacy-school-bangalore.png" width="681" height="250" alt="Legacy School Bangalore" loading="lazy"></li>
-      <li><img src="images/logo-school-lodha-world-school.png" width="278" height="250" alt="Lodha World School" loading="lazy"></li>
-      <li><img src="images/logo-school-purnapramati.png" width="982" height="982" alt="Purnapramati" loading="lazy"></li>
-      <li><img src="images/logo-school-rashtrotthana-parishat.png" width="431" height="429" alt="Rashtrotthana Parishat" loading="lazy"></li>
-      <li><img src="images/logo-school-sis-international-school-confirm-name.png" width="270" height="187" alt="Partner school crest, name to be confirmed" loading="lazy"></li>
-      <li><img src="images/logo-school-smt-sulochanadevi-singhania-school.png" width="633" height="476" alt="Smt. Sulochanadevi Singhania School" loading="lazy"></li>
-      <li><img src="images/logo-school-sri-vidya-mandir-education-society.png" width="794" height="791" alt="Sri Vidya Mandir Education Society" loading="lazy"></li>
-      <li><img src="images/logo-school-svadhyaya-self-learning-school.png" width="552" height="144" alt="Svadhyaya Self Learning School" loading="lazy"></li>
-      <li><img src="images/logo-school-the-aalam-school-coimbatore.png" width="424" height="252" alt="The Aalam School, Coimbatore" loading="lazy"></li>
-      <li><img src="images/logo-school-the-heritage-school.png" width="447" height="191" alt="The Heritage School" loading="lazy"></li>
-      <li><img src="images/logo-school-unidentified-school-crest-confirm-name.png" width="114" height="125" alt="Partner school crest, name to be confirmed" loading="lazy"></li>
-      <li><img src="images/logo-school-unidentified-school-seal-confirm-name.png" width="274" height="282" alt="Partner school seal, name to be confirmed" loading="lazy"></li>
-      <li><img src="images/logo-school-vidya-vardhaka-sangha-bangalore.png" width="368" height="357" alt="Vidya Vardhaka Sangha, Bangalore" loading="lazy"></li>
-      <li><img src="images/logo-school-vidyaniketan.png" width="180" height="189" alt="Vidyaniketan School" loading="lazy"></li>
-      <li><img src="images/logo-school-vishwa-vidyapeeth-group-of-schools.png" width="1231" height="203" alt="Vishwa Vidyapeeth Group of Schools" loading="lazy"></li>
+      <li><span class="logo-tile"><img src="images/logo-school-cambridge-group-of-schools.png" width="337" height="400" alt="Cambridge Group of Schools" loading="lazy"></span><span class="logo-name">Cambridge Group of Schools</span></li>
+      <li><span class="logo-tile"><img src="images/logo-school-deens-academy.png" width="169" height="153" alt="Deens Academy" loading="lazy"></span><span class="logo-name">Deens Academy</span></li>
+      <li><span class="logo-tile"><img src="images/logo-school-delhi-public-school.png" width="215" height="255" alt="Delhi Public School" loading="lazy"></span><span class="logo-name">Delhi Public School</span></li>
+      <li><span class="logo-tile"><img src="images/logo-school-freedom-international-school.png" width="400" height="209" alt="Freedom International School" loading="lazy"></span><span class="logo-name">Freedom International School</span></li>
+      <li><span class="logo-tile"><img src="images/logo-school-greenwood-high.png" width="496" height="702" alt="Greenwood High" loading="lazy"></span><span class="logo-name">Greenwood High</span></li>
+      <li><span class="logo-tile"><img src="images/logo-school-inventure-academy.png" width="459" height="166" alt="Inventure Academy" loading="lazy"></span><span class="logo-name">Inventure Academy</span></li>
+      <li><span class="logo-tile"><img src="images/logo-school-kaveri-group-of-institutes.png" width="307" height="221" alt="Kaveri Group of Institutes" loading="lazy"></span><span class="logo-name">Kaveri Group of Institutes</span></li>
+      <li><span class="logo-tile"><img src="images/logo-school-kunskapsskolan-international-school.png" width="736" height="339" alt="Kunskapsskolan International School" loading="lazy"></span><span class="logo-name">Kunskapsskolan International School</span></li>
+      <li><span class="logo-tile"><img src="images/logo-school-legacy-school-bangalore.png" width="681" height="250" alt="Legacy School Bangalore" loading="lazy"></span><span class="logo-name">Legacy School Bangalore</span></li>
+      <li><span class="logo-tile"><img src="images/logo-school-lodha-world-school.png" width="278" height="250" alt="Lodha World School" loading="lazy"></span><span class="logo-name">Lodha World School</span></li>
+      <li><span class="logo-tile"><img src="images/logo-school-magnus-global-school.png" width="400" height="70" alt="Magnus Global School" loading="lazy"></span><span class="logo-name">Magnus Global School</span></li>
+      <li><span class="logo-tile"><img src="images/logo-school-mahatma-group-of-schools.png" width="230" height="48" alt="Mahatma Group of Schools" loading="lazy"></span><span class="logo-name">Mahatma Group of Schools</span></li>
+      <li><span class="logo-tile"><img src="images/logo-school-param-foundation.png" width="400" height="59" alt="Param Foundation" loading="lazy"></span><span class="logo-name">Param Foundation</span></li>
+      <li><span class="logo-tile"><img src="images/logo-school-purnapramati.png" width="982" height="982" alt="Purnapramati" loading="lazy"></span><span class="logo-name">Purnapramati</span></li>
+      <li><span class="logo-tile"><img src="images/logo-school-rashtrotthana-parishat.png" width="431" height="429" alt="Rashtrotthana Parishat" loading="lazy"></span><span class="logo-name">Rashtrotthana Parishat</span></li>
+      <!-- Shrividya Forest Gurukul: no logo available (school site down); name-only card until a file arrives -->
+      <li><span class="logo-tile"><span class="logo-nameonly">Shrividya Forest Gurukul</span></span><span class="logo-name">Shrividya Forest Gurukul, Udaipur</span></li>
+      <li><span class="logo-tile"><img src="images/logo-school-sis-international-school-confirm-name.png" width="270" height="187" alt="Partner school crest, name to be confirmed" loading="lazy"></span><span class="logo-name">Name to be confirmed</span></li>
+      <li><span class="logo-tile"><img src="images/logo-school-smt-sulochanadevi-singhania-school.png" width="633" height="476" alt="Smt. Sulochanadevi Singhania School" loading="lazy"></span><span class="logo-name">Smt. Sulochanadevi Singhania School</span></li>
+      <li><span class="logo-tile"><img src="images/logo-school-sri-vidya-mandir-education-society.png" width="794" height="791" alt="Sri Vidya Mandir Education Society" loading="lazy"></span><span class="logo-name">Sri Vidya Mandir Education Society</span></li>
+      <!-- The school spells itself "Subham Vidya Mandir" on its own site; the sourcing manifest says "Shubham". Confirm the spelling. -->
+      <li><span class="logo-tile"><img src="images/logo-school-shubham-vidya-mandir.png" width="400" height="71" alt="Subham Vidya Mandir" loading="lazy"></span><span class="logo-name">Subham Vidya Mandir</span></li>
+      <li><span class="logo-tile"><img src="images/logo-school-svadhyaya-self-learning-school.png" width="552" height="144" alt="Svadhyaya Self Learning School" loading="lazy"></span><span class="logo-name">Svadhyaya Self Learning School</span></li>
+      <li><span class="logo-tile"><img src="images/logo-school-the-aalam-school-coimbatore.png" width="424" height="252" alt="The Aalam School, Coimbatore" loading="lazy"></span><span class="logo-name">The Aalam School, Coimbatore</span></li>
+      <li><span class="logo-tile"><img src="images/logo-school-the-heritage-school.png" width="447" height="191" alt="The Heritage School" loading="lazy"></span><span class="logo-name">The Heritage School</span></li>
+      <li><span class="logo-tile"><img src="images/logo-school-the-shri-ram-group.png" width="370" height="400" alt="The Shri Ram Group of Schools" loading="lazy"></span><span class="logo-name">The Shri Ram Group of Schools</span></li>
+      <li><span class="logo-tile"><img src="images/logo-school-unidentified-school-crest-confirm-name.png" width="114" height="125" alt="Partner school crest, name to be confirmed" loading="lazy"></span><span class="logo-name">Name to be confirmed</span></li>
+      <li><span class="logo-tile"><img src="images/logo-school-unidentified-school-seal-confirm-name.png" width="274" height="282" alt="Partner school seal, name to be confirmed" loading="lazy"></span><span class="logo-name">Name to be confirmed</span></li>
+      <li><span class="logo-tile"><img src="images/logo-school-vidya-vardhaka-sangha-bangalore.png" width="368" height="357" alt="Vidya Vardhaka Sangha, Bangalore" loading="lazy"></span><span class="logo-name">Vidya Vardhaka Sangha, Bangalore</span></li>
+      <li><span class="logo-tile"><img src="images/logo-school-vidyaniketan.png" width="180" height="189" alt="Vidyaniketan School" loading="lazy"></span><span class="logo-name">Vidyaniketan School</span></li>
+      <li><span class="logo-tile"><img src="images/logo-school-vijay-international-school.png" width="109" height="146" alt="Vijay International School" loading="lazy"></span><span class="logo-name">Vijay International School</span></li>
+      <li><span class="logo-tile"><img src="images/logo-school-vishwa-vidyapeeth-group-of-schools.png" width="1231" height="203" alt="Vishwa Vidyapeeth Group of Schools" loading="lazy"></span><span class="logo-name">Vishwa Vidyapeeth Group of Schools</span></li>
     </ul>
 
-    <p class="caption">Institutions and foundations</p>
+    <h3 class="brush-h">Institutions and foundations</h3>
     <ul class="logo-wall">
-      <li><img src="images/logo-org-agastya-international-foundation.png" width="2000" height="632" alt="Agastya International Foundation" loading="lazy"></li>
-      <li><img src="images/logo-org-caring-with-colour-manasi-kirloskar-initiative.png" width="177" height="177" alt="Caring with Colour, a Manasi Kirloskar initiative" loading="lazy"></li>
-      <li><img src="images/logo-org-diksha.png" width="190" height="200" alt="DIKSHA" loading="lazy"></li>
-      <li><img src="images/logo-org-efadya.png" width="237" height="204" alt="EfaDya" loading="lazy"></li>
-      <li><img src="images/logo-org-indian-academy-of-sciences.png" width="293" height="222" alt="Indian Academy of Sciences" loading="lazy"></li>
-      <li><img src="images/logo-org-the-academy-trust.png" width="336" height="204" alt="The Academy Trust" loading="lazy"></li>
-      <li><img src="images/logo-org-unidentified-sustainability-org-confirm-name.png" width="246" height="165" alt="Partner organisation, name to be confirmed" loading="lazy"></li>
-      <li><img src="images/logo-org-yuvaka-sangha.png" width="200" height="200" alt="Yuvaka Sangha" loading="lazy"></li>
+      <li><span class="logo-tile"><img src="images/logo-org-agastya-international-foundation.png" width="2000" height="632" alt="Agastya International Foundation" loading="lazy"></span><span class="logo-name">Agastya International Foundation</span></li>
+      <li><span class="logo-tile"><img src="images/logo-org-caring-with-colour-manasi-kirloskar-initiative.png" width="177" height="177" alt="Caring with Colour, a Manasi Kirloskar initiative" loading="lazy"></span><span class="logo-name">Caring with Colour</span></li>
+      <li><span class="logo-tile"><img src="images/logo-org-diksha.png" width="190" height="200" alt="DIKSHA" loading="lazy"></span><span class="logo-name">DIKSHA</span></li>
+      <li><span class="logo-tile"><img src="images/logo-org-efadya.png" width="237" height="204" alt="EfaDya" loading="lazy"></span><span class="logo-name">EfaDya</span></li>
+      <li><span class="logo-tile"><img src="images/logo-org-indian-academy-of-sciences.png" width="293" height="222" alt="Indian Academy of Sciences" loading="lazy"></span><span class="logo-name">Indian Academy of Sciences</span></li>
+      <li><span class="logo-tile"><img src="images/logo-org-the-academy-trust.png" width="336" height="204" alt="The Academy Trust" loading="lazy"></span><span class="logo-name">The Academy Trust</span></li>
+      <li><span class="logo-tile"><img src="images/logo-org-unidentified-sustainability-org-confirm-name.png" width="246" height="165" alt="Partner organisation, name to be confirmed" loading="lazy"></span><span class="logo-name">Name to be confirmed</span></li>
+      <li><span class="logo-tile"><img src="images/logo-org-yuvaka-sangha.png" width="200" height="200" alt="Yuvaka Sangha" loading="lazy"></span><span class="logo-name">Yuvaka Sangha</span></li>
     </ul>
 
     <!-- Map of India. Inline SVG, no map library, no tile service.
@@ -267,11 +360,15 @@
     <h2 class="brush-h">Researchers who became educators</h2>
     <p class="measure">Seed2Sapling was founded in 2018 by researchers from IISc Bangalore and NUS Singapore who wanted to know what a science book would look like if it began with a question instead of a definition. Our co-founders have served on the NCF National Focus Group and on the NCERT textbook development team. We are now a team of 40+ passionate educators.</p>
     <div class="founder-row">
-      <!-- CONFIRM: portrait-to-name mapping is unverified. The three files are
-           named NAME-UNKNOWN in the image library. Confirm who is who before launch. -->
-      <figure><img src="images/photo-team-portrait-c-NAME-UNKNOWN.jpg" width="555" height="832" alt="Founder portrait, to be confirmed" loading="lazy"><figcaption>Dr. Mrinal Shah</figcaption></figure>
-      <figure><img src="images/photo-team-portrait-a-NAME-UNKNOWN.jpg" width="605" height="807" alt="Founder portrait, to be confirmed" loading="lazy"><figcaption>Dr. Pankaj Jain</figcaption></figure>
-      <figure><img src="images/photo-team-portrait-b-NAME-UNKNOWN.jpg" width="490" height="653" alt="Founder portrait, to be confirmed" loading="lazy"><figcaption>Dr. Tarun Choubisa</figcaption></figure>
+      <!-- Founder photos verified against the old site (s2seducation.com/about-us.html):
+           Pankaj and Mrinal now use their real old-site photos. The previous portrait-a/b/c
+           files showed the wrong people (Arun Balaji, an unidentified person, and M Kavya)
+           and are no longer used on this page.
+           PENDING: a higher-resolution photo of Pankaj (current source is only 200px) and
+           any verified photo of Tarun (placeholder initials shown until one is supplied). -->
+      <figure><img src="images/photo-team-pankaj-jain.jpg" width="200" height="201" alt="Dr. Pankaj Jain" loading="lazy"><figcaption>Dr. Pankaj Jain</figcaption></figure>
+      <figure><div class="founder-ph" role="img" aria-label="Photo of Dr. Tarun Choubisa coming soon">TC</div><figcaption>Dr. Tarun Choubisa</figcaption></figure>
+      <figure><img src="images/photo-team-mrinal-shah.jpg" width="800" height="800" alt="Dr. Mrinal Shah" loading="lazy"><figcaption>Dr. Mrinal Shah</figcaption></figure>
     </div>
     <p><a class="arrow-link" href="about.html">More about us and the team</a></p>
   </div>
@@ -391,10 +488,10 @@
       <div class="fcol">
         <h4>Teachers' mentoring</h4>
         <ul>
-          <li><a href="offerings/learn2learn.html">Learn2Learn</a></li>
-          <li><a href="offerings/teacher-competency-assessment.html">Teacher competency assessment</a></li>
-          <li><a href="offerings/cpd-workshops.html">Dialogue on Learning workshops</a></li>
-          <li><a href="offerings/classroom-partnership.html">Classroom partnership</a></li>
+          <li><a href="offerings/teachers-mentoring.html">Learn2Learn and teacher mentoring</a></li>
+          <li><a href="offerings/teachers-mentoring.html#cpd-workshops">Dialogue on Learning workshops</a></li>
+          <li><a href="offerings/teachers-mentoring.html#in-classroom">In-Classroom Learning and Reflection</a></li>
+          <li><a href="offerings/teachers-mentoring.html#competency-assessment">Teachers' PCK competency assessment</a></li>
         </ul>
         <h4>Assessment</h4>
         <ul>
@@ -431,10 +528,10 @@
       <div class="fcol">
         <h4>Leadership</h4>
         <ul>
-          <li><a href="offerings/leadership-visioning.html">Visioning and goal setting</a></li>
-          <li><a href="offerings/school-culture.html">School culture</a></li>
-          <li><a href="offerings/school-culture.html#parent-orientation">Parent orientation</a></li>
-          <li><a href="offerings/impact-tracking.html">Impact tracking and review</a></li>
+          <li><a href="offerings/leadership.html#visioning">Visioning and goal setting</a></li>
+          <li><a href="offerings/leadership.html#culture">Mistake-friendly enabling culture</a></li>
+          <li><a href="offerings/leadership.html#impact">Impact tracking and review</a></li>
+          <li><a href="offerings/parent-engagement.html">Parent engagement</a></li>
           <li><a href="offerings/teacher-recruitment.html">Teacher recruitment and onboarding</a></li>
         </ul>
         <h4>About S2S</h4>
@@ -476,7 +573,9 @@
       if(window.innerWidth<700){h.classList.toggle('open');}});});
   var y=document.getElementById('year');if(y){y.textContent=new Date().getFullYear();}
 })();
-/* the tap: one tap-to-advance interaction. Auto-advances once, slowly, if untouched. */
+/* the tap, Option A: questions flow on their own (about 4s each, crossfade);
+   a tap still skips ahead immediately. Pauses while the tab is hidden.
+   prefers-reduced-motion: no crossfade, longer hold. */
 (function(){
   var lines=[
     "Ever wondered why water narrows as it falls?",
@@ -487,11 +586,11 @@
     "What if, instead of answering questions, we create a space for learners to…"
   ];
   var final='<strong>Observe · Discuss · Discover · Explore</strong>';
-  var i=0,touched=false,el=document.getElementById('tap-text'),fig=document.getElementById('tap-fig'),
-      img=document.getElementById('tap-img');
-  function next(){
-    if(i>=lines.length-1){return;}
-    i++;
+  var i=0,el=document.getElementById('tap-text'),fig=document.getElementById('tap-fig'),
+      img=document.getElementById('tap-img'),wrap=fig?fig.parentNode:null,timer=null;
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var HOLD=reduce?7000:4200;
+  function render(){
     if(i===lines.length-1){el.innerHTML=lines[i]+' '+final;}
     else{el.textContent=lines[i];}
     /* the upside-down-tap question shows the fountain drawing */
@@ -502,8 +601,48 @@
         img.alt='A hand-drawn running tap, the water narrowing as it falls';}
     }
   }
-  if(fig){fig.addEventListener('click',function(){touched=true;next();});}
-  setTimeout(function(){if(!touched&&i===0){next();}},5000);
+  function next(){
+    if(i>=lines.length-1){return;}
+    i++;
+    if(reduce||!wrap){render();}
+    else{
+      wrap.classList.add('tap-fading');
+      setTimeout(function(){render();wrap.classList.remove('tap-fading');},300);
+    }
+  }
+  function schedule(){
+    if(timer){clearTimeout(timer);timer=null;}
+    if(document.hidden||i>=lines.length-1){return;}
+    timer=setTimeout(function(){next();schedule();},HOLD);
+  }
+  if(fig){fig.addEventListener('click',function(){next();schedule();});}
+  document.addEventListener('visibilitychange',schedule);
+  schedule();
+})();
+/* proof numbers: count up when the band scrolls into view. Markup already holds
+   the final numbers, so nothing depends on this running. */
+(function(){
+  if(!('IntersectionObserver' in window)){return;}
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){return;}
+  var nums=document.querySelectorAll('.proof-num[data-count]');
+  if(!nums.length){return;}
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(!e.isIntersecting){return;}
+      io.unobserve(e.target);
+      var end=parseInt(e.target.getAttribute('data-count'),10),
+          suf=e.target.getAttribute('data-suffix')||'',t0=null;
+      function step(ts){
+        if(t0===null){t0=ts;}
+        var p=Math.min((ts-t0)/1200,1);
+        p=1-Math.pow(1-p,3);
+        e.target.textContent=Math.round(end*p)+suf;
+        if(p<1){requestAnimationFrame(step);}
+      }
+      requestAnimationFrame(step);
+    });
+  },{threshold:0.4});
+  nums.forEach(function(n){io.observe(n);});
 })();
 /* hidden source field: page + CTA, plus UTM parameters from the URL */
 (function(){

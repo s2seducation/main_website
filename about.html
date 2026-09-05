@@ -23,8 +23,18 @@
 .founder-row{display:grid;gap:var(--s4);grid-template-columns:1fr;max-width:760px;margin:var(--s4) 0 0}
 @media(min-width:700px){.founder-row{grid-template-columns:repeat(3,1fr)}}
 .founder-row img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:var(--radius-card)}
+.founder-ph{width:100%;aspect-ratio:3/4;border-radius:var(--radius-card);background:var(--cream-alt);
+  display:flex;align-items:center;justify-content:center;font-family:var(--font-head);
+  font-size:56px;color:var(--green)}
 .founder-row figcaption{font-size:17px;color:var(--brown)}
 .founder-row figcaption strong{font-size:18px}
+.team-grid{display:grid;gap:var(--s4) var(--s3);grid-template-columns:repeat(2,1fr);
+  margin:var(--s4) 0 0;padding:0;list-style:none}
+@media(min-width:700px){.team-grid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1000px){.team-grid{grid-template-columns:repeat(4,1fr)}}
+.team-grid img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:var(--radius-card)}
+.team-grid figcaption{font-size:16px;color:var(--brown);margin-top:var(--s1);line-height:1.35}
+.team-grid figcaption strong{display:block;font-size:17px}
 </style>
 </head>
 <body>
@@ -105,25 +115,110 @@
 <section class="band band-cream-alt">
   <div class="container">
     <h2 class="brush-h mt0">Founders</h2>
-    <!-- CONFIRM: the portrait-to-name mapping below is unverified. The three files
-         are named NAME-UNKNOWN in the image library. Confirm who is who before launch. -->
+    <!-- Founder photos verified against the old site (s2seducation.com/about-us.html):
+         Pankaj and Mrinal now use their real old-site photos. The previous portrait-a/b/c
+         files showed the wrong people (Arun Balaji, an unidentified person, and M Kavya)
+         and are no longer used on this page.
+         PENDING: a higher-resolution photo of Pankaj (current source is only 200px) and
+         any verified photo of Tarun (placeholder initials shown until one is supplied). -->
     <!-- [TO CONFIRM] Founder title wording and the full current team list with
          correct spellings and roles. The fact sheet flags this as unverified. -->
     <div class="founder-row">
       <figure>
-        <img src="images/photo-team-portrait-a-NAME-UNKNOWN.jpg" width="605" height="807" alt="Founder portrait, to be confirmed" loading="lazy">
+        <img src="images/photo-team-pankaj-jain.jpg" width="200" height="201" alt="Dr. Pankaj Jain" loading="lazy">
         <figcaption><strong>Dr. Pankaj Jain</strong>, Co-founder. PhD, Molecular Biophysics, IISc Bangalore.</figcaption>
       </figure>
       <figure>
-        <img src="images/photo-team-portrait-b-NAME-UNKNOWN.jpg" width="490" height="653" alt="Founder portrait, to be confirmed" loading="lazy">
+        <div class="founder-ph" role="img" aria-label="Photo of Dr. Tarun Choubisa coming soon">TC</div>
         <figcaption><strong>Dr. Tarun Choubisa</strong>, Co-founder. PhD, Electrical and Computer Engineering, IISc Bangalore.</figcaption>
       </figure>
       <figure>
-        <img src="images/photo-team-portrait-c-NAME-UNKNOWN.jpg" width="555" height="832" alt="Founder portrait, to be confirmed" loading="lazy">
+        <img src="images/photo-team-mrinal-shah.jpg" width="800" height="800" alt="Dr. Mrinal Shah" loading="lazy">
         <figcaption><strong>Dr. Mrinal Shah</strong>, Founder. PhD, Microbiology.</figcaption>
       </figure>
     </div>
-    <!-- TEAM SECTION: awaiting confirmed team list and photographs -->
+    <h2 class="brush-h">Our team</h2>
+    <!-- Team list, roles and photos taken from the old site (s2seducation.com/about-us.html,
+         last published Nov 2024). Confirm the list is current before launch.
+         Note: real photos of Pankaj and Mrinal from the old site are saved as
+         images/photo-team-pankaj-jain.jpg and images/photo-team-mrinal-shah.jpg. -->
+    <div class="team-grid">
+      <figure>
+        <img src="images/photo-team-vyshnavi-ramesh.jpg" width="480" height="480" alt="Vyshnavi Ramesh" loading="lazy">
+        <figcaption><strong>Vyshnavi Ramesh</strong>PhD in Educational Technology</figcaption>
+      </figure>
+      <figure>
+        <img src="images/photo-team-nagesh-gs.jpg" width="513" height="513" alt="Nagesh G S" loading="lazy">
+        <figcaption><strong>Nagesh G S</strong>M.Tech, Computational and Data Science</figcaption>
+      </figure>
+      <figure>
+        <img src="images/photo-team-govindaprasath-e.jpg" width="519" height="533" alt="Govindaprasath E" loading="lazy">
+        <figcaption><strong>Govindaprasath E</strong>M.Des, Product Design and Manufacturing</figcaption>
+      </figure>
+      <figure>
+        <img src="images/photo-team-hari-kumar.jpg" width="800" height="800" alt="Hari Kumar" loading="lazy">
+        <figcaption><strong>Hari Kumar</strong>M.Tech, Computational and Data Science</figcaption>
+      </figure>
+      <figure>
+        <img src="images/photo-team-trupti-rekha-pradhan.jpg" width="454" height="454" alt="Trupti Rekha Pradhan" loading="lazy">
+        <figcaption><strong>Trupti Rekha Pradhan</strong>Master's in Chemical Sciences</figcaption>
+      </figure>
+      <figure>
+        <img src="images/photo-team-gowri-satya.jpg" width="341" height="341" alt="Gowri Satya" loading="lazy">
+        <figcaption><strong>Gowri Satya</strong>BE, Computer Science</figcaption>
+      </figure>
+      <figure>
+        <img src="images/photo-team-shilpa-parag.jpg" width="800" height="800" alt="Shilpa Parag" loading="lazy">
+        <figcaption><strong>Shilpa Parag</strong>M.Sc., Biotechnology</figcaption>
+      </figure>
+      <figure>
+        <img src="images/photo-team-reddy-lohith.jpg" width="593" height="483" alt="Reddy Lohith" loading="lazy">
+        <figcaption><strong>Reddy Lohith</strong>B.Sc and B.Ed in Mathematics</figcaption>
+      </figure>
+      <figure>
+        <img src="images/photo-team-arun-balaji.jpg" width="593" height="483" alt="Arun Balaji" loading="lazy">
+        <figcaption><strong>Arun Balaji</strong>MA, Mass Communication</figcaption>
+      </figure>
+      <figure>
+        <img src="images/photo-team-patle-quatchita-ratna.jpg" width="592" height="483" alt="Patle Quatchita Ratna" loading="lazy">
+        <figcaption><strong>Patle Quatchita Ratna</strong>MA, Education (Math)</figcaption>
+      </figure>
+      <figure>
+        <img src="images/photo-team-m-kavya.jpg" width="582" height="475" alt="M Kavya" loading="lazy">
+        <figcaption><strong>M Kavya</strong>MSc, Food Science and Technology</figcaption>
+      </figure>
+      <figure>
+        <img src="images/photo-team-jyothi-v-nair.jpg" width="600" height="600" alt="Jyothi V Nair" loading="lazy">
+        <figcaption><strong>Jyothi V Nair</strong>PhD, Molecular and Chemical Ecology</figcaption>
+      </figure>
+      <figure>
+        <img src="images/photo-team-ganesh.jpg" width="450" height="450" alt="Ganesh" loading="lazy">
+        <figcaption><strong>Ganesh</strong>Office Admin</figcaption>
+      </figure>
+      <figure>
+        <img src="images/photo-team-sanskruti-karnawat.jpg" width="436" height="387" alt="Sanskruti Karnawat" loading="lazy">
+        <figcaption><strong>Sanskruti Karnawat</strong>Int. M.Sc., Mathematics</figcaption>
+      </figure>
+      <figure>
+        <img src="images/photo-team-md-umar-farooq.jpg" width="600" height="600" alt="MD Umar Farooq" loading="lazy">
+        <figcaption><strong>MD Umar Farooq</strong>Material Incharge</figcaption>
+      </figure>
+      <figure>
+        <!-- Old site's qualification line for Shanker was garbled
+             ("B.DBE CSE DSATM, MSc Educational Psychologyes"); kept only the
+             legible part. Confirm the full qualification with the team. -->
+        <img src="images/photo-team-shanker-mahadev.jpg" width="600" height="600" alt="Shanker Mahadev" loading="lazy">
+        <figcaption><strong>Shanker Mahadev</strong>MSc, Educational Psychology</figcaption>
+      </figure>
+      <figure>
+        <img src="images/photo-team-aiswarya-km.jpg" width="598" height="605" alt="Aiswarya K M" loading="lazy">
+        <figcaption><strong>Aiswarya K M</strong>MSc, Physics</figcaption>
+      </figure>
+      <figure>
+        <img src="images/photo-team-kriti-bakshi.jpg" width="592" height="483" alt="Kriti Bakshi" loading="lazy">
+        <figcaption><strong>Kriti Bakshi</strong>B.Des, Textile</figcaption>
+      </figure>
+    </div>
   </div>
 </section>
 
@@ -177,10 +272,10 @@
       <div class="fcol">
         <h4>Teachers' mentoring</h4>
         <ul>
-          <li><a href="offerings/learn2learn.html">Learn2Learn</a></li>
-          <li><a href="offerings/teacher-competency-assessment.html">Teacher competency assessment</a></li>
-          <li><a href="offerings/cpd-workshops.html">Dialogue on Learning workshops</a></li>
-          <li><a href="offerings/classroom-partnership.html">Classroom partnership</a></li>
+          <li><a href="offerings/teachers-mentoring.html">Learn2Learn and teacher mentoring</a></li>
+          <li><a href="offerings/teachers-mentoring.html#cpd-workshops">Dialogue on Learning workshops</a></li>
+          <li><a href="offerings/teachers-mentoring.html#in-classroom">In-Classroom Learning and Reflection</a></li>
+          <li><a href="offerings/teachers-mentoring.html#competency-assessment">Teachers' PCK competency assessment</a></li>
         </ul>
         <h4>Assessment</h4>
         <ul>
@@ -217,10 +312,10 @@
       <div class="fcol">
         <h4>Leadership</h4>
         <ul>
-          <li><a href="offerings/leadership-visioning.html">Visioning and goal setting</a></li>
-          <li><a href="offerings/school-culture.html">School culture</a></li>
-          <li><a href="offerings/school-culture.html#parent-orientation">Parent orientation</a></li>
-          <li><a href="offerings/impact-tracking.html">Impact tracking and review</a></li>
+          <li><a href="offerings/leadership.html#visioning">Visioning and goal setting</a></li>
+          <li><a href="offerings/leadership.html#culture">Mistake-friendly enabling culture</a></li>
+          <li><a href="offerings/leadership.html#impact">Impact tracking and review</a></li>
+          <li><a href="offerings/parent-engagement.html">Parent engagement</a></li>
           <li><a href="offerings/teacher-recruitment.html">Teacher recruitment and onboarding</a></li>
         </ul>
         <h4>About S2S</h4>

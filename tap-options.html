@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Homepage tap: three behaviours to compare - Seed2Sapling</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Marcellus&display=swap">
+<link rel="stylesheet" href="css/s2s.css">
+<style>
+/* temporary internal review page: not linked from the site, not in the sitemap */
+.opt-grid{display:grid;gap:var(--s3);margin-top:var(--s4)}
+@media(min-width:900px){.opt-grid{grid-template-columns:repeat(3,1fr)}}
+.opt-card{border-radius:var(--radius-card);padding:var(--s3);box-shadow:var(--shadow);
+  display:flex;flex-direction:column;gap:var(--s2)}
+.opt-card h2{margin:0;font-size:26px}
+.opt-card p{margin:0;flex:1}
+.opt-card .btn{align-self:flex-start}
+.opt-note{font-size:16px;color:var(--brown);margin-top:var(--s4)}
+</style>
+</head>
+<body>
+
+<main>
+<section class="band band-cream">
+  <div class="container">
+    <p class="eyebrow">Internal review page</p>
+    <h1 class="brush-h">The homepage tap: three ways it can flow</h1>
+    <p class="lead measure">Each page below is the full homepage with only the hero behaviour changed. Open each one, watch the questions move, and tap the tap on each to feel the difference.</p>
+    <div class="opt-grid">
+      <div class="opt-card tint-curriculum-bg">
+        <h2>Option A</h2>
+        <p>Flows on its own. Each question holds for about four seconds, then fades to the next. A tap still skips ahead immediately. This is the behaviour currently live on the homepage.</p>
+        <a class="btn btn-primary" href="tap-option-a.html">Open Option A</a>
+      </div>
+      <div class="opt-card tint-assessment-bg">
+        <h2>Option B</h2>
+        <p>Moves as you scroll. On a desktop the hero holds still while the questions advance with your scrolling. On phones and with reduced motion it stays tap-based, so scrolling is never trapped.</p>
+        <a class="btn btn-primary" href="tap-option-b.html">Open Option B</a>
+      </div>
+      <div class="opt-card tint-teachers-bg">
+        <h2>Option C</h2>
+        <p>Stays tap-first. A small cue pulses beside the tap inviting the first tap, and the questions only move on by themselves after six seconds without one.</p>
+        <a class="btn btn-primary" href="tap-option-c.html">Open Option C</a>
+      </div>
+    </div>
+    <p class="opt-note">The live homepage runs Option A. <a href="index.html">Open the homepage</a></p>
+  </div>
+</section>
+</main>
+
+</body>
+</html>
