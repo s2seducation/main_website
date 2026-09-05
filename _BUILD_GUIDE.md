@@ -84,3 +84,23 @@ bold, the page ends with the action band above the footer.
 4. One Google Fonts link, no other external CSS/JS. 5. Copy matches the pack word for word.
 6. Every img exists in images/ with width/height/alt. 7. Rendered and checked 1440 and 390.
 8. One h1. 9. Nothing invented. 10. File complete, no TODOs left unmarked.
+
+## Publishing changes to the preview site
+
+The team-feedback preview lives at https://s2s-site-preview.netlify.app
+(Netlify project `s2s-site-preview`, team account janani@s2seducation.com, CLI already
+logged in on this machine). It is deliberately non-indexable: the deploy script swaps in a
+disallow-all robots.txt, adds an X-Robots-Tag noindex header and drops sitemap.xml, so
+Google never sees the duplicate. The real robots.txt and sitemap.xml in this folder are for
+the AWS launch and must not be edited for the preview's sake.
+
+After editing any file here:
+
+    cd c:\Users\wetel\Documents\S2S\Marketing\website\site
+    git add -A && git commit -m "<what changed>"
+    python ..\deploy-preview.py "<what changed>"
+
+This folder is a git repo; every deployed version should be a commit so it can be rolled
+back. `_BUILD_GUIDE.md` and `_components.html` are excluded from deploys automatically.
+The AWS launch, when it happens, uploads this folder as-is (minus the two underscore files
+and .git), NOT the _netlify-staging copy.
