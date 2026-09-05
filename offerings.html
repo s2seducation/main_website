@@ -12,30 +12,20 @@
 <link rel="stylesheet" href="css/s2s.css">
 <style>
 /* offerings index only */
-.spoke-map{display:grid;gap:var(--s3);margin:var(--s4) 0 var(--s2)}
-@media(min-width:700px){
-  .spoke-map{grid-template-columns:1fr 1fr 1fr;align-items:stretch}
-  .spoke-hub{grid-column:2;grid-row:2}
-  .spoke-1{grid-column:1;grid-row:1}.spoke-2{grid-column:2;grid-row:1}.spoke-3{grid-column:3;grid-row:1}
-  .spoke-4{grid-column:1;grid-row:2}.spoke-6{grid-column:3;grid-row:2}
-  .spoke-5{grid-column:2;grid-row:3}
-}
+.spoke-map{display:grid;gap:var(--s3);margin:var(--s4) 0 var(--s2);align-items:stretch}
+@media(min-width:700px){.spoke-map{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.spoke-map{grid-template-columns:1fr 1fr 1fr}}
 .spoke{display:block;border-radius:var(--radius-card);padding:var(--s3);box-shadow:var(--shadow);
   color:var(--brown);text-decoration:none}
 .spoke h2{font-size:22px;margin:0 0 var(--s1);color:var(--brown)}
 .spoke ul{list-style:none;padding:0;margin:0;font-size:16px;line-height:1.5}
 .spoke li{margin:0 0 4px}
 .spoke:hover h2{text-decoration:underline}
-.spoke-hub{background:var(--white);border:2px solid var(--green);border-radius:var(--radius-card);
-  display:flex;flex-direction:column;justify-content:center;text-align:center;padding:var(--s3)}
-.spoke-hub p{margin:0}
-.spoke-hub .hub-title{font-family:var(--font-head);font-size:24px;color:var(--green)}
 @media(max-width:699px){
-  /* below 700px the diagram becomes a stacked list of the six group names */
+  /* below 700px the grid becomes a stacked list of the six group names */
   .spoke ul{display:none}
   .spoke{padding:var(--s2) var(--s3)}
   .spoke h2{margin:0}
-  .spoke-hub{display:none}
 }
 .group-nav{position:sticky;top:0;z-index:10;background:var(--cream);border-bottom:2px solid var(--yellow);
   margin:var(--s4) -24px 0;padding:0 24px}
@@ -94,9 +84,11 @@
     <p class="lead measure">Each School partner customizes their partnership with us based on the goals we have for the year. Every school picks its own starting point, and nothing here is a prerequisite for anything else.</p>
     <p class="measure"><em>Anubhooti covers Grades 1 to 5. From Grade 6 upwards a partnership is Ponderbooks alongside the textbook you already use, teacher mentoring, assessment support and learning spaces.</em></p>
 
-    <!-- The OptionA map, redrawn in brand colours. Six clickable boxes around a
-         centre. No numbering, no ladder, nothing that implies one is a step
-         towards another. -->
+    <!-- Six clickable group boxes in a plain grid. The central School-partnership
+         hub block was removed at the client's request (2026-09-05); its line
+         survives as the sentence above the grid. No numbering, no ladder, nothing
+         that implies one is a step towards another. -->
+    <p class="measure">Each of the six areas below can be part of a <a href="school-partnerships.html">school partnership</a>, customised to each school's requirements.</p>
     <div class="spoke-map">
       <a class="spoke spoke-1 tint-teachers-bg" href="#teachers-mentoring">
         <h2>Teachers' mentoring</h2>
@@ -114,10 +106,6 @@
         <h2>Assessment strategies</h2>
         <ul><li>Competency-based question bank</li><li>Question paper review</li><li>Baseline and endline</li><li>Holistic Progress Card</li></ul>
       </a>
-      <div class="spoke-hub">
-        <p class="hub-title">School partnership</p>
-        <p>Customised to each school's requirements</p>
-      </div>
       <a class="spoke spoke-6 tint-spaces-bg" href="#learning-spaces">
         <h2>Learning spaces</h2>
         <ul><li>Math Lab</li><li>Tinker Den</li><li>Life-sized installations</li><li>Gardening</li><li>STEM Discovery Lab</li><li>Integrated Learning Studio</li></ul>

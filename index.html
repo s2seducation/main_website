@@ -32,18 +32,32 @@
 <style>
 /* homepage-only styles */
 .hero-grid{display:grid;gap:var(--s5);align-items:center}
-@media(min-width:700px){.hero-grid{grid-template-columns:7fr 5fr}}
+@media(min-width:700px){.hero-grid{grid-template-columns:6fr 6fr}}
+/* hero type: the tap is the centrepiece, so the supporting text drops a step
+   (h1 56->50, lead 21->19, eyebrow 15->14, buttons 18->17); the question in the
+   ponder cloud keeps its size */
+.hero h1{font-size:clamp(32px,4.6vw,50px)}
+.hero .eyebrow{font-size:14px}
+.hero .lead{font-size:19px}
+.hero .btn{font-size:17px}
 .tap-wrap{display:flex;gap:var(--s2);align-items:center}
-.tap-fig{cursor:pointer;border:0;background:none;padding:0;display:block;flex:0 0 38%}
+.tap-fig{cursor:pointer;border:0;background:none;padding:0;display:block;flex:0 0 46%}
 .tap-fig img{width:100%}
 .tap-q{flex:1;min-height:170px;display:flex;align-items:center;
   background:url(images/illustration-ponder-cloud.png) no-repeat center;background-size:100% 100%;
   padding:30px 34px}
 .tap-q p{font-size:19px;margin:0;color:var(--brown)}
-.tap-hint{font-size:15px;color:var(--brown);text-align:center;margin-top:var(--s1)}
+.tap-hint{font-size:14px;color:var(--brown);text-align:center;margin-top:var(--s1)}
 @media (prefers-reduced-motion: no-preference){
   .tap-q p,.tap-fig img{transition:opacity .3s ease}
   .tap-fading .tap-q p,.tap-fading .tap-fig img{opacity:0}
+}
+/* scroll-driven hero pinning: applied only when JS adds .pinned on wide screens.
+   Below 700px, with reduced motion, or with JS off nothing here applies and the
+   hero is a normal tap-to-advance block - scroll is never trapped. */
+@media(min-width:700px){
+  .hero-pin.pinned .hero-sticky{position:sticky;top:0;min-height:100vh;
+    display:flex;align-items:center}
 }
 /* proof numbers: light ground, big Marcellus numerals, brush underline */
 .band-proof-lite{background:var(--tint-curriculum);padding:var(--s5) 0;text-align:center}
@@ -142,8 +156,9 @@
 
 <main>
 
-<!-- Fold 1 - Hero -->
-<section class="band band-cream">
+<!-- Fold 1 - Hero (scroll-driven: pinned wrapper; height set by JS on wide screens) -->
+<div class="hero-pin" id="hero-pin">
+<section class="band band-cream hero-sticky">
   <div class="container hero-grid hero">
     <div>
       <p class="eyebrow">For school leaders</p>
@@ -161,10 +176,11 @@
         </button>
         <div class="tap-q" aria-live="polite"><p id="tap-text">Ever wondered why water narrows as it falls?</p></div>
       </div>
-      <p class="tap-hint">Tap the tap.</p>
+      <p class="tap-hint">Tap the tap, or just keep scrolling.</p>
     </div>
   </div>
 </section>
+</div>
 
 <!-- Proof band: the numbers, once per site. Light ground, count-up on scroll-into-view
      (numbers are correct in the markup, so they are right with JS off). -->
@@ -573,9 +589,10 @@
       if(window.innerWidth<700){h.classList.toggle('open');}});});
   var y=document.getElementById('year');if(y){y.textContent=new Date().getFullYear();}
 })();
-/* the tap, Option A: questions flow on their own (about 4s each, crossfade);
-   a tap still skips ahead immediately. Pauses while the tab is hidden.
-   prefers-reduced-motion: no crossfade, longer hold. */
+/* the tap: scroll-driven. On wide screens the hero pins and the questions
+   advance as you scroll through it; a tap nudges the scroll to the next
+   question. On small screens, with reduced motion, or with JS off, the
+   hero stays a normal tap-to-advance block and never traps scroll. */
 (function(){
   var lines=[
     "Ever wondered why water narrows as it falls?",
@@ -587,9 +604,8 @@
   ];
   var final='<strong>Observe · Discuss · Discover · Explore</strong>';
   var i=0,el=document.getElementById('tap-text'),fig=document.getElementById('tap-fig'),
-      img=document.getElementById('tap-img'),wrap=fig?fig.parentNode:null,timer=null;
+      img=document.getElementById('tap-img'),wrap=fig?fig.parentNode:null;
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var HOLD=reduce?7000:4200;
   function render(){
     if(i===lines.length-1){el.innerHTML=lines[i]+' '+final;}
     else{el.textContent=lines[i];}
@@ -601,23 +617,42 @@
         img.alt='A hand-drawn running tap, the water narrowing as it falls';}
     }
   }
-  function next(){
-    if(i>=lines.length-1){return;}
-    i++;
-    if(reduce||!wrap){render();}
+  function show(n){
+    if(n===i){return;}
+    if(reduce||!wrap){i=n;render();}
     else{
       wrap.classList.add('tap-fading');
-      setTimeout(function(){render();wrap.classList.remove('tap-fading');},300);
+      setTimeout(function(){i=n;render();wrap.classList.remove('tap-fading');},300);
     }
   }
-  function schedule(){
-    if(timer){clearTimeout(timer);timer=null;}
-    if(document.hidden||i>=lines.length-1){return;}
-    timer=setTimeout(function(){next();schedule();},HOLD);
+  function next(){if(i<lines.length-1){show(i+1);}}
+  var wrapEl=document.getElementById('hero-pin');
+  var pinned=wrapEl&&window.innerWidth>=700&&!reduce;
+  if(pinned){
+    wrapEl.classList.add('pinned');
+    var steps=lines.length;
+    function size(){wrapEl.style.height=Math.round(window.innerHeight*(steps*0.55+1))+'px';}
+    size();
+    window.addEventListener('resize',size);
+    function total(){return wrapEl.offsetHeight-window.innerHeight;}
+    window.addEventListener('scroll',function(){
+      var top=wrapEl.getBoundingClientRect().top;
+      var prog=Math.min(Math.max(-top/total(),0),1);
+      var n=Math.min(Math.floor(prog*steps),steps-1);
+      if(n!==i){i=n;render();}
+    },{passive:true});
+    if(fig){fig.addEventListener('click',function(){
+      if(i>=lines.length-1){return;}
+      var wrapTop=wrapEl.getBoundingClientRect().top+window.pageYOffset;
+      var target=wrapTop+((i+1.5)/steps)*total();
+      window.scrollTo({top:target,behavior:reduce?'auto':'smooth'});
+    });}
+  }else{
+    /* fallback: plain tap-to-advance, one gentle auto-advance if untouched */
+    var touched=false;
+    if(fig){fig.addEventListener('click',function(){touched=true;next();});}
+    setTimeout(function(){if(!touched&&i===0){next();}},5000);
   }
-  if(fig){fig.addEventListener('click',function(){next();schedule();});}
-  document.addEventListener('visibilitychange',schedule);
-  schedule();
 })();
 /* proof numbers: count up when the band scrolls into view. Markup already holds
    the final numbers, so nothing depends on this running. */
