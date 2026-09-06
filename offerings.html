@@ -27,8 +27,9 @@
   .spoke{padding:var(--s2) var(--s3)}
   .spoke h2{margin:0}
 }
-.group-nav{position:sticky;top:0;z-index:10;background:var(--cream);border-bottom:2px solid var(--yellow);
+.group-nav{position:sticky;top:var(--hdr,89px);z-index:10;background:var(--cream);border-bottom:2px solid var(--yellow);
   margin:var(--s4) -24px 0;padding:0 24px}
+:target{scroll-margin-top:calc(var(--hdr,89px) + 64px)}
 .group-nav ul{list-style:none;display:flex;gap:var(--s1);margin:0;padding:10px 0;overflow-x:auto}
 .group-nav a{display:block;white-space:nowrap;padding:6px 14px;border-radius:var(--radius-input);
   text-decoration:none;color:var(--brown);font-weight:500;font-size:16px;border:1px solid var(--tint-leadership)}
@@ -463,13 +464,13 @@
           <li><a href="school-partnerships.html">How a partnership works</a></li>
           <li><a href="offerings.html">Everything we offer</a></li>
           <li><a href="contact.html">Partner with us</a></li>
-          <li><a href="#">Download the free ebook</a></li><!-- [PLACEHOLDER] ebook link -->
+          <li><a href="#">Teaching Division through Inquiry - Teachers resource</a></li><!-- [PLACEHOLDER] ebook link -->
         </ul>
       </div>
       <div class="fcol">
         <h4>Teachers' mentoring</h4>
         <ul>
-          <li><a href="offerings/teachers-mentoring.html">Learn2Learn and teacher mentoring</a></li>
+          <li><a href="offerings/teachers-mentoring.html">Pedagogical and conceptual mentoring</a></li>
           <li><a href="offerings/teachers-mentoring.html#cpd-workshops">Dialogue on Learning workshops</a></li>
           <li><a href="offerings/teachers-mentoring.html#in-classroom">In-Classroom Learning and Reflection</a></li>
           <li><a href="offerings/teachers-mentoring.html#competency-assessment">Teachers' PCK competency assessment</a></li>
@@ -553,6 +554,13 @@
     h.addEventListener('click',function(){
       if(window.innerWidth<700){h.classList.toggle('open');}});});
   var y=document.getElementById('year');if(y){y.textContent=new Date().getFullYear();}
+})();
+/* sticky group nav: sit below the sticky site header */
+(function(){
+  var h=document.querySelector('.site-header');
+  if(!h){return;}
+  function set(){document.documentElement.style.setProperty('--hdr',h.offsetHeight+'px');}
+  set();window.addEventListener('resize',set);
 })();
 /* sticky group nav: mark the group currently in view */
 (function(){

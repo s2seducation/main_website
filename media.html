@@ -24,9 +24,21 @@
 .press-item h3,.press-item h4{margin:0 0 var(--s1);font-size:22px}
 .press-item h3 a,.press-item h4 a{color:var(--brown);text-decoration:none}
 .press-item h3 a:hover,.press-item h4 a:hover{color:var(--green);text-decoration:underline}
+/* article thumbnails: text left, thumb right; entries without a thumb keep full width */
+.press-item.has-thumb{display:flex;gap:var(--s3);align-items:flex-start;justify-content:space-between}
+.press-item.has-thumb .press-body{flex:1 1 auto;min-width:0}
+.press-thumb{flex:0 0 200px}
+.press-thumb img{display:block;width:100%;height:auto;border-radius:6px}
+@media(max-width:699px){
+  .press-item.has-thumb{flex-direction:column;gap:var(--s2)}
+  .press-thumb{flex:none;width:100%;max-width:320px;order:-1}
+}
 /* playlist links on the blue band */
 .playlist-links{list-style:none;padding:0;margin:0}
-.playlist-links li{margin-bottom:var(--s2);max-width:68ch}
+.playlist-links li{display:flex;gap:var(--s3);align-items:flex-start;margin-bottom:var(--s3);max-width:68ch}
+.playlist-thumb{flex:0 0 160px}
+.playlist-thumb img{display:block;width:100%;height:auto;border-radius:6px}
+@media(max-width:699px){.playlist-thumb{flex:0 0 112px}}
 </style>
 </head>
 <body>
@@ -77,88 +89,122 @@
 
     <h3>In the press</h3>
     <ul class="press-list">
-      <li class="press-item">
-        <p class="eyebrow">Times of India &middot; January 2025</p>
-        <h4><a href="https://timesofindia.indiatimes.com/city/bengaluru/relaunched-madlabs-seeks-to-make-science-engaging-in-bengaluru/articleshow/117378754.cms" target="_blank" rel="noopener">Relaunched MadLabs seeks to make science engaging in Bengaluru</a></h4>
-        <p>A report on the Madlabs relaunch, which stated that the centre had welcomed more than one lakh visitors in its first three years.</p>
+      <li class="press-item has-thumb">
+        <div class="press-body">
+          <p class="eyebrow">Times of India &middot; January 2025</p>
+          <h4><a href="https://timesofindia.indiatimes.com/city/bengaluru/relaunched-madlabs-seeks-to-make-science-engaging-in-bengaluru/articleshow/117378754.cms" target="_blank" rel="noopener">Relaunched MadLabs seeks to make science engaging in Bengaluru</a></h4>
+          <p>A report on the Madlabs relaunch, which stated that the centre had welcomed more than one lakh visitors in its first three years.</p>
+        </div>
+        <a class="press-thumb" href="https://timesofindia.indiatimes.com/city/bengaluru/relaunched-madlabs-seeks-to-make-science-engaging-in-bengaluru/articleshow/117378754.cms" target="_blank" rel="noopener"><img src="images/media-thumbs/toi-madlabs-relaunch.jpg" width="480" height="270" alt="The Times of India article page for the Madlabs relaunch report" loading="lazy"></a>
       </li>
-      <li class="press-item">
-        <p class="eyebrow">Times of India &middot; December 2023</p>
-        <h4><a href="https://timesofindia.indiatimes.com/city/bengaluru/demystifying-maths-ganitha-mela-2023-a-week-long-mathematics-fair/articleshow/105972991.cms" target="_blank" rel="noopener">Demystifying maths: Ganitha Mela 2023, a week-long mathematics fair</a></h4>
-        <p>Coverage of the five-day public mathematics fair jointly organised by S2S, The Academy Trust and Vishwa Vidyapeeth, with support reported from the Karnataka State Council for Science and Technology.</p>
+      <li class="press-item has-thumb">
+        <div class="press-body">
+          <p class="eyebrow">Times of India &middot; December 2023</p>
+          <h4><a href="https://timesofindia.indiatimes.com/city/bengaluru/demystifying-maths-ganitha-mela-2023-a-week-long-mathematics-fair/articleshow/105972991.cms" target="_blank" rel="noopener">Demystifying maths: Ganitha Mela 2023, a week-long mathematics fair</a></h4>
+          <p>Coverage of the five-day public mathematics fair jointly organised by S2S, The Academy Trust and Vishwa Vidyapeeth, with support reported from the Karnataka State Council for Science and Technology.</p>
+        </div>
+        <a class="press-thumb" href="https://timesofindia.indiatimes.com/city/bengaluru/demystifying-maths-ganitha-mela-2023-a-week-long-mathematics-fair/articleshow/105972991.cms" target="_blank" rel="noopener"><img src="images/media-thumbs/toi-ganitha-mela.jpg" width="480" height="270" alt="Children playing a board game at Ganitha Mela, from the Times of India report" loading="lazy"></a>
       </li>
-      <li class="press-item">
-        <p class="eyebrow">Nature Careers &middot; November 2023</p>
-        <h4><a href="https://www.nature.com/articles/d41586-023-03612-3" target="_blank" rel="noopener">Why these PhD scientists swapped research for secondary-school teaching</a></h4>
-        <p>A Nature Careers feature on scientists who moved into school teaching profiled founder Pankaj Jain and S2S.</p>
-        <!-- Per the inventory: this is a journalism feature, not a peer-reviewed Nature research
-             paper. Do not describe it as a Nature publication. -->
+      <li class="press-item has-thumb">
+        <div class="press-body">
+          <p class="eyebrow">Nature Careers &middot; November 2023</p>
+          <h4><a href="https://www.nature.com/articles/d41586-023-03612-3" target="_blank" rel="noopener">Why these PhD scientists swapped research for secondary-school teaching</a></h4>
+          <p>A Nature Careers feature on scientists who moved into school teaching profiled founder Pankaj Jain and S2S.</p>
+          <!-- Per the inventory: this is a journalism feature, not a peer-reviewed Nature research
+               paper. Do not describe it as a Nature publication. -->
+        </div>
+        <a class="press-thumb" href="https://www.nature.com/articles/d41586-023-03612-3" target="_blank" rel="noopener"><img src="images/media-thumbs/nature-careers.jpg" width="480" height="270" alt="A scientist-turned-teacher working with students outdoors, from the Nature Careers feature" loading="lazy"></a>
       </li>
-      <li class="press-item">
-        <p class="eyebrow">Times of India &middot; April 2022</p>
-        <h4><a href="https://timesofindia.indiatimes.com/city/bengaluru/scientists-come-together-to-set-up-park/articleshow/90736410.cms" target="_blank" rel="noopener">Scientists come together to set up park</a></h4>
-        <p>The launch of Madlabs: a 2,000 sq ft self-directed learning park set up in Bengaluru by a multidisciplinary team of scientists, educators and designers.</p>
+      <li class="press-item has-thumb">
+        <div class="press-body">
+          <p class="eyebrow">Times of India &middot; April 2022</p>
+          <h4><a href="https://timesofindia.indiatimes.com/city/bengaluru/scientists-come-together-to-set-up-park/articleshow/90736410.cms" target="_blank" rel="noopener">Scientists come together to set up park</a></h4>
+          <p>The launch of Madlabs: a 2,000 sq ft self-directed learning park set up in Bengaluru by a multidisciplinary team of scientists, educators and designers.</p>
+        </div>
+        <a class="press-thumb" href="https://timesofindia.indiatimes.com/city/bengaluru/scientists-come-together-to-set-up-park/articleshow/90736410.cms" target="_blank" rel="noopener"><img src="images/media-thumbs/toi-park.jpg" width="480" height="270" alt="Children exploring a water play table, from the Times of India report" loading="lazy"></a>
       </li>
-      <li class="press-item">
-        <p class="eyebrow">Times of India video &middot; April 2022</p>
-        <h4><a href="https://timesofindia.indiatimes.com/videos/toi-original/bengaluru-scientist-turned-educators-create-one-of-a-kind-theme-park/videoshow/90744620.cms" target="_blank" rel="noopener">Scientist-turned-educators create one-of-a-kind theme park</a></h4>
-        <p>A video feature on the team behind Madlabs.</p>
-        <!-- Link only, do not embed: the inventory flags this asset as subject to the
-             publisher's embed and licensing terms. -->
+      <li class="press-item has-thumb">
+        <div class="press-body">
+          <p class="eyebrow">Times of India video &middot; April 2022</p>
+          <h4><a href="https://timesofindia.indiatimes.com/videos/toi-original/bengaluru-scientist-turned-educators-create-one-of-a-kind-theme-park/videoshow/90744620.cms" target="_blank" rel="noopener">Scientist-turned-educators create one-of-a-kind theme park</a></h4>
+          <p>A video feature on the team behind Madlabs.</p>
+          <!-- Link only, do not embed: the inventory flags this asset as subject to the
+               publisher's embed and licensing terms. -->
+        </div>
+        <a class="press-thumb" href="https://timesofindia.indiatimes.com/videos/toi-original/bengaluru-scientist-turned-educators-create-one-of-a-kind-theme-park/videoshow/90744620.cms" target="_blank" rel="noopener"><img src="images/media-thumbs/toi-video-park.jpg" width="480" height="270" alt="A colourful Madlabs installation wall, still from the Times of India video" loading="lazy"></a>
       </li>
-      <li class="press-item">
-        <p class="eyebrow">Times of India &middot; February 2022</p>
-        <h4><a href="https://timesofindia.indiatimes.com/india/this-science-day-will-see-new-approach-to-kindle-curiosity-make-science-fun/articleshow/89731380.cms" target="_blank" rel="noopener">This Science Day will see new approach to kindle curiosity, make science fun</a></h4>
-        <p>On Science Week 2022, implemented by the Indian Academy of Sciences and The Academy Trust in collaboration with S2S, with public talks, explorations for students and teacher sessions.</p>
+      <li class="press-item has-thumb">
+        <div class="press-body">
+          <p class="eyebrow">Times of India &middot; February 2022</p>
+          <h4><a href="https://timesofindia.indiatimes.com/india/this-science-day-will-see-new-approach-to-kindle-curiosity-make-science-fun/articleshow/89731380.cms" target="_blank" rel="noopener">This Science Day will see new approach to kindle curiosity, make science fun</a></h4>
+          <p>On Science Week 2022, implemented by the Indian Academy of Sciences and The Academy Trust in collaboration with S2S, with public talks, explorations for students and teacher sessions.</p>
+        </div>
+        <a class="press-thumb" href="https://timesofindia.indiatimes.com/india/this-science-day-will-see-new-approach-to-kindle-curiosity-make-science-fun/articleshow/89731380.cms" target="_blank" rel="noopener"><img src="images/media-thumbs/toi-science-day.jpg" width="480" height="270" alt="The Times of India article page for the Science Day report" loading="lazy"></a>
       </li>
-      <li class="press-item">
-        <p class="eyebrow">The New Indian Express &middot; February 2022</p>
-        <h4><a href="https://www.newindianexpress.com/cities/bengaluru/2022/Feb/22/science-week-will-keep-wonders-alive-for-students-and-teachers-2422245.html" target="_blank" rel="noopener">Science Week will keep wonders alive for students and teachers</a></h4>
-        <p>Independent coverage of Science Week's design and the partnership behind it.</p>
+      <li class="press-item has-thumb">
+        <div class="press-body">
+          <p class="eyebrow">The New Indian Express &middot; February 2022</p>
+          <h4><a href="https://www.newindianexpress.com/cities/bengaluru/2022/Feb/22/science-week-will-keep-wonders-alive-for-students-and-teachers-2422245.html" target="_blank" rel="noopener">Science Week will keep wonders alive for students and teachers</a></h4>
+          <p>Independent coverage of Science Week's design and the partnership behind it.</p>
+        </div>
+        <a class="press-thumb" href="https://www.newindianexpress.com/cities/bengaluru/2022/Feb/22/science-week-will-keep-wonders-alive-for-students-and-teachers-2422245.html" target="_blank" rel="noopener"><img src="images/media-thumbs/nie-science-week.jpg" width="480" height="270" alt="Illustration of a student learning at home, from The New Indian Express article" loading="lazy"></a>
       </li>
-      <li class="press-item">
-        <p class="eyebrow">Bangalore Mirror &middot; October 2020</p>
-        <h4><a href="https://bangaloremirror.indiatimes.com/bangalore/others/tv-time-is-lesson-time-for-many-now/articleshow/78608780.cms" target="_blank" rel="noopener">TV time is lesson time for many now</a></h4>
-        <p>On S2S's televised science and mathematics lessons under PM eVidya and DIKSHA during the pandemic, focused on observation, questioning and thinking.</p>
+      <li class="press-item has-thumb">
+        <div class="press-body">
+          <p class="eyebrow">Bangalore Mirror &middot; October 2020</p>
+          <h4><a href="https://bangaloremirror.indiatimes.com/bangalore/others/tv-time-is-lesson-time-for-many-now/articleshow/78608780.cms" target="_blank" rel="noopener">TV time is lesson time for many now</a></h4>
+          <p>On S2S's televised science and mathematics lessons under PM eVidya and DIKSHA during the pandemic, focused on observation, questioning and thinking.</p>
+        </div>
+        <a class="press-thumb" href="https://bangaloremirror.indiatimes.com/bangalore/others/tv-time-is-lesson-time-for-many-now/articleshow/78608780.cms" target="_blank" rel="noopener"><img src="images/media-thumbs/bm-tv-time.jpg" width="480" height="270" alt="Children watching a televised lesson at home, from the Bangalore Mirror report" loading="lazy"></a>
       </li>
-      <li class="press-item">
-        <p class="eyebrow">Bangalore Mirror &middot; May 2020</p>
-        <h4><a href="https://bangaloremirror.indiatimes.com/bangalore/others/young-students-can-discover-joys-of-science-with-iisc-dons/articleshow/75665423.cms" target="_blank" rel="noopener">Young students can discover joys of science with IISc dons</a></h4>
-        <p>On Explore@Home, free online science and mathematics explorations offered by a team of PhD-trained educators from IISc and NUS.</p>
+      <li class="press-item has-thumb">
+        <div class="press-body">
+          <p class="eyebrow">Bangalore Mirror &middot; May 2020</p>
+          <h4><a href="https://bangaloremirror.indiatimes.com/bangalore/others/young-students-can-discover-joys-of-science-with-iisc-dons/articleshow/75665423.cms" target="_blank" rel="noopener">Young students can discover joys of science with IISc dons</a></h4>
+          <p>On Explore@Home, free online science and mathematics explorations offered by a team of PhD-trained educators from IISc and NUS.</p>
+        </div>
+        <a class="press-thumb" href="https://bangaloremirror.indiatimes.com/bangalore/others/young-students-can-discover-joys-of-science-with-iisc-dons/articleshow/75665423.cms" target="_blank" rel="noopener"><img src="images/media-thumbs/bm-iisc-dons.jpg" width="480" height="270" alt="Visitors outside the IISc main building, from the Bangalore Mirror report" loading="lazy"></a>
       </li>
-      <li class="press-item">
-        <p class="eyebrow">CollegeDekho &middot; May 2020</p>
-        <h4><a href="https://www.collegedekho.com/news/iisc-maths-science-interactive-sessions-19514/" target="_blank" rel="noopener">Free interactive maths and science sessions</a></h4>
-        <p>Further coverage of the free pandemic learning sessions.</p>
+      <li class="press-item has-thumb">
+        <div class="press-body">
+          <p class="eyebrow">CollegeDekho &middot; May 2020</p>
+          <h4><a href="https://www.collegedekho.com/news/iisc-maths-science-interactive-sessions-19514/" target="_blank" rel="noopener">Free interactive maths and science sessions</a></h4>
+          <p>Further coverage of the free pandemic learning sessions.</p>
+        </div>
+        <a class="press-thumb" href="https://www.collegedekho.com/news/iisc-maths-science-interactive-sessions-19514/" target="_blank" rel="noopener"><img src="images/media-thumbs/collegedekho.jpg" width="480" height="270" alt="Illustration of a student with an open book, from the CollegeDekho article" loading="lazy"></a>
       </li>
     </ul>
 
     <h3>Institutional and school records</h3>
     <ul class="press-list">
-      <li class="press-item">
-        <p class="eyebrow">Cambridge School Noida &middot; May 2026</p>
-        <h4><a href="https://noida.cambridgeschool.edu.in/teacher-workshops-and-seminars-2026-2027/" target="_blank" rel="noopener">Dialogue on Learning Math for primary teachers</a></h4>
-        <p>The school's workshop record names the S2S team facilitating Dialogue on Learning Math for its primary mathematics teachers.</p>
+      <li class="press-item has-thumb">
+        <div class="press-body">
+          <p class="eyebrow">Cambridge School Noida &middot; May 2026</p>
+          <h4><a href="https://noida.cambridgeschool.edu.in/teacher-workshops-and-seminars-2026-2027/" target="_blank" rel="noopener">Dialogue on Learning Math for primary teachers</a></h4>
+          <p>The school's workshop record names the S2S team facilitating Dialogue on Learning Math for its primary mathematics teachers.</p>
+        </div>
+        <a class="press-thumb" href="https://noida.cambridgeschool.edu.in/teacher-workshops-and-seminars-2026-2027/" target="_blank" rel="noopener"><img src="images/media-thumbs/cambridge-noida.jpg" width="480" height="270" alt="Cambridge School Noida's workshop and seminar page for teachers" loading="lazy"></a>
       </li>
-      <li class="press-item">
-        <p class="eyebrow">St Joseph's School, Bengaluru &middot; July 2024</p>
-        <h4><a href="https://sjscbse.edu.in/newsDetail.php?news_id=MjE4" target="_blank" rel="noopener">Hands-on mathematics workshop for teachers</a></h4>
-        <p>The school's record of a workshop facilitated by Pankaj Jain documents its objectives, activities and positive teacher feedback.</p>
-      </li>
-      <li class="press-item">
-        <p class="eyebrow">Vishwa Vidyapeeth &middot; December 2023</p>
-        <h4><a href="https://vishwavidyapeeth.edu.in/ganitha-mela/" target="_blank" rel="noopener">Ganitha Mela 2023</a></h4>
-        <p>The partner school's own event record and description of the mathematics fair.</p>
+      <li class="press-item has-thumb">
+        <div class="press-body">
+          <p class="eyebrow">Vishwa Vidyapeeth &middot; December 2023</p>
+          <h4><a href="https://vishwavidyapeeth.edu.in/ganitha-mela/" target="_blank" rel="noopener">Ganitha Mela 2023</a></h4>
+          <p>The partner school's own event record and description of the mathematics fair.</p>
+        </div>
+        <a class="press-thumb" href="https://vishwavidyapeeth.edu.in/ganitha-mela/" target="_blank" rel="noopener"><img src="images/media-thumbs/vishwa-vidyapeeth.jpg" width="480" height="270" alt="A sketch of Srinivasa Ramanujan, from Vishwa Vidyapeeth's Ganitha Mela page" loading="lazy"></a>
       </li>
       <li class="press-item">
         <p class="eyebrow">VBUSS symposium proceedings &middot; 2023 &middot; PDF</p>
         <h4><a href="https://vbuss.org/sites/vbuss.org/files/NEP_2020_Biology_for%20print.pdf" target="_blank" rel="noopener">NEP 2020 and biology textbooks: national symposium proceedings</a></h4>
         <p>Pankaj Jain served on the Scientific Advisory Committee and presented inquiry-based pedagogy at the 2022 IIT (BHU) symposium; the published proceedings name S2S as a collaborator.</p>
       </li>
-      <li class="press-item">
-        <p class="eyebrow">IISc Connect &middot; December 2021</p>
-        <h4><a href="https://connect.iisc.ac.in/2021/12/making-learning-fun/" target="_blank" rel="noopener">Making learning fun</a></h4>
-        <p>A long-form IISc story documenting S2S's origins, multi-year school engagement and inquiry-based pedagogy.</p>
+      <li class="press-item has-thumb">
+        <div class="press-body">
+          <p class="eyebrow">IISc Connect &middot; December 2021</p>
+          <h4><a href="https://connect.iisc.ac.in/2021/12/making-learning-fun/" target="_blank" rel="noopener">Making learning fun</a></h4>
+          <p>A long-form IISc story documenting S2S's origins, multi-year school engagement and inquiry-based pedagogy.</p>
+        </div>
+        <a class="press-thumb" href="https://connect.iisc.ac.in/2021/12/making-learning-fun/" target="_blank" rel="noopener"><img src="images/media-thumbs/iisc-connect.jpg" width="480" height="270" alt="The IISc Connect story Making Learning Fun" loading="lazy"></a>
       </li>
     </ul>
   </div>
@@ -233,30 +279,42 @@
         <p>By Gowri Satya, Ashwin Guha, Shravan S K and Shivkumar: a classroom mathematics resource, with a published addendum of further examples and extensions.</p>
         <p><a class="arrow-link" href="https://publications.azimpremjiuniversity.edu.in/3344/" target="_blank" rel="noopener">Read the addendum</a></p>
       </li>
-      <li class="press-item">
-        <p class="eyebrow">Times of India Voices &middot; February 2022</p>
-        <h3><a href="https://timesofindia.indiatimes.com/blogs/voices/lets-swim-but-wait-no-swimming/" target="_blank" rel="noopener">Let's swim, but wait, no swimming</a></h3>
-        <p>An education essay by Pankaj Jain on curiosity, questioning and learning.</p>
+      <li class="press-item has-thumb">
+        <div class="press-body">
+          <p class="eyebrow">Times of India Voices &middot; February 2022</p>
+          <h3><a href="https://timesofindia.indiatimes.com/blogs/voices/lets-swim-but-wait-no-swimming/" target="_blank" rel="noopener">Let's swim, but wait, no swimming</a></h3>
+          <p>An education essay by Pankaj Jain on curiosity, questioning and learning.</p>
+        </div>
+        <a class="press-thumb" href="https://timesofindia.indiatimes.com/blogs/voices/lets-swim-but-wait-no-swimming/" target="_blank" rel="noopener"><img src="images/media-thumbs/toi-voices-swim.jpg" width="480" height="270" alt="The Times of India Voices essay page" loading="lazy"></a>
       </li>
       <li class="press-item">
         <p class="eyebrow">Sawaliram &middot; June 2021</p>
         <h3><a href="https://sawaliram.org/article/outings-and-musings-121" target="_blank" rel="noopener">Outings and musings</a></h3>
         <p>Mrinal Shah's classroom nature-walk reflection on inquiry in school science.</p>
       </li>
-      <li class="press-item">
-        <p class="eyebrow">Azim Premji University &middot; 2021</p>
-        <h3><a href="https://azimpremjiuniversity.edu.in/revelling-in-our-soundscape" target="_blank" rel="noopener">Revelling in our soundscape</a></h3>
-        <p>Mrinal Shah's hands-on classroom exploration of sound.</p>
+      <li class="press-item has-thumb">
+        <div class="press-body">
+          <p class="eyebrow">Azim Premji University &middot; 2021</p>
+          <h3><a href="https://azimpremjiuniversity.edu.in/revelling-in-our-soundscape" target="_blank" rel="noopener">Revelling in our soundscape</a></h3>
+          <p>Mrinal Shah's hands-on classroom exploration of sound.</p>
+        </div>
+        <a class="press-thumb" href="https://azimpremjiuniversity.edu.in/revelling-in-our-soundscape" target="_blank" rel="noopener"><img src="images/media-thumbs/apu-soundscape.jpg" width="480" height="270" alt="Coloured drinking straws used in the sound exploration, from the article" loading="lazy"></a>
       </li>
-      <li class="press-item">
-        <p class="eyebrow">Azim Premji University &middot; 2021</p>
-        <h3><a href="https://publications.azimpremjiuniversity.edu.in/2849/" target="_blank" rel="noopener">And they took a deep breath!</a></h3>
-        <p>Mrinal Shah's classroom resource and reflection on breathing and respiration.</p>
+      <li class="press-item has-thumb">
+        <div class="press-body">
+          <p class="eyebrow">Azim Premji University &middot; 2021</p>
+          <h3><a href="https://publications.azimpremjiuniversity.edu.in/2849/" target="_blank" rel="noopener">And they took a deep breath!</a></h3>
+          <p>Mrinal Shah's classroom resource and reflection on breathing and respiration.</p>
+        </div>
+        <a class="press-thumb" href="https://publications.azimpremjiuniversity.edu.in/2849/" target="_blank" rel="noopener"><img src="images/media-thumbs/apu-deep-breath.jpg" width="480" height="270" alt="The Azim Premji University repository record for the article" loading="lazy"></a>
       </li>
-      <li class="press-item">
-        <p class="eyebrow">The Life of Science &middot; 2018-20</p>
-        <h3><a href="https://thelifeofscience.com/author/mrinal-shah/" target="_blank" rel="noopener">Author archive: Mrinal Shah</a></h3>
-        <p>Reporting, interviews and explainers on scientists' work, women in science and public understanding of research.</p>
+      <li class="press-item has-thumb">
+        <div class="press-body">
+          <p class="eyebrow">The Life of Science &middot; 2018-20</p>
+          <h3><a href="https://thelifeofscience.com/author/mrinal-shah/" target="_blank" rel="noopener">Author archive: Mrinal Shah</a></h3>
+          <p>Reporting, interviews and explainers on scientists' work, women in science and public understanding of research.</p>
+        </div>
+        <a class="press-thumb" href="https://thelifeofscience.com/author/mrinal-shah/" target="_blank" rel="noopener"><img src="images/media-thumbs/tlos-mrinal.jpg" width="480" height="270" alt="Mrinal Shah's author page on The Life of Science" loading="lazy"></a>
       </li>
     </ul>
   </div>
@@ -319,10 +377,22 @@
     <!-- Video archives: the inventory's public playlist library. -->
     <h3>Video archives</h3>
     <ul class="playlist-links">
-      <li><a class="arrow-link" href="https://www.youtube.com/playlist?list=PLew1fMNqV_pV5ttdfJxrfL9TXMFCwqmbr" target="_blank" rel="noopener">Explore@Home playlist</a><br>Free online explorations launched during the pandemic, retained as a public archive.</li>
-      <li><a class="arrow-link" href="https://www.youtube.com/playlist?list=PLew1fMNqV_pV6Kl86X3aH8DIKPeF3MJ80" target="_blank" rel="noopener">Science Week 2022 playlist</a><br>All the talks and explorations from the week, including the seven above.</li>
-      <li><a class="arrow-link" href="https://www.youtube.com/playlist?list=PLew1fMNqV_pXeIPYantoR4IyZ3UP1QPic" target="_blank" rel="noopener">Science for Teachers playlist</a><br>Teacher sessions and education conversations.</li>
-      <li><a class="arrow-link" href="https://www.youtube.com/playlist?list=PLew1fMNqV_pXV6mjJ2J3Qa9-_g8WBXqpP" target="_blank" rel="noopener">Education and NEP playlist</a><br>Public conversations on education and the National Education Policy.</li>
+      <li>
+        <a class="playlist-thumb" href="https://www.youtube.com/playlist?list=PLew1fMNqV_pV5ttdfJxrfL9TXMFCwqmbr" target="_blank" rel="noopener"><img src="images/media-thumbs/yt-explore-home.jpg" width="480" height="270" alt="Still from an Explore@Home session on how ice melts in salt water" loading="lazy"></a>
+        <div><a class="arrow-link" href="https://www.youtube.com/playlist?list=PLew1fMNqV_pV5ttdfJxrfL9TXMFCwqmbr" target="_blank" rel="noopener">Explore@Home playlist</a><br>Free online explorations launched during the pandemic, retained as a public archive.</div>
+      </li>
+      <li>
+        <a class="playlist-thumb" href="https://www.youtube.com/playlist?list=PLew1fMNqV_pV6Kl86X3aH8DIKPeF3MJ80" target="_blank" rel="noopener"><img src="images/media-thumbs/yt-science-week.jpg" width="480" height="270" alt="The Science Week 2022 programme poster, from the playlist" loading="lazy"></a>
+        <div><a class="arrow-link" href="https://www.youtube.com/playlist?list=PLew1fMNqV_pV6Kl86X3aH8DIKPeF3MJ80" target="_blank" rel="noopener">Science Week 2022 playlist</a><br>All the talks and explorations from the week, including the seven above.</div>
+      </li>
+      <li>
+        <a class="playlist-thumb" href="https://www.youtube.com/playlist?list=PLew1fMNqV_pXeIPYantoR4IyZ3UP1QPic" target="_blank" rel="noopener"><img src="images/media-thumbs/yt-science-teachers.jpg" width="480" height="270" alt="Still from a Joy of Learning Science session for teachers, from the playlist" loading="lazy"></a>
+        <div><a class="arrow-link" href="https://www.youtube.com/playlist?list=PLew1fMNqV_pXeIPYantoR4IyZ3UP1QPic" target="_blank" rel="noopener">Science for Teachers playlist</a><br>Teacher sessions and education conversations.</div>
+      </li>
+      <li>
+        <a class="playlist-thumb" href="https://www.youtube.com/playlist?list=PLew1fMNqV_pXV6mjJ2J3Qa9-_g8WBXqpP" target="_blank" rel="noopener"><img src="images/media-thumbs/yt-education-nep.jpg" width="480" height="270" alt="Two students looking into a microscope, from the playlist" loading="lazy"></a>
+        <div><a class="arrow-link" href="https://www.youtube.com/playlist?list=PLew1fMNqV_pXV6mjJ2J3Qa9-_g8WBXqpP" target="_blank" rel="noopener">Education and NEP playlist</a><br>Public conversations on education and the National Education Policy.</div>
+      </li>
     </ul>
   </div>
 </section>
@@ -346,13 +416,13 @@
           <li><a href="school-partnerships.html">How a partnership works</a></li>
           <li><a href="offerings.html">Everything we offer</a></li>
           <li><a href="contact.html">Partner with us</a></li>
-          <li><a href="#">Download the free ebook</a></li><!-- [PLACEHOLDER] ebook link -->
+          <li><a href="#">Teaching Division through Inquiry - Teachers resource</a></li><!-- [PLACEHOLDER] ebook link -->
         </ul>
       </div>
       <div class="fcol">
         <h4>Teachers' mentoring</h4>
         <ul>
-          <li><a href="offerings/teachers-mentoring.html">Learn2Learn and teacher mentoring</a></li>
+          <li><a href="offerings/teachers-mentoring.html">Pedagogical and conceptual mentoring</a></li>
           <li><a href="offerings/teachers-mentoring.html#cpd-workshops">Dialogue on Learning workshops</a></li>
           <li><a href="offerings/teachers-mentoring.html#in-classroom">In-Classroom Learning and Reflection</a></li>
           <li><a href="offerings/teachers-mentoring.html#competency-assessment">Teachers' PCK competency assessment</a></li>

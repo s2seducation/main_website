@@ -32,14 +32,17 @@
 <style>
 /* homepage-only styles */
 .hero-grid{display:grid;gap:var(--s5);align-items:center}
-@media(min-width:700px){.hero-grid{grid-template-columns:6fr 6fr}}
-/* hero type: the tap is the centrepiece, so the supporting text drops a step
-   (h1 56->50, lead 21->19, eyebrow 15->14, buttons 18->17); the question in the
-   ponder cloud keeps its size */
-.hero h1{font-size:clamp(32px,4.6vw,50px)}
-.hero .eyebrow{font-size:14px}
+@media(min-width:700px){
+  .hero-grid{grid-template-columns:6fr 6fr}
+  /* tap illustration left, text right on desktop; text stays first on mobile */
+  .hero-copy{order:2}
+  .hero-tap{order:1}
+}
+/* hero type: the tap is the centrepiece; h1 a step smaller again this round */
+.hero h1{font-size:clamp(22px,3.2vw,35px)}
 .hero .lead{font-size:19px}
 .hero .btn{font-size:17px}
+.hero-copy{max-width:560px}
 .tap-wrap{display:flex;gap:var(--s2);align-items:center}
 .tap-fig{cursor:pointer;border:0;background:none;padding:0;display:block;flex:0 0 46%}
 .tap-fig img{width:100%}
@@ -47,17 +50,35 @@
   background:url(images/illustration-ponder-cloud.png) no-repeat center;background-size:100% 100%;
   padding:30px 34px}
 .tap-q p{font-size:19px;margin:0;color:var(--brown)}
-.tap-hint{font-size:14px;color:var(--brown);text-align:center;margin-top:var(--s1)}
+/* the Observe / Discuss / Discover / Explore chips: their own row, shown on the last question */
+.tap-chips{list-style:none;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;
+  padding:0;margin:var(--s3) 0 0}
+.tap-chips[hidden]{display:none}
+.tap-chips li{font-family:var(--font-head);color:var(--brown);background:var(--yellow);
+  border-radius:999px;padding:6px 18px;font-size:17px;margin:0}
+/* carousel affordance: dots + arrows under the question area */
+.tap-nav{display:flex;align-items:center;justify-content:center;gap:var(--s2);margin-top:var(--s3)}
+.tap-nav[hidden]{display:none}
+.tap-dots{display:flex;gap:10px;align-items:center}
+.tap-dot{width:14px;height:14px;border-radius:50%;border:2px solid var(--brown);
+  background:transparent;padding:0;cursor:pointer}
+.tap-dot[aria-current="true"]{background:var(--green);border-color:var(--green)}
+.tap-arrow{width:38px;height:38px;border-radius:50%;border:2px solid var(--brown);
+  background:var(--cream-alt);color:var(--brown);font-size:18px;line-height:1;cursor:pointer;
+  display:flex;align-items:center;justify-content:center}
+.tap-arrow:disabled{opacity:.35;cursor:default}
 @media (prefers-reduced-motion: no-preference){
   .tap-q p,.tap-fig img{transition:opacity .3s ease}
   .tap-fading .tap-q p,.tap-fading .tap-fig img{opacity:0}
 }
 /* scroll-driven hero pinning: applied only when JS adds .pinned on wide screens.
    Below 700px, with reduced motion, or with JS off nothing here applies and the
-   hero is a normal tap-to-advance block - scroll is never trapped. */
+   hero is a normal tap-to-advance block - scroll is never trapped.
+   --hdr is the measured sticky-header height (set by JS), so the pinned hero
+   sits below the header instead of sliding under it. */
 @media(min-width:700px){
-  .hero-pin.pinned .hero-sticky{position:sticky;top:0;min-height:100vh;
-    display:flex;align-items:center}
+  .hero-pin.pinned .hero-sticky{position:sticky;top:var(--hdr,0px);
+    min-height:calc(100vh - var(--hdr,0px));display:flex;align-items:center}
 }
 /* proof numbers: light ground, big Marcellus numerals, brush underline */
 .band-proof-lite{background:var(--tint-curriculum);padding:var(--s5) 0;text-align:center}
@@ -77,10 +98,16 @@
 .qblock .qmark{width:44px;height:auto;display:block;margin:0 0 var(--s2)}
 .qblock footer{font-size:16px;color:var(--brown);margin-top:var(--s2)}
 .qblock p:last-of-type{margin-bottom:0}
-.quote-snehal{max-width:760px;margin:var(--s5) 0}
+.quote-snehal{max-width:760px;margin:var(--s5) auto}
 .quote-feature{max-width:900px;margin:0 auto var(--s3)}
-.quote-pair{display:grid;gap:var(--s3)}
+.quote-pair{display:grid;gap:var(--s3);max-width:1000px;margin:0 auto}
 @media(min-width:700px){.quote-pair{grid-template-columns:1fr 1fr}}
+/* centre the Snehal block and the quote pair; text centres on wide screens only
+   (centred text over a narrow mobile column reads worse, so it stays left there) */
+@media(min-width:700px){
+  .quote-snehal,.quote-pair .qblock{text-align:center}
+  .quote-snehal .qmark,.quote-pair .qblock .qmark{margin-left:auto;margin-right:auto}
+}
 /* ebook download block */
 .ebook-block{display:grid;gap:var(--s4);align-items:center;background:var(--white);
   border-radius:var(--radius-card);box-shadow:var(--shadow);padding:var(--s4);max-width:820px;
@@ -101,10 +128,10 @@
 .logo-tile{height:68px;display:flex;align-items:center;justify-content:center}
 .logo-wall img{max-height:68px;width:auto;max-width:150px;object-fit:contain}
 .logo-name{font-size:14px;line-height:1.3;color:var(--brown);max-width:180px}
-.logo-nameonly{font-family:var(--font-head);font-size:17px;line-height:1.25;color:var(--brown);
-  background:var(--cream-alt);border-radius:var(--radius-card);padding:10px 14px;
-  display:flex;align-items:center;justify-content:center;height:68px}
-.map-india{max-width:420px;margin:var(--s4) auto 0}
+.logo-group-head{font-size:16px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--brown);text-align:center;margin:var(--s4) 0 var(--s3)}
+.map-india{margin:var(--s4) auto 0;text-align:center}
+.map-india img{max-height:560px;max-width:100%;width:auto;height:auto;margin:0 auto}
 .founder-ph{width:100%;aspect-ratio:3/4;border-radius:var(--radius-card);background:var(--cream-alt);
   display:flex;align-items:center;justify-content:center;font-family:var(--font-head);
   font-size:56px;color:var(--green)}
@@ -121,6 +148,12 @@
 .band-action label{color:var(--cream)}
 .band-action .contact-aside a{color:var(--cream)}
 .band-action .consent{font-size:15px}
+.band-action .consent a{color:var(--cream)}
+.optin-row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;margin:var(--s3) 0}
+.optin-row input[type="checkbox"]{width:20px;height:20px;margin-top:2px;flex:0 0 auto}
+.optin-row label{margin:0;font-weight:400;flex:1;min-width:0}
+.optin-row .error-text{flex-basis:100%;margin:0}
+.band-action .error-text{color:var(--cream)}
 .band-action{text-align:left}
 .band-action .h-close{margin-bottom:var(--s2)}
 .fgrid{display:grid;gap:0 var(--s3)}
@@ -160,23 +193,32 @@
 <div class="hero-pin" id="hero-pin">
 <section class="band band-cream hero-sticky">
   <div class="container hero-grid hero">
-    <div>
-      <p class="eyebrow">For school leaders</p>
-      <h1>Creating joyfully challenging classrooms. Building the systems that sustain them.</h1>
-      <p class="lead measure">Seed2Sapling is the academic partner a school works with over years. Books, teacher mentoring, competency-based assessment and learning spaces from one team, in your classrooms through the year. Our co-founders served on the NCF National Focus Group and on the NCERT textbook development team.</p>
+    <div class="hero-copy">
+      <h1>Creating joyfully challenging classrooms. Building school systems that sustain them.</h1>
+      <p class="lead measure">Seed2Sapling is a multi year academic partner for schools. We work on school learning culture, teacher mentoring, end to end competency based curriculum support (pedagogy, assessment, experiential learning books and exploratory kits) and learning spaces from one team. Our co-founders served on the NCF National Focus Group and are part of the NCERT textbook development team.</p>
       <div class="btn-row">
-        <a class="btn btn-primary" href="contact.html">Partner with us</a>
-        <a class="btn btn-secondary" href="#">Download a free eBook</a><!-- [PLACEHOLDER] ebook link -->
+        <a class="btn btn-primary" href="school-partnerships.html">Partner with us</a>
+        <a class="btn btn-secondary" href="#">Teaching Division through Inquiry - Teachers resource</a><!-- [PLACEHOLDER] ebook link -->
       </div>
     </div>
-    <div>
+    <div class="hero-tap">
       <div class="tap-wrap">
         <button class="tap-fig" id="tap-fig" aria-label="Tap to see the next question">
           <img id="tap-img" src="images/tap-animated.gif" width="338" height="714" alt="A hand-drawn running tap, the water narrowing as it falls">
         </button>
         <div class="tap-q" aria-live="polite"><p id="tap-text">Ever wondered why water narrows as it falls?</p></div>
       </div>
-      <p class="tap-hint">Tap the tap, or just keep scrolling.</p>
+      <ul class="tap-chips" id="tap-chips" hidden>
+        <li>Observe</li>
+        <li>Discuss</li>
+        <li>Discover</li>
+        <li>Explore</li>
+      </ul>
+      <div class="tap-nav" id="tap-nav" role="group" aria-label="Hero questions" hidden>
+        <button class="tap-arrow" id="tap-prev" type="button" aria-label="Previous question">&#8592;</button>
+        <div class="tap-dots" id="tap-dots"></div>
+        <button class="tap-arrow" id="tap-next" type="button" aria-label="Next question">&#8594;</button>
+      </div>
     </div>
   </div>
 </section>
@@ -210,7 +252,8 @@
       <div>
         <p class="eyebrow">In the classroom</p>
         <h2 class="brush-h mt0">Where did the water go?</h2>
-        <p class="measure">A teacher wipes the blackboard clean with a wet cloth as the class begins. She pauses, and points at the slowly drying board. "Where did all the water go?" Some children answer at once: "It dried." "Yes, but where did it go?" Did it seep inside the board? Did it just vanish? Children crowd behind the blackboard to look.</p>
+        <p class="measure">A teacher wipes the blackboard clean with a wet cloth as the class begins. She pauses, and points at the slowly drying board. "Where did all the water go?"</p>
+        <p class="measure">Some children answer at once: "It dried." "Yes, but where did it go?" Did it seep inside the board? Did it just vanish? Children crowd behind the blackboard to look.</p>
         <p class="measure"><strong>That single question changed the energy of the class.</strong></p>
       </div>
       <figure>
@@ -233,14 +276,16 @@
 
     <div class="ebook-block">
       <div class="ebook-cover" aria-hidden="true">
-        <span class="ttl">Learning Division the Anubhooti Way</span>
+        <!-- Drawn cover follows the actual PDF cover's "Learning Math the ANUBHOOTI way" formula -->
+        <span class="ttl">Learning Math the ANUBHOOTI way</span>
         <span class="rule"></span>
         <span class="pub">Seed2Sapling Education</span>
       </div>
       <div class="ebook-copy">
-        <h3>Learning Division the Anubhooti Way</h3><!-- was "[PLACEHOLDER] Ten questions that changed a classroom"; the built ebook's real title now shown -->
-        <p>A short ebook of real classroom moments from our partner schools, and what the teacher did next. Free.</p>
-        <p class="mb0"><a class="btn btn-primary" href="#">Download the ebook</a></p><!-- [PLACEHOLDER] same form as section 12, hidden source=ebook -->
+        <h3>Learning Division through Inquiry</h3>
+        <p><strong>How can a simple exploration help children discover multiple methods of division?</strong></p>
+        <p>Download a resource with a real classroom story where students build their own strategies for division, an activity guide to recreate this exploration in your classroom, and competency-based assessment questions to extend their thinking.</p>
+        <p class="mb0"><a class="btn btn-primary" href="#">Download the resource</a></p><!-- [PLACEHOLDER] same form as section 12, hidden source=ebook -->
       </div>
     </div>
   </div>
@@ -295,80 +340,39 @@
     <h2 class="brush-h mt0">Schools and institutions we work with</h2>
     <p class="lead">50+ schools across India. 95%+ renew, year on year.</p>
 
-    <h3 class="brush-h">Schools</h3>
-    <!-- Display order: alphabetical for now. The team will send back a preferred order
-         (see website/partner-logo-order.md); reorder the <li> rows to match when it arrives. -->
+    <!-- Corpus Christi caveat (from the logo-sourcing round): the logo is from
+         ccs.edu.in, Nagercoil, Tamil Nadu - no Bengaluru school of that name found
+         online. Evidence points to it being the right school (correspondent, teacher
+         names, Anneka's role) but CONFIRM with Janani before launch. -->
+    <h3 class="logo-group-head">Partner schools</h3>
     <ul class="logo-wall">
-      <li><span class="logo-tile"><img src="images/logo-school-cambridge-group-of-schools.png" width="337" height="400" alt="Cambridge Group of Schools" loading="lazy"></span><span class="logo-name">Cambridge Group of Schools</span></li>
-      <li><span class="logo-tile"><img src="images/logo-school-deens-academy.png" width="169" height="153" alt="Deens Academy" loading="lazy"></span><span class="logo-name">Deens Academy</span></li>
-      <li><span class="logo-tile"><img src="images/logo-school-delhi-public-school.png" width="215" height="255" alt="Delhi Public School" loading="lazy"></span><span class="logo-name">Delhi Public School</span></li>
-      <li><span class="logo-tile"><img src="images/logo-school-freedom-international-school.png" width="400" height="209" alt="Freedom International School" loading="lazy"></span><span class="logo-name">Freedom International School</span></li>
+      <li><span class="logo-tile"><img src="images/logo-school-vidyaniketan.png" width="180" height="189" alt="Vidyaniketan School" loading="lazy"></span><span class="logo-name">Vidyaniketan School</span></li>
+      <li><span class="logo-tile"><img src="images/logo-school-the-heritage-school.png" width="447" height="191" alt="The Heritage School" loading="lazy"></span><span class="logo-name">The Heritage School</span></li>
       <li><span class="logo-tile"><img src="images/logo-school-greenwood-high.png" width="496" height="702" alt="Greenwood High" loading="lazy"></span><span class="logo-name">Greenwood High</span></li>
       <li><span class="logo-tile"><img src="images/logo-school-inventure-academy.png" width="459" height="166" alt="Inventure Academy" loading="lazy"></span><span class="logo-name">Inventure Academy</span></li>
-      <li><span class="logo-tile"><img src="images/logo-school-kaveri-group-of-institutes.png" width="307" height="221" alt="Kaveri Group of Institutes" loading="lazy"></span><span class="logo-name">Kaveri Group of Institutes</span></li>
-      <li><span class="logo-tile"><img src="images/logo-school-kunskapsskolan-international-school.png" width="736" height="339" alt="Kunskapsskolan International School" loading="lazy"></span><span class="logo-name">Kunskapsskolan International School</span></li>
-      <li><span class="logo-tile"><img src="images/logo-school-legacy-school-bangalore.png" width="681" height="250" alt="Legacy School Bangalore" loading="lazy"></span><span class="logo-name">Legacy School Bangalore</span></li>
-      <li><span class="logo-tile"><img src="images/logo-school-lodha-world-school.png" width="278" height="250" alt="Lodha World School" loading="lazy"></span><span class="logo-name">Lodha World School</span></li>
-      <li><span class="logo-tile"><img src="images/logo-school-magnus-global-school.png" width="400" height="70" alt="Magnus Global School" loading="lazy"></span><span class="logo-name">Magnus Global School</span></li>
-      <li><span class="logo-tile"><img src="images/logo-school-mahatma-group-of-schools.png" width="230" height="48" alt="Mahatma Group of Schools" loading="lazy"></span><span class="logo-name">Mahatma Group of Schools</span></li>
-      <li><span class="logo-tile"><img src="images/logo-school-param-foundation.png" width="400" height="59" alt="Param Foundation" loading="lazy"></span><span class="logo-name">Param Foundation</span></li>
-      <li><span class="logo-tile"><img src="images/logo-school-purnapramati.png" width="982" height="982" alt="Purnapramati" loading="lazy"></span><span class="logo-name">Purnapramati</span></li>
-      <li><span class="logo-tile"><img src="images/logo-school-rashtrotthana-parishat.png" width="431" height="429" alt="Rashtrotthana Parishat" loading="lazy"></span><span class="logo-name">Rashtrotthana Parishat</span></li>
-      <!-- Shrividya Forest Gurukul: no logo available (school site down); name-only card until a file arrives -->
-      <li><span class="logo-tile"><span class="logo-nameonly">Shrividya Forest Gurukul</span></span><span class="logo-name">Shrividya Forest Gurukul, Udaipur</span></li>
-      <li><span class="logo-tile"><img src="images/logo-school-sis-international-school-confirm-name.png" width="270" height="187" alt="Partner school crest, name to be confirmed" loading="lazy"></span><span class="logo-name">Name to be confirmed</span></li>
-      <li><span class="logo-tile"><img src="images/logo-school-smt-sulochanadevi-singhania-school.png" width="633" height="476" alt="Smt. Sulochanadevi Singhania School" loading="lazy"></span><span class="logo-name">Smt. Sulochanadevi Singhania School</span></li>
-      <li><span class="logo-tile"><img src="images/logo-school-sri-vidya-mandir-education-society.png" width="794" height="791" alt="Sri Vidya Mandir Education Society" loading="lazy"></span><span class="logo-name">Sri Vidya Mandir Education Society</span></li>
-      <!-- The school spells itself "Subham Vidya Mandir" on its own site; the sourcing manifest says "Shubham". Confirm the spelling. -->
-      <li><span class="logo-tile"><img src="images/logo-school-shubham-vidya-mandir.png" width="400" height="71" alt="Subham Vidya Mandir" loading="lazy"></span><span class="logo-name">Subham Vidya Mandir</span></li>
-      <li><span class="logo-tile"><img src="images/logo-school-svadhyaya-self-learning-school.png" width="552" height="144" alt="Svadhyaya Self Learning School" loading="lazy"></span><span class="logo-name">Svadhyaya Self Learning School</span></li>
-      <li><span class="logo-tile"><img src="images/logo-school-the-aalam-school-coimbatore.png" width="424" height="252" alt="The Aalam School, Coimbatore" loading="lazy"></span><span class="logo-name">The Aalam School, Coimbatore</span></li>
-      <li><span class="logo-tile"><img src="images/logo-school-the-heritage-school.png" width="447" height="191" alt="The Heritage School" loading="lazy"></span><span class="logo-name">The Heritage School</span></li>
-      <li><span class="logo-tile"><img src="images/logo-school-the-shri-ram-group.png" width="370" height="400" alt="The Shri Ram Group of Schools" loading="lazy"></span><span class="logo-name">The Shri Ram Group of Schools</span></li>
-      <li><span class="logo-tile"><img src="images/logo-school-unidentified-school-crest-confirm-name.png" width="114" height="125" alt="Partner school crest, name to be confirmed" loading="lazy"></span><span class="logo-name">Name to be confirmed</span></li>
-      <li><span class="logo-tile"><img src="images/logo-school-unidentified-school-seal-confirm-name.png" width="274" height="282" alt="Partner school seal, name to be confirmed" loading="lazy"></span><span class="logo-name">Name to be confirmed</span></li>
-      <li><span class="logo-tile"><img src="images/logo-school-vidya-vardhaka-sangha-bangalore.png" width="368" height="357" alt="Vidya Vardhaka Sangha, Bangalore" loading="lazy"></span><span class="logo-name">Vidya Vardhaka Sangha, Bangalore</span></li>
-      <li><span class="logo-tile"><img src="images/logo-school-vidyaniketan.png" width="180" height="189" alt="Vidyaniketan School" loading="lazy"></span><span class="logo-name">Vidyaniketan School</span></li>
-      <li><span class="logo-tile"><img src="images/logo-school-vijay-international-school.png" width="109" height="146" alt="Vijay International School" loading="lazy"></span><span class="logo-name">Vijay International School</span></li>
+      <li><span class="logo-tile"><img src="images/logo-school-delhi-public-school.png" width="215" height="255" alt="Delhi Public School" loading="lazy"></span><span class="logo-name">Delhi Public School</span></li>
       <li><span class="logo-tile"><img src="images/logo-school-vishwa-vidyapeeth-group-of-schools.png" width="1231" height="203" alt="Vishwa Vidyapeeth Group of Schools" loading="lazy"></span><span class="logo-name">Vishwa Vidyapeeth Group of Schools</span></li>
+      <li><span class="logo-tile"><img src="images/logo-school-lodha-world-school.png" width="278" height="250" alt="Lodha World School" loading="lazy"></span><span class="logo-name">Lodha World School</span></li>
+      <li><span class="logo-tile"><img src="images/logo-school-mahatma-group-of-schools.png" width="230" height="48" alt="Mahatma Group of Schools" loading="lazy"></span><span class="logo-name">Mahatma Group of Schools</span></li>
+      <li><span class="logo-tile"><img src="images/logo-school-corpus-christi.png" width="104" height="104" alt="Corpus Christi School" loading="lazy"></span><span class="logo-name">Corpus Christi School</span></li>
+      <li><span class="logo-tile"><img src="images/logo-school-smt-sulochanadevi-singhania-school.png" width="633" height="476" alt="Smt. Sulochanadevi Singhania School" loading="lazy"></span><span class="logo-name">Smt. Sulochanadevi Singhania School</span></li>
+      <li><span class="logo-tile"><img src="images/logo-school-shrividya-forest-school.png" width="400" height="285" alt="Shrividya Forest School, Udaipur" loading="lazy"></span><span class="logo-name">Shrividya Forest School, Udaipur</span></li>
+      <li><span class="logo-tile"><img src="images/logo-school-deens-academy.png" width="169" height="153" alt="Deens Academy" loading="lazy"></span><span class="logo-name">Deens Academy</span></li>
+      <li><span class="logo-tile"><img src="images/logo-school-the-aalam-school-coimbatore.png" width="424" height="252" alt="The Aalam School, Coimbatore" loading="lazy"></span><span class="logo-name">The Aalam School, Coimbatore</span></li>
+      <li><span class="logo-tile"><img src="images/logo-school-kaveri-group-of-institutes.png" width="307" height="221" alt="Kaveri Group of Institutes" loading="lazy"></span><span class="logo-name">Kaveri Group of Institutes</span></li>
     </ul>
 
-    <h3 class="brush-h">Institutions and foundations</h3>
+    <h3 class="logo-group-head">Institutions and initiatives</h3>
     <ul class="logo-wall">
-      <li><span class="logo-tile"><img src="images/logo-org-agastya-international-foundation.png" width="2000" height="632" alt="Agastya International Foundation" loading="lazy"></span><span class="logo-name">Agastya International Foundation</span></li>
-      <li><span class="logo-tile"><img src="images/logo-org-caring-with-colour-manasi-kirloskar-initiative.png" width="177" height="177" alt="Caring with Colour, a Manasi Kirloskar initiative" loading="lazy"></span><span class="logo-name">Caring with Colour</span></li>
-      <li><span class="logo-tile"><img src="images/logo-org-diksha.png" width="190" height="200" alt="DIKSHA" loading="lazy"></span><span class="logo-name">DIKSHA</span></li>
-      <li><span class="logo-tile"><img src="images/logo-org-efadya.png" width="237" height="204" alt="EfaDya" loading="lazy"></span><span class="logo-name">EfaDya</span></li>
       <li><span class="logo-tile"><img src="images/logo-org-indian-academy-of-sciences.png" width="293" height="222" alt="Indian Academy of Sciences" loading="lazy"></span><span class="logo-name">Indian Academy of Sciences</span></li>
+      <li><span class="logo-tile"><img src="images/logo-org-agastya-international-foundation.png" width="2000" height="632" alt="Agastya International Foundation" loading="lazy"></span><span class="logo-name">Agastya International Foundation</span></li>
+      <li><span class="logo-tile"><img src="images/logo-org-pm-evidya.png" width="237" height="204" alt="PM eVIDYA" loading="lazy"></span><span class="logo-name">PM eVIDYA</span></li>
+      <li><span class="logo-tile"><img src="images/logo-org-param-foundation.png" width="400" height="59" alt="Param Foundation" loading="lazy"></span><span class="logo-name">Param Foundation</span></li>
       <li><span class="logo-tile"><img src="images/logo-org-the-academy-trust.png" width="336" height="204" alt="The Academy Trust" loading="lazy"></span><span class="logo-name">The Academy Trust</span></li>
-      <li><span class="logo-tile"><img src="images/logo-org-unidentified-sustainability-org-confirm-name.png" width="246" height="165" alt="Partner organisation, name to be confirmed" loading="lazy"></span><span class="logo-name">Name to be confirmed</span></li>
-      <li><span class="logo-tile"><img src="images/logo-org-yuvaka-sangha.png" width="200" height="200" alt="Yuvaka Sangha" loading="lazy"></span><span class="logo-name">Yuvaka Sangha</span></li>
     </ul>
 
-    <!-- Map of India. Inline SVG, no map library, no tile service.
-         PROVISIONAL city list, inferred from the logo wall - confirm before launch:
-         Bengaluru, Pune, Mumbai, Thane, Delhi, Coimbatore -->
     <figure class="map-india">
-      <svg viewBox="0 0 400 440" role="img" aria-label="Map of India marking cities where S2S partner schools are: Delhi, Mumbai, Thane, Pune, Bengaluru and Coimbatore">
-        <path d="M117 14 L143 35 L156 77 L176 109 L221 133 L273 143 L292 150 L325 147 L351 137 L377 123 L394 136 L370 157 L355 185 L332 217 L325 189 L306 179 L286 178 L278 203 L286 221 L266 227 L247 245 L228 262 L202 291 L182 308 L173 312 L169 336 L173 347 L168 368 L166 388 L146 409 L136 419 L124 407 L116 385 L101 354 L95 329 L84 301 L78 280 L74 255 L75 237 L72 225 L52 242 L32 230 L25 220 L42 211 L18 206 L34 189 L52 188 L64 161 L78 143 L91 126 L99 105 L108 84 L98 70 L91 52 L110 28 Z"
-          fill="#F8F4EA" stroke="#6D3F18" stroke-width="3" stroke-linejoin="round"/>
-        <g fill="#557635">
-          <circle cx="133" cy="132" r="7"/>
-          <circle cx="76" cy="265" r="7"/>
-          <circle cx="82" cy="256" r="5"/>
-          <circle cx="89" cy="273" r="6"/>
-          <circle cx="138" cy="350" r="8"/>
-          <circle cx="130" cy="378" r="6"/>
-        </g>
-        <g fill="#6D3F18" font-family="Alegreya Sans, Segoe UI, sans-serif" font-size="15">
-          <text x="146" y="136">Delhi</text>
-          <text x="30" y="250">Thane</text>
-          <text x="8" y="271">Mumbai</text>
-          <text x="100" y="279">Pune</text>
-          <text x="150" y="355">Bengaluru</text>
-          <text x="140" y="384">Coimbatore</text>
-        </g>
-      </svg>
+      <img src="images/india-map-schools.png" width="1141" height="1400" alt="Map of India with circles marking our partner schools; larger circles mean more schools in that city." loading="lazy">
       <figcaption class="center">Where our partner schools are.</figcaption>
     </figure>
 
@@ -471,8 +475,12 @@
         <textarea id="f-msg" name="message"></textarea>
         <input type="hidden" name="source" id="f-source" value="home#contact">
         <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px"><!-- honeypot -->
+        <div class="optin-row">
+          <input type="checkbox" id="f-optin" name="optin" value="yes" required>
+          <label for="f-optin">I am happy for Seed2Sapling to contact me about this enquiry.</label>
+        </div>
         <button class="btn btn-on-dark" type="submit">Partner with us</button>
-        <p class="consent" style="margin-top:16px">We use what you send here only to reply to you and to plan a conversation about your school. We do not sell it and we do not share it outside Seed2Sapling. Write to info@s2seducation.com to have it deleted. <a href="privacy.html">Privacy policy</a></p>
+        <p class="consent" style="margin-top:16px">How we handle what you send: see our <a href="privacy.html">privacy policy</a>.</p>
       </form>
       <div class="contact-aside">
         <p><strong>Seed2Sapling Education Pvt Ltd</strong><br>
@@ -498,13 +506,13 @@
           <li><a href="school-partnerships.html">How a partnership works</a></li>
           <li><a href="offerings.html">Everything we offer</a></li>
           <li><a href="contact.html">Partner with us</a></li>
-          <li><a href="#">Download the free ebook</a></li><!-- [PLACEHOLDER] ebook link -->
+          <li><a href="#">Teaching Division through Inquiry - Teachers resource</a></li><!-- [PLACEHOLDER] ebook link -->
         </ul>
       </div>
       <div class="fcol">
         <h4>Teachers' mentoring</h4>
         <ul>
-          <li><a href="offerings/teachers-mentoring.html">Learn2Learn and teacher mentoring</a></li>
+          <li><a href="offerings/teachers-mentoring.html">Pedagogical and conceptual mentoring</a></li>
           <li><a href="offerings/teachers-mentoring.html#cpd-workshops">Dialogue on Learning workshops</a></li>
           <li><a href="offerings/teachers-mentoring.html#in-classroom">In-Classroom Learning and Reflection</a></li>
           <li><a href="offerings/teachers-mentoring.html#competency-assessment">Teachers' PCK competency assessment</a></li>
@@ -602,13 +610,48 @@
     "Looks like one interesting observation opened up many more.",
     "What if, instead of answering questions, we create a space for learners to…"
   ];
-  var final='<strong>Observe · Discuss · Discover · Explore</strong>';
+  var steps=lines.length;
   var i=0,el=document.getElementById('tap-text'),fig=document.getElementById('tap-fig'),
       img=document.getElementById('tap-img'),wrap=fig?fig.parentNode:null;
+  var chips=document.getElementById('tap-chips'),nav=document.getElementById('tap-nav'),
+      dotsBox=document.getElementById('tap-dots'),
+      prevBtn=document.getElementById('tap-prev'),nextBtn=document.getElementById('tap-next');
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var touched=false;
+  /* the sticky site header: measure its height into --hdr so the pinned hero
+     sits below it (and the progress maths can account for it) */
+  var hdrEl=document.querySelector('.site-header'),hdr=0;
+  function measureHdr(){
+    hdr=hdrEl?hdrEl.offsetHeight:0;
+    document.documentElement.style.setProperty('--hdr',hdr+'px');
+  }
+  measureHdr();
+  /* carousel affordance: one dot per question, plus the arrows */
+  var dots=[];
+  if(nav&&dotsBox){
+    nav.hidden=false;
+    for(var d=0;d<steps;d++){(function(n){
+      var b=document.createElement('button');
+      b.type='button';b.className='tap-dot';
+      b.setAttribute('aria-label','Question '+(n+1)+' of '+steps);
+      b.addEventListener('click',function(){touched=true;goTo(n);});
+      dotsBox.appendChild(b);dots.push(b);
+    })(d);}
+    if(prevBtn){prevBtn.addEventListener('click',function(){touched=true;goTo(i-1);});}
+    if(nextBtn){nextBtn.addEventListener('click',function(){touched=true;goTo(i+1);});}
+  }
+  function syncNav(){
+    for(var d=0;d<dots.length;d++){
+      if(d===i){dots[d].setAttribute('aria-current','true');}
+      else{dots[d].removeAttribute('aria-current');}
+    }
+    if(prevBtn){prevBtn.disabled=(i===0);}
+    if(nextBtn){nextBtn.disabled=(i===steps-1);}
+  }
   function render(){
-    if(i===lines.length-1){el.innerHTML=lines[i]+' '+final;}
-    else{el.textContent=lines[i];}
+    el.textContent=lines[i];
+    /* the Observe / Discuss / Discover / Explore chips row, on the last question only */
+    if(chips){chips.hidden=(i!==steps-1);}
     /* the upside-down-tap question shows the fountain drawing */
     if(img){
       if(i===3){img.src='images/tap-fountain.gif';img.width=460;img.height=580;
@@ -616,6 +659,7 @@
       else if(img.src.indexOf('fountain')!==-1){img.src='images/tap-animated.gif';img.width=338;img.height=714;
         img.alt='A hand-drawn running tap, the water narrowing as it falls';}
     }
+    syncNav();
   }
   function show(n){
     if(n===i){return;}
@@ -625,34 +669,68 @@
       setTimeout(function(){i=n;render();wrap.classList.remove('tap-fading');},300);
     }
   }
-  function next(){if(i<lines.length-1){show(i+1);}}
+  function next(){if(i<steps-1){show(i+1);}}
   var wrapEl=document.getElementById('hero-pin');
   var pinned=wrapEl&&window.innerWidth>=700&&!reduce;
+  /* jump to question n: in pinned mode scroll the window to the matching
+     position; in tap mode just change the question */
+  function goTo(n){
+    n=Math.max(0,Math.min(n,steps-1));
+    if(pinned){
+      var wrapTop=wrapEl.getBoundingClientRect().top+window.pageYOffset;
+      var target=wrapTop-hdr+((n+0.5)/steps)*total();
+      window.scrollTo({top:target,behavior:reduce?'auto':'smooth'});
+    }else{show(n);}
+  }
+  function total(){return wrapEl.offsetHeight-window.innerHeight+hdr;}
   if(pinned){
     wrapEl.classList.add('pinned');
-    var steps=lines.length;
     function size(){wrapEl.style.height=Math.round(window.innerHeight*(steps*0.55+1))+'px';}
     size();
-    window.addEventListener('resize',size);
-    function total(){return wrapEl.offsetHeight-window.innerHeight;}
+    window.addEventListener('resize',function(){measureHdr();size();});
+    /* pin runs from (hero top hits the header) to (hero bottom hits the viewport
+       bottom), i.e. a distance of offsetHeight - innerHeight + hdr */
     window.addEventListener('scroll',function(){
       var top=wrapEl.getBoundingClientRect().top;
-      var prog=Math.min(Math.max(-top/total(),0),1);
+      var prog=Math.min(Math.max((hdr-top)/total(),0),1);
       var n=Math.min(Math.floor(prog*steps),steps-1);
       if(n!==i){i=n;render();}
     },{passive:true});
     if(fig){fig.addEventListener('click',function(){
-      if(i>=lines.length-1){return;}
-      var wrapTop=wrapEl.getBoundingClientRect().top+window.pageYOffset;
-      var target=wrapTop+((i+1.5)/steps)*total();
-      window.scrollTo({top:target,behavior:reduce?'auto':'smooth'});
+      if(i>=steps-1){return;}
+      goTo(i+1);
     });}
   }else{
     /* fallback: plain tap-to-advance, one gentle auto-advance if untouched */
-    var touched=false;
     if(fig){fig.addEventListener('click',function(){touched=true;next();});}
     setTimeout(function(){if(!touched&&i===0){next();}},5000);
   }
+  syncNav();
+})();
+/* contact-form opt-in: the form cannot submit without the consent box ticked.
+   Same error pattern as the contact page (field-error wrap + role=alert text). */
+(function(){
+  var form=document.querySelector('.band-action form');
+  var box=document.getElementById('f-optin');
+  if(!form||!box){return;}
+  form.addEventListener('submit',function(ev){
+    var old=document.getElementById('f-optin-error');
+    if(old){old.parentNode.removeChild(old);}
+    box.parentNode.classList.remove('field-error');
+    box.removeAttribute('aria-describedby');
+    if(!box.checked){
+      ev.preventDefault();
+      var d=document.createElement('div');
+      d.className='error-text';
+      d.id='f-optin-error';
+      d.setAttribute('role','alert');
+      d.textContent='Please tick this box so we can contact you about your enquiry.';
+      box.parentNode.appendChild(d);
+      box.parentNode.classList.add('field-error');
+      box.setAttribute('aria-describedby','f-optin-error');
+      box.focus();
+    }
+  });
 })();
 /* proof numbers: count up when the band scrolls into view. Markup already holds
    the final numbers, so nothing depends on this running. */

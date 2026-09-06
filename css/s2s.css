@@ -198,7 +198,8 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--blue);outline-of
 .crumbs .sep{padding:0 6px;color:var(--brown)}
 
 /* ---- header ------------------------------------------------------------ */
-.site-header{background:var(--cream);border-bottom:1px solid var(--tint-spaces)}
+.site-header{background:var(--cream);border-bottom:1px solid var(--tint-spaces);
+  position:sticky;top:0;z-index:60;box-shadow:0 1px 6px rgba(109,63,24,.08)}
 .site-header .container{display:flex;align-items:center;gap:var(--s3);
   padding-top:14px;padding-bottom:14px;max-width:1280px}
 .site-logo{order:1;flex:none}
