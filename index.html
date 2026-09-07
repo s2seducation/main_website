@@ -44,18 +44,42 @@
 .hero .btn{font-size:17px}
 .hero-copy{max-width:560px}
 .tap-wrap{display:flex;gap:var(--s2);align-items:center}
-.tap-fig{cursor:pointer;border:0;background:none;padding:0;display:block;flex:0 0 46%}
+.tap-fig{cursor:pointer;border:0;background:none;padding:0;display:block;flex:0 0 42%}
 .tap-fig img{width:100%}
-.tap-q{flex:1;min-height:170px;display:flex;align-items:center;
-  background:url(images/illustration-ponder-cloud.png) no-repeat center;background-size:100% 100%;
-  padding:30px 34px}
+.tap-q{flex:1;min-height:180px;display:flex;align-items:center;
+  background:url(images/illustration-ponder-cloud-tight.png) no-repeat center;background-size:100% 100%;
+  /* border-box origin: without it the blob is only painted across the content
+     area, so the padding sat outside the drawing and long lines spilled off it */
+  background-origin:border-box;
+  padding:34px 40px}
 .tap-q p{font-size:19px;margin:0;color:var(--brown)}
-/* the Observe / Discuss / Discover / Explore chips: their own row, shown on the last question */
-.tap-chips{list-style:none;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;
+/* narrow screens: the cloud sits beside the tap in a 390px column, so the
+   drawing gives up width and the cloud's inner padding comes back in */
+@media(max-width:699px){
+  .tap-fig{flex:0 0 33%}
+  .tap-q{padding:26px 22px;min-height:150px}
+  .tap-q p{font-size:17px}
+}
+/* Observe / Explore / Discuss / Discover: the brochure's four coloured boxes,
+   shown on the last question. Caps at 19px bold so brown-on-coral (3.4:1)
+   clears the AA large-text bar; never set these smaller. */
+.tap-chips{list-style:none;display:flex;flex-wrap:wrap;gap:7px;justify-content:center;
   padding:0;margin:var(--s3) 0 0}
 .tap-chips[hidden]{display:none}
-.tap-chips li{font-family:var(--font-head);color:var(--brown);background:var(--yellow);
-  border-radius:999px;padding:6px 18px;font-size:17px;margin:0}
+.tap-chips li{font-family:var(--font-head);font-size:19px;font-weight:700;
+  letter-spacing:.01em;text-transform:uppercase;
+  border-radius:10px;padding:8px 13px;margin:0;line-height:1.15}
+.tap-chips .c-observe{background:var(--blue);color:#fff}
+.tap-chips .c-discuss{background:var(--green);color:#fff}
+.tap-chips .c-discover{background:var(--coral);color:var(--brown)}
+.tap-chips .c-explore{background:var(--yellow);color:var(--brown)}
+/* the smaller line that rides under the fountain question */
+.tap-sub{display:block;font-size:16px;margin-top:8px;color:var(--brown);opacity:.85}
+.tap-sub[hidden]{display:none}
+/* both tap drawings sit in the DOM from the start and are toggled, so the
+   fountain never has to be fetched mid-scroll (it used to arrive late going
+   down and only look right on the way back up) */
+.tap-fig img[hidden]{display:none}
 /* carousel affordance: dots + arrows under the question area */
 .tap-nav{display:flex;align-items:center;justify-content:center;gap:var(--s2);margin-top:var(--s3)}
 .tap-nav[hidden]{display:none}
@@ -79,6 +103,21 @@
 @media(min-width:700px){
   .hero-pin.pinned .hero-sticky{position:sticky;top:var(--hdr,0px);
     min-height:calc(100vh - var(--hdr,0px));display:flex;align-items:center}
+}
+/* the classroom story: the brochure prints the children's own answers as small
+   callout boxes over the photo, so they are set as real text over the image and
+   stacked underneath it on narrow screens where an overlay would be unreadable */
+.story-kicker{font-weight:700;color:var(--brown);margin:0 0 var(--s2)}
+.story-fig{position:relative;margin:0}
+.story-fig img{display:block}
+.story-cw{position:absolute;margin:0;background:var(--white);color:var(--ink);
+  border:1px solid var(--ink);font-size:14px;line-height:1.3;padding:6px 9px;max-width:42%}
+.cw-1{top:4%;left:2%}
+.cw-2{top:4%;right:3%}
+.cw-3{bottom:7%;left:5%}
+@media(max-width:699px){
+  .story-cw{position:static;max-width:none;display:inline-block;margin:10px 8px 0 0;
+    font-size:15px}
 }
 /* proof numbers: light ground, big Marcellus numerals, brush underline */
 .band-proof-lite{background:var(--tint-curriculum);padding:var(--s5) 0;text-align:center}
@@ -205,14 +244,15 @@
       <div class="tap-wrap">
         <button class="tap-fig" id="tap-fig" aria-label="Tap to see the next question">
           <img id="tap-img" src="images/tap-animated.gif" width="338" height="714" alt="A hand-drawn running tap, the water narrowing as it falls">
+          <img id="tap-img-fountain" src="images/tap-fountain.gif" width="460" height="580" alt="The same tap turned upside down, water arcing up and over like a fountain" hidden>
         </button>
-        <div class="tap-q" aria-live="polite"><p id="tap-text">Ever wondered why water narrows as it falls?</p></div>
+        <div class="tap-q" aria-live="polite"><p id="tap-text">Ever wondered why water narrows as it falls?<span class="tap-sub" id="tap-sub" hidden></span></p></div>
       </div>
       <ul class="tap-chips" id="tap-chips" hidden>
-        <li>Observe</li>
-        <li>Discuss</li>
-        <li>Discover</li>
-        <li>Explore</li>
+        <li class="c-observe">Observe</li>
+        <li class="c-discuss">Discuss</li>
+        <li class="c-discover">Discover</li>
+        <li class="c-explore">Explore</li>
       </ul>
       <div class="tap-nav" id="tap-nav" role="group" aria-label="Hero questions" hidden>
         <button class="tap-arrow" id="tap-prev" type="button" aria-label="Previous question">&#8592;</button>
@@ -252,14 +292,19 @@
       <div>
         <p class="eyebrow">In the classroom</p>
         <h2 class="brush-h mt0">Where did the water go?</h2>
-        <p class="measure">A teacher wipes the blackboard clean with a wet cloth as the class begins. She pauses, and points at the slowly drying board. "Where did all the water go?"</p>
-        <p class="measure">Some children answer at once: "It dried." "Yes, but where did it go?" Did it seep inside the board? Did it just vanish? Children crowd behind the blackboard to look.</p>
+        <p class="story-kicker">A classroom discovery of evaporation</p>
+        <p class="measure">A teacher wiped the blackboard clean with a wet cloth as the class began. She paused dramatically, pointing at the slowly drying board.</p>
+        <p class="measure">"Hey, where did all the water go?" she asked.</p>
+        <p class="measure">"Yes, but where did it go?" she probed further. Did it seep inside the board? Did it just vanish?</p>
         <p class="measure"><strong>That single question changed the energy of the class.</strong></p>
       </div>
-      <figure>
-        <!-- The photo from the Science compendium page 6: children peeping behind the
-             blackboard to find where the water went (same classroom as the story). -->
-        <img class="img-round" src="images/photo-children-peeping-blackboard.jpg" width="964" height="501" alt="Children crowding at the blackboard, peeping behind it to find where the water went" loading="lazy">
+      <!-- Brochure v5, "In the classroom": same photo and the same three callout
+           boxes, so the children's answers read the way they do in print. -->
+      <figure class="story-fig">
+        <img class="img-round" src="images/photo-blackboard-story.jpg" width="961" height="519" alt="Children crowding at the blackboard, peeping behind it to find where the water went" loading="lazy">
+        <p class="story-cw cw-1">I think it seeped inside the board.</p>
+        <p class="story-cw cw-2">I think it just vanished.</p>
+        <p class="story-cw cw-3">Where does the water go after being wiped??</p>
       </figure>
     </div>
 
@@ -604,15 +649,16 @@
 (function(){
   var lines=[
     "Ever wondered why water narrows as it falls?",
-    "Hmm... does it happen with all taps?",
-    "What do you think may be the reason?",
     "What if we have this tap upside down, just like a fountain?",
-    "Looks like one interesting observation opened up many more.",
     "What if, instead of answering questions, we create a space for learners to…"
   ];
+  /* the fountain question carries a smaller second line */
+  var FOUNTAIN=1;
+  var subs=["","Looks like one interesting observation opened up many more.",""];
   var steps=lines.length;
   var i=0,el=document.getElementById('tap-text'),fig=document.getElementById('tap-fig'),
-      img=document.getElementById('tap-img'),wrap=fig?fig.parentNode:null;
+      img=document.getElementById('tap-img'),imgF=document.getElementById('tap-img-fountain'),
+      sub=document.getElementById('tap-sub'),wrap=fig?fig.parentNode:null;
   var chips=document.getElementById('tap-chips'),nav=document.getElementById('tap-nav'),
       dotsBox=document.getElementById('tap-dots'),
       prevBtn=document.getElementById('tap-prev'),nextBtn=document.getElementById('tap-next');
@@ -649,16 +695,14 @@
     if(nextBtn){nextBtn.disabled=(i===steps-1);}
   }
   function render(){
-    el.textContent=lines[i];
-    /* the Observe / Discuss / Discover / Explore chips row, on the last question only */
+    /* rewrite only the question text, so the subtitle span survives */
+    el.firstChild.nodeValue=lines[i];
+    if(sub){sub.textContent=subs[i];sub.hidden=!subs[i];}
+    /* the four coloured boxes, on the last question only */
     if(chips){chips.hidden=(i!==steps-1);}
-    /* the upside-down-tap question shows the fountain drawing */
-    if(img){
-      if(i===3){img.src='images/tap-fountain.gif';img.width=460;img.height=580;
-        img.alt='The same tap turned upside down, water arcing up and over like a fountain';}
-      else if(img.src.indexOf('fountain')!==-1){img.src='images/tap-animated.gif';img.width=338;img.height=714;
-        img.alt='A hand-drawn running tap, the water narrowing as it falls';}
-    }
+    /* the upside-down-tap question shows the fountain drawing. Both images are
+       already loaded, so this is a toggle and never a fetch. */
+    if(img&&imgF){img.hidden=(i===FOUNTAIN);imgF.hidden=(i!==FOUNTAIN);}
     syncNav();
   }
   function show(n){
