@@ -419,9 +419,10 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--blue);outline-of
 
 /* Learn2Learn strip on the offerings index */
 .l2l-strip{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s3);align-items:center;justify-content:space-between;
-  margin:var(--s3) 0 0;padding:var(--s3);border-radius:var(--radius-card);background:var(--green);color:var(--cream)}
+  margin:var(--s3) 0 0;padding:var(--s3);border-radius:var(--radius-card);background:#E6EDD8;color:var(--brown);
+  border-left:8px solid var(--green);box-shadow:var(--shadow)}
 .l2l-strip p{margin:0;font-size:18px;line-height:1.4}
-.l2l-strip strong{font-family:var(--font-head);font-weight:400;font-size:22px;display:block}
+.l2l-strip strong{font-family:var(--font-head);font-weight:400;font-size:24px;display:block;margin-bottom:4px}
 .l2l-strip a.btn{white-space:nowrap}
 
 /* hero "on this page" list, shared by the multi-component pages */

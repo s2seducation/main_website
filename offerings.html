@@ -49,7 +49,7 @@
 /* the leadership + teachers journey */
 .journey-head{display:flex;gap:var(--s2);align-items:center;flex-wrap:wrap;margin-top:var(--s5)}
 .journey-head h2{margin:0;padding:10px 20px;border-radius:var(--radius-card)}
-.journey-head h2.two{background:linear-gradient(90deg,var(--tint-leadership) 0 50%,var(--tint-teachers) 50% 100%)}
+.journey-head img{height:120px;width:190px;object-fit:cover;border-radius:var(--radius-card)}
 .chev-body .who{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--brown);margin:0 0 var(--s2)}
 /* Learn2Learn section */
 .l2l{border-radius:var(--radius-card);background:var(--white);box-shadow:var(--shadow);padding:var(--s4) var(--s3);margin-top:var(--s5);border-top:8px solid var(--green)}
@@ -104,10 +104,6 @@
         <h2>Curriculum aligned resources</h2>
         <ul><li>Experiential learning textbooks</li><li>Ponderbook (pedagogy and assessment tool)</li><li>Exploratory materials and kits</li><li>Interactive teacher resources</li><li>Complete Early Years curriculum</li></ul>
       </a>
-      <a class="spoke tint-student-bg" href="#student-experience">
-        <h2>Student experience</h2>
-        <ul><li>Student clubs</li></ul>
-      </a>
       <a class="spoke tint-assessment-bg" href="#assessment-strategies">
         <h2>Assessment strategies</h2>
         <ul><li>Competency-based question bank</li><li>Question paper review</li><li>Baseline and endline</li><li>Holistic Progress Card</li></ul>
@@ -116,11 +112,15 @@
         <h2>Learning spaces</h2>
         <ul><li>Math Lab</li><li>Tinker Den</li><li>Life-sized installations</li><li>Garden Learning Lab</li><li>STEM Discovery Lab</li><li>Integrated Learning Studio</li></ul>
       </a>
+      <a class="spoke tint-student-bg" href="#student-experience">
+        <h2>Student experience</h2>
+        <ul><li>Student clubs</li><li>Gardening, robotics, computational thinking and AI</li><li>Maths and science tinkering, design thinking</li><li>Paper explorations, kolams and rangolis, cooking</li><li>Music, folktales, weather investigations</li><li>Inquiry and research, creative reading, and more</li></ul>
+      </a>
     </div>
 
     <div class="l2l-strip">
-      <p><strong>Learn2Learn</strong>Our comprehensive school partnership programme: curriculum, assessment, teacher mentoring, and leadership and culture work, brought together for whole-school transformation.</p>
-      <a class="btn btn-on-dark" href="#learn2learn">About Learn2Learn</a>
+      <p><strong>Comprehensive School Partnership Programme</strong>Learn2Learn, our signature programme, works with multiple stakeholders in the school, leadership, teachers, students and parents, and brings curriculum, assessment, teacher mentoring, and leadership and culture work together for whole-school transformation.</p>
+      <a class="btn btn-primary" href="#learn2learn">About Learn2Learn</a>
     </div>
   </div>
 </section>
@@ -148,63 +148,98 @@
          Content is the existing leadership + teacher offerings, cut to a line or two each;
          the detail lives on the two pages. Order inside the teacher cards follows the
          review doc: Dialogue on Learning first, PCK second, mentoring third, In-Classroom fourth. -->
-    <div class="journey-head">
-      <h2 class="two">Leadership and teachers' mentoring</h2>
-      <img src="images/illustration-group1-teachers-mentoring.png" width="440" height="328" alt="Illustration of two teachers in conversation" loading="lazy" style="height:120px;width:160px;object-fit:contain">
+    <!-- Leadership: its own journey of four chevron cards (brochure p5 template). Sep 2026 round 4:
+         Janani asked for Leadership and Teachers' mentoring as two separate blocks, Leadership first. -->
+    <div class="journey-head" id="leadership">
+      <h2 class="tint-leadership-bg">Leadership</h2>
+      <img src="images/photo-group6-leadership.jpg" width="1200" height="800" alt="A facilitator addressing a hall of children and teachers" loading="lazy">
     </div>
-    <p class="group-intro measure">What changes in a classroom holds only when the school around it moves too. So we work with leadership and teachers as one continuous journey: the school sets its direction, teachers experience the pedagogy for themselves, carry it into their classrooms with support, and the school builds the systems that make it last. Each part can also be taken on its own.</p>
-    <p class="measure">Two detailed pages carry the whole journey: <a href="offerings/leadership.html">Leadership: visioning, culture and impact</a> and <a href="offerings/teachers-mentoring.html">Teachers' mentoring</a>.</p>
+    <p class="group-intro measure">What changes in a classroom holds only when the school around it moves too. So we work with leadership as a journey of its own: the school sets its direction, builds the culture that lets teachers change, builds the systems that carry it, and reviews what changed. Each part can also be taken on its own.</p>
+    <p class="measure">The detailed page: <a href="offerings/leadership.html">Leadership: visioning, culture and impact</a>.</p>
 
     <div class="chev-row cols-4">
-      <article class="chev chev-teal" id="leadership">
-        <div class="chev-tab"><small>Together with leadership</small>Set the direction</div>
+      <article class="chev chev-teal">
+        <div class="chev-tab"><small>With management</small>Set the direction</div>
         <div class="chev-body">
           <h3><a href="offerings/leadership.html#visioning">Visioning and goal setting</a></h3>
           <p>Two to four in-person sessions with management, principal, coordinators and heads. We align the school's vision with competency-driven pedagogy and assessment, agree what "working" looks like at six months and one year, and name the real constraints: timetable, resources, systems.</p>
-          <h3><a href="offerings/leadership.html#culture">Mistake-friendly enabling culture</a></h3>
-          <p>A classroom where a wrong answer is worth staying with needs a school that works the same way. We work with leadership on what decides this: observation and appraisal, staff meetings, timetable control, and what the school says to parents about marks. Mostly a series of small permissions rather than a policy document.</p>
         </div>
       </article>
-      <article class="chev chev-yellow" id="teachers-mentoring">
-        <div class="chev-tab"><small>Together with teachers</small>Experience the pedagogy</div>
+      <article class="chev chev-yellow">
+        <div class="chev-tab"><small>With the whole school</small>Build the culture</div>
         <div class="chev-body">
-          <h3><a href="offerings/teachers-mentoring.html#cpd-workshops">Dialogue on Learning: CPD workshops</a></h3>
-          <p>Day-long workshops where teachers experience inquiry and discovery as learners first, then discuss how to carry it into their classrooms. Subject-wise or whole staff, 4 to 12 workshops a year. The most common starting point.</p>
-          <h3><a href="offerings/teachers-mentoring.html#competency-assessment">Teachers' PCK competency assessment</a></h3>
-          <p>A subject-by-subject picture of what your teachers know and can do, covering both halves of pedagogical content knowledge: the subject, and how children go wrong in it. Shows where each grade team is strong and where mentoring should start. Repeated at the end of the year, it also shows what changed.</p>
+          <h3><a href="offerings/leadership.html#culture">Mistake-friendly enabling culture</a></h3>
+          <p>A classroom where a wrong answer is worth staying with needs a school that works the same way. We work with leadership on what decides this: observation and appraisal, staff meetings, timetable control, and what the school says to parents about marks. Mostly a series of small permissions rather than a policy document.</p>
+          <h3><a href="offerings/parent-engagement.html">Parent engagement</a></h3>
+          <p>A session for parents on why their child is being taught this way, what a mistake-friendly classroom looks like from the outside, and what will and will not change on a report card.</p>
         </div>
       </article>
       <article class="chev chev-lilac">
-        <div class="chev-tab"><small>Together with teachers</small>Bring it into the classroom</div>
+        <div class="chev-tab"><small>With the school office</small>Build the systems</div>
         <div class="chev-body">
-          <h3><a href="offerings/teachers-mentoring.html#pedagogical-mentoring">Pedagogical mentoring and conceptual depth</a></h3>
-          <p>Fortnightly subject and grade team meetings, every chapter discussed before it is taught: the concept at the teacher's own level first, then the misconceptions children bring to it.</p>
-          <h3><a href="offerings/teachers-mentoring.html#in-classroom">In-Classroom Learning and Reflection</a></h3>
-          <p>Our facilitators observe classes in action and co-facilitate where it helps. Three facilitators with different subject expertise, four visits a year, five to six days a visit. Each visit ends with a review with your leadership.</p>
-        </div>
-      </article>
-      <article class="chev chev-pink">
-        <div class="chev-tab"><small>Together with the school</small>Make it hold</div>
-        <div class="chev-body">
-          <h3><a href="offerings/leadership.html#impact">Impact tracking and review</a></h3>
-          <p>Quarterly reviews with your leadership through the year, and a written end-of-year report: what was run, what changed in classrooms, what the baseline and endline assessment shows. Written for a management committee.</p>
-          <h3><a href="offerings/parent-engagement.html">Parent engagement</a></h3>
-          <p>A session for parents on why their child is being taught this way, what a mistake-friendly classroom looks like from the outside, and what will and will not change on a report card.</p>
           <h3><a href="offerings/teacher-recruitment.html">Teacher recruitment and onboarding</a></h3>
           <p>Competency-based tests, values-aligned interviews, and individual onboarding and mentoring, so new teachers arrive already aligned to your pedagogy.</p>
           <h3><a href="offerings/admissions.html">Admissions process redesign</a></h3>
           <p>An admissions process built on reasoning over recall, with observation-based tasks and mistake-friendly assessment, and a reception space that shows visiting parents your pedagogy through children's own work.</p>
         </div>
       </article>
+      <article class="chev chev-pink">
+        <div class="chev-tab"><small>With leadership</small>Review what changed</div>
+        <div class="chev-body">
+          <h3><a href="offerings/leadership.html#impact">Impact tracking and review</a></h3>
+          <p>Quarterly reviews with your leadership through the year, and a written end-of-year report: what was run, what changed in classrooms, what the baseline and endline assessment shows. Written for a management committee.</p>
+        </div>
+      </article>
     </div>
-    <p class="group-cta"><a class="arrow-link" href="contact.html?interest=leadership">Talk to us about leadership and teacher mentoring</a></p>
+    <p class="group-cta"><a class="arrow-link" href="contact.html?interest=leadership">Talk to us about leadership</a></p>
+
+    <!-- Teachers' mentoring: a second journey of four chevron cards, one per component, in the
+         review-doc order: Dialogue on Learning, PCK assessment, mentoring, In-Classroom. -->
+    <div class="journey-head" id="teachers-mentoring">
+      <h2 class="tint-teachers-bg">Teachers' mentoring</h2>
+      <img src="images/illustration-group1-teachers-mentoring.png" width="440" height="328" alt="Illustration of two teachers in conversation" loading="lazy" style="object-fit:contain">
+    </div>
+    <p class="group-intro measure">Teachers can bring inquiry into their classrooms only once they have experienced it for themselves. So teachers' mentoring also runs as a journey: teachers experience the pedagogy as learners, we find out where each grade team stands, go deeper chapter by chapter, and our facilitators join them in the classroom. Each part can also be taken on its own.</p>
+    <p class="measure">The detailed page: <a href="offerings/teachers-mentoring.html">Teachers' mentoring</a>.</p>
+
+    <div class="chev-row cols-4">
+      <article class="chev chev-teal">
+        <div class="chev-tab"><small>With teachers</small>Experience the pedagogy</div>
+        <div class="chev-body">
+          <h3><a href="offerings/teachers-mentoring.html#cpd-workshops">Dialogue on Learning: CPD workshops</a></h3>
+          <p>Day-long workshops where teachers experience inquiry and discovery as learners first, then discuss how to carry it into their classrooms. Subject-wise or whole staff, 4 to 12 workshops a year. The most common starting point.</p>
+        </div>
+      </article>
+      <article class="chev chev-yellow">
+        <div class="chev-tab"><small>With teachers</small>Know where to start</div>
+        <div class="chev-body">
+          <h3><a href="offerings/teachers-mentoring.html#competency-assessment">Teachers' PCK competency assessment</a></h3>
+          <p>A subject-by-subject picture of what your teachers know and can do, covering both halves of pedagogical content knowledge: the subject, and how children go wrong in it. Shows where each grade team is strong and where mentoring should start. Repeated at the end of the year, it also shows what changed.</p>
+        </div>
+      </article>
+      <article class="chev chev-lilac">
+        <div class="chev-tab"><small>With teachers</small>Go deeper, chapter by chapter</div>
+        <div class="chev-body">
+          <h3><a href="offerings/teachers-mentoring.html#pedagogical-mentoring">Pedagogical mentoring and conceptual depth</a></h3>
+          <p>Fortnightly subject and grade team meetings, every chapter discussed before it is taught: the concept at the teacher's own level first, then the misconceptions children bring to it.</p>
+        </div>
+      </article>
+      <article class="chev chev-pink">
+        <div class="chev-tab"><small>With teachers</small>Bring it into the classroom</div>
+        <div class="chev-body">
+          <h3><a href="offerings/teachers-mentoring.html#in-classroom">In-Classroom Learning and Reflection</a></h3>
+          <p>Our facilitators observe classes in action and co-facilitate where it helps. Three facilitators with different subject expertise, four visits a year, five to six days a visit. Each visit ends with a review with your leadership.</p>
+        </div>
+      </article>
+    </div>
+    <p class="group-cta"><a class="arrow-link" href="contact.html?interest=teachers-mentoring">Talk to us about teacher mentoring</a></p>
 
     <!-- Curriculum aligned resources -->
     <div class="group-head" id="curriculum-resources">
       <h2 class="tint-curriculum-bg">Curriculum aligned resources</h2>
       <img src="images/photo-group2-curriculum-resources.jpg" width="963" height="482" alt="Children working with Anubhooti books in class" loading="lazy">
     </div>
-    <p class="group-intro measure">Resources for classrooms where children observe, question and build the concept for themselves, Nursery to Grade 8. Discovery-based and inquiry-driven, and at the same time curriculum-oriented.</p>
+    <p class="group-intro measure">Resources for classrooms where children observe, question and build the concept for themselves, K-12. Discovery-based and inquiry-driven, and at the same time curriculum-oriented.</p>
     <div class="offer-cards">
       <div class="offer-card">
         <h3><a href="offerings/anubhooti-textbooks.html">Experiential learning textbooks</a></h3>
@@ -239,7 +274,8 @@
         <p class="name-note">Our programme name: the Nurture app</p>
         <ul>
           <li>Our teacher-support app on web and mobile</li>
-          <li>Lesson planning, a competency-based assessment bank and classroom resources</li>
+          <li>Interactive classroom presentations a teacher can use in class, and complete teacher resources for every chapter</li>
+          <li>Competency-based assessment question bank, and materials lists for the activities to enable planning</li>
           <li>Reflection prompts and a place for teachers to record what happened in the room</li>
         </ul>
       </div>
@@ -276,7 +312,7 @@
     <!-- Assessment strategies -->
     <div class="group-head" id="assessment-strategies">
       <h2 class="tint-assessment-bg">Assessment strategies</h2>
-      <img src="images/photo-group4-assessment-strategies.jpg" width="427" height="750" alt="A child's reasoning written out on a worksheet" loading="lazy">
+      <img src="images/photo-group4-assessment-strategies-upright.jpg" width="750" height="427" alt="A child's reasoning written out on a worksheet" loading="lazy">
     </div>
     <p class="group-intro measure">Assessment that shifts the focus from evaluating knowledge to evaluating skills: what a child understands and can apply, not only what they can recall.</p>
     <p>Four named components, taken together or separately, on one page: <a href="offerings/assessment.html">Competency-based assessment support</a>.</p>
@@ -318,7 +354,7 @@
     <!-- Learning spaces -->
     <div class="group-head" id="learning-spaces">
       <h2 class="tint-spaces-bg">Learning spaces</h2>
-      <img src="images/photo-group5-learning-spaces.jpg" width="800" height="369" alt="Children using a floor maths game in a learning space" loading="lazy">
+      <img src="images/photo-partnership-floor-game.jpg" width="800" height="369" alt="Children using a floor maths game in a learning space" loading="lazy">
     </div>
     <p class="group-intro measure">One way to develop the attitude of exploration is by creating an environment that encourages it. Every space we set up is curriculum-integrated and teacher-owned: design, materials, learning triggers, lesson plans, teacher training and follow-up visits come together. We do not drop off equipment and leave.</p>
     <div class="offer-cards">
@@ -382,9 +418,9 @@
 
     <!-- Learn2Learn: the comprehensive programme, at the foot of the page by decision (Sep 2026). -->
     <section class="l2l" id="learn2learn" aria-labelledby="l2l-h">
-      <p class="eyebrow">Our comprehensive school partnership programme</p>
-      <h2 id="l2l-h">Learn2Learn</h2>
-      <p class="lead measure">For schools that resonate with this philosophy and want the whole of it. Learn2Learn brings curriculum, assessment, teacher mentoring, and leadership and culture work together into one multi-year programme for whole-school transformation.</p>
+      <p class="eyebrow">Our signature programme</p>
+      <h2 id="l2l-h">Learn2Learn: Comprehensive School Partnership Programme</h2>
+      <p class="lead measure">For schools that resonate with this philosophy and want the whole of it. Learn2Learn works with multiple stakeholders, leadership, teachers, students and parents, and brings curriculum, assessment, teacher mentoring, and leadership and culture work together into one multi-year programme for whole-school transformation.</p>
       <div class="measure">
         <p>We acknowledge the time constraints of teachers and the support they need to bring a constructivist, student-centric experience into their classrooms. Through Learn2Learn we engage with everyone involved in a child's learning, within regular working hours and within the prescribed syllabus, so that classroom implementation by teachers happens smoothly and lasts.</p>
       </div>
