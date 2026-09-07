@@ -21,7 +21,10 @@
 .press-item{border-top:2px solid var(--yellow);padding:var(--s3) 0}
 .press-item p{margin:0;max-width:68ch}
 .press-item .eyebrow{margin:0 0 var(--s1)}
-.press-item h3,.press-item h4{margin:0 0 var(--s1);font-size:22px}
+.press-item h3,.press-item h4{margin:0 0 var(--s1);font-size:19px;line-height:1.3}
+/* section labels ("In the press", "Video archives") sit a clear step above the
+   item titles - 24px brown label vs 19px linked title */
+.band>.container>h3{margin-top:var(--s5)}
 .press-item h3 a,.press-item h4 a{color:var(--brown);text-decoration:none}
 .press-item h3 a:hover,.press-item h4 a:hover{color:var(--green);text-decoration:underline}
 /* article thumbnails: text left, thumb right; entries without a thumb keep full width */
