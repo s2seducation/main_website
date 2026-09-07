@@ -343,7 +343,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--blue);outline-of
 .chev-lilac .chev-tab{background:#ABA3D0}.chev-lilac .chev-body{background:#E7E4F2}
 .chev-pink .chev-tab{background:#F0739D}.chev-pink .chev-body{background:#FBDDE7}
 .chev-green .chev-tab{background:#C4E39A}.chev-green .chev-body{background:#EBF4DE}
-.chev-tab.quote{font-style:italic}
+.chev-tab.chev-quote{font-style:italic}
 
 /* Numbered process steps (the brochure's 4-stage wheels, laid out as cards) */
 .steps{display:grid;gap:var(--s3);margin:var(--s3) 0;padding:0;list-style:none;counter-reset:step}
@@ -427,3 +427,8 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--blue);outline-of
 /* hero "on this page" list, shared by the multi-component pages */
 .on-this-page{list-style:none;padding:0;margin:var(--s3) 0 0}
 .on-this-page li{margin-bottom:6px}
+
+/* equal tab heights so the boxes below line up whatever the tab text wraps to */
+.chev-tab{min-height:86px;display:flex;flex-direction:column;justify-content:center}
+.chev-row.cols-5 .chev-tab{font-size:18px;min-height:100px;padding-right:30px}
+.chev-row.cols-5 .chev-body{padding:var(--s2)}
