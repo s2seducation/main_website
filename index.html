@@ -32,21 +32,30 @@
 <style>
 /* homepage-only styles */
 .hero-grid{display:grid;gap:var(--s5);align-items:center}
+/* the tap comes first everywhere: above the headline on phones, the left
+   column on desktop, so a visitor meets the question before the pitch */
+.hero-tap{order:1}
+.hero-copy{order:2}
 @media(min-width:700px){
   .hero-grid{grid-template-columns:6fr 6fr}
-  /* tap illustration left, text right on desktop; text stays first on mobile */
-  .hero-copy{order:2}
-  .hero-tap{order:1}
 }
-/* hero type: the tap is the centrepiece; h1 a step smaller again this round */
-.hero h1{font-size:clamp(22px,3.2vw,35px)}
+/* hero type: the h1 in brand green, a step up in size (green-on-cream is
+   4.7:1, fine at this size, never under 16px) */
+.hero h1{font-size:clamp(28px,3.8vw,44px);color:var(--green)}
 .hero .lead{font-size:19px}
 .hero .btn{font-size:17px}
 .hero-copy{max-width:560px}
 .tap-wrap{display:flex;gap:var(--s2);align-items:center}
-.tap-fig{cursor:pointer;border:0;background:none;padding:0;display:block;flex:0 0 42%}
-.tap-fig img{width:100%}
-.tap-q{flex:1;min-height:180px;display:flex;align-items:center;
+/* STABLE LAYOUT: the two drawings are different sizes (tap 338x714, fountain
+   460x580), so the figure is a fixed box wide enough for the fountain and tall
+   enough for the tap, and both are drawn inside it with object-fit:contain at
+   the same scale. Nothing around it moves when the drawing swaps. */
+.tap-fig{cursor:pointer;border:0;background:none;padding:0;display:block;flex:0 0 42%;
+  position:relative;aspect-ratio:460/714}
+.tap-fig img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+/* the cloud is a fixed height too (not min-height), sized for the longest
+   question plus its sub-line, so the text never shifts the column */
+.tap-q{flex:1;height:250px;display:flex;align-items:center;
   background:url(images/illustration-ponder-cloud-tight.png) no-repeat center;background-size:100% 100%;
   /* border-box origin: without it the blob is only painted across the content
      area, so the padding sat outside the drawing and long lines spilled off it */
@@ -57,7 +66,7 @@
    drawing gives up width and the cloud's inner padding comes back in */
 @media(max-width:699px){
   .tap-fig{flex:0 0 33%}
-  .tap-q{padding:26px 22px;min-height:150px}
+  .tap-q{padding:26px 22px;height:210px}
   .tap-q p{font-size:17px}
 }
 /* Observe / Explore / Discuss / Discover: the brochure's four coloured boxes,
@@ -65,7 +74,7 @@
    clears the AA large-text bar; never set these smaller. */
 .tap-chips{list-style:none;display:flex;flex-wrap:wrap;gap:7px;justify-content:center;
   padding:0;margin:var(--s3) 0 0}
-.tap-chips[hidden]{display:none}
+.tap-chips[hidden]{display:flex;visibility:hidden}
 .tap-chips li{font-family:var(--font-head);font-size:19px;font-weight:700;
   letter-spacing:.01em;text-transform:uppercase;
   border-radius:10px;padding:8px 13px;margin:0;line-height:1.15}
@@ -92,8 +101,8 @@
   display:flex;align-items:center;justify-content:center}
 .tap-arrow:disabled{opacity:.35;cursor:default}
 @media (prefers-reduced-motion: no-preference){
-  .tap-q p,.tap-fig img{transition:opacity .3s ease}
-  .tap-fading .tap-q p,.tap-fading .tap-fig img{opacity:0}
+  .tap-q p,.tap-fig,.tap-chips{transition:opacity .3s ease}
+  .tap-fading .tap-q p,.tap-fading .tap-fig,.tap-fading .tap-chips{opacity:0}
 }
 /* scroll-driven hero pinning: applied only when JS adds .pinned on wide screens.
    Below 700px, with reduced motion, or with JS off nothing here applies and the
@@ -659,7 +668,7 @@
   var steps=lines.length;
   var i=0,el=document.getElementById('tap-text'),fig=document.getElementById('tap-fig'),
       img=document.getElementById('tap-img'),imgF=document.getElementById('tap-img-fountain'),
-      sub=document.getElementById('tap-sub'),wrap=fig?fig.parentNode:null;
+      sub=document.getElementById('tap-sub'),wrap=fig?fig.parentNode.parentNode:null;
   var chips=document.getElementById('tap-chips'),nav=document.getElementById('tap-nav'),
       dotsBox=document.getElementById('tap-dots'),
       prevBtn=document.getElementById('tap-prev'),nextBtn=document.getElementById('tap-next');
@@ -706,13 +715,21 @@
     if(img&&imgF){img.hidden=(i===FOUNTAIN);imgF.hidden=(i!==FOUNTAIN);}
     syncNav();
   }
+  /* crossfade to question n. Scroll can ask for several steps in quick
+     succession, so requests queue behind one fade at a time: fade out, swap
+     while invisible, fade in, then move on to whatever was asked for last. */
+  var fading=false,want=0;
   function show(n){
-    if(n===i){return;}
-    if(reduce||!wrap){i=n;render();}
-    else{
-      wrap.classList.add('tap-fading');
-      setTimeout(function(){i=n;render();wrap.classList.remove('tap-fading');},300);
-    }
+    if(reduce||!wrap){if(n!==i){i=n;render();}return;}
+    want=n;
+    if(fading||want===i){return;}
+    fading=true;
+    wrap.classList.add('tap-fading');
+    setTimeout(function(){
+      i=want;render();
+      wrap.classList.remove('tap-fading');
+      setTimeout(function(){fading=false;if(want!==i){show(want);}},320);
+    },300);
   }
   function next(){if(i<steps-1){show(i+1);}}
   var wrapEl=document.getElementById('hero-pin');
@@ -739,7 +756,7 @@
       var top=wrapEl.getBoundingClientRect().top;
       var prog=Math.min(Math.max((hdr-top)/total(),0),1);
       var n=Math.min(Math.floor(prog*steps),steps-1);
-      if(n!==i){i=n;render();}
+      show(n);
     },{passive:true});
     if(fig){fig.addEventListener('click',function(){
       if(i>=steps-1){return;}
