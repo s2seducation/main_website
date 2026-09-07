@@ -423,3 +423,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--blue);outline-of
 .l2l-strip p{margin:0;font-size:18px;line-height:1.4}
 .l2l-strip strong{font-family:var(--font-head);font-weight:400;font-size:22px;display:block}
 .l2l-strip a.btn{white-space:nowrap}
+
+/* hero "on this page" list, shared by the multi-component pages */
+.on-this-page{list-style:none;padding:0;margin:var(--s3) 0 0}
+.on-this-page li{margin-bottom:6px}
