@@ -14,45 +14,38 @@
 /* partnership page only */
 /* the five journey cards, set like the brochure spread: tinted hand-drawn
    boxes, bold caps title, a line of copy, and the growth glyph at the foot */
-.journey-kicker{margin:calc(-1 * var(--s2)) 0 0}
-.journey-kicker span{display:inline-block;font-family:var(--font-body);font-weight:700;
-  font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--brown);
-  padding:16px 44px 16px 28px;
-  background:url(images/illustration-brush-green-wide.png) center/100% 100% no-repeat}
 .jcards{position:relative;display:flex;flex-wrap:wrap;justify-content:center;
-  gap:var(--s4) var(--s3);max-width:1200px;margin:var(--s4) auto var(--s3);padding:var(--s2) 0 var(--s2)}
+  gap:var(--s4) var(--s3);max-width:1200px;margin:var(--s2) auto var(--s3);padding:var(--s2) 0 var(--s2)}
 /* faint footprints wander behind the cards, as on the brochure spread */
 .jcards::before{content:"";position:absolute;left:-3%;right:-3%;top:-8%;bottom:-4%;
   background:url(images/illustration-footsteps-pale.png) center/100% auto no-repeat;
   pointer-events:none;z-index:0}
 .jcard{position:relative;z-index:1;flex:1 1 196px;max-width:236px;min-width:0;display:flex;
   flex-direction:column;text-decoration:none;color:var(--brown);
-  padding:var(--s3) 18px 64px;text-align:center;
+  padding:var(--s3) 18px 44px;text-align:center;
   border-radius:26px 30px 28px 24px / 28px 24px 30px 26px;border:1.5px solid}
 .jcard strong{display:block;font-family:var(--font-body);font-weight:700;font-size:15.5px;
   letter-spacing:.03em;text-transform:uppercase;line-height:1.3;margin:0 0 12px}
 .jcard p{margin:0;font-size:16px;line-height:1.4}
 .jcard:hover strong,.jcard:focus-visible strong{text-decoration:underline;text-underline-offset:3px}
-.jcard img{position:absolute;left:-14px;bottom:-12px;width:auto}
+.jcard img{position:absolute;left:-18px;bottom:-16px;width:auto}
 .jc-1{background:#F7DCD2;border-color:#E6B9AA}
 .jc-2{background:#DFF0DB;border-color:#B8D5B0}
 .jc-3{background:#D9EAF6;border-color:#B1CDE3}
 .jc-4{background:#F3DCEE;border-color:#DDB8D5}
 .jc-5{background:#F9DACC;border-color:#E9B6A0}
-.jc-1 img{height:64px;left:-18px}
+.jc-1 img{height:64px;left:-24px}
 .jc-2 img{height:80px}
 .jc-3 img{height:82px}
-.jc-4 img{height:90px;left:-10px}
-.jc-5 img{height:104px;left:-46px;bottom:-14px}
+.jc-4 img{height:90px;left:-14px}
+.jc-5 img{height:104px;left:-52px;bottom:-16px}
 @media(max-width:699px){
-  .journey-kicker{margin-top:calc(-1 * var(--s1))}
-  .journey-kicker span{font-size:13px;padding:14px 32px 14px 20px}
   .jcards{gap:var(--s3);margin:var(--s3) 6px var(--s2)}
   .jcards::before{background-size:auto 100%;background-position:left center}
-  .jcard{flex-basis:100%;max-width:none;padding:var(--s2) var(--s2) 56px}
+  .jcard{flex-basis:100%;max-width:none;padding:var(--s2) var(--s2) 48px}
   .jcard p{font-size:16px}
-  .jc-5{padding-bottom:104px}
-  .jc-5 img{height:100px;left:-12px}
+  .jc-5{padding-bottom:96px}
+  .jc-5 img{height:100px;left:-14px}
 }
 .video-band{margin-top:var(--s5)}
 
@@ -131,9 +124,7 @@
 
 <section class="band band-cream">
   <div class="container">
-    <h1>How a partnership with S2S grows</h1>
-
-    <p class="journey-kicker"><span>Multiyear partnership journey of S2S with school</span></p>
+    <h1>Multiyear partnership journey of S2S with school</h1>
 
     <nav class="jcards" aria-label="The five parts of the journey">
       <a class="jcard jc-1" href="#sparking-curiosity">
