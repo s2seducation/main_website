@@ -317,3 +317,109 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--blue);outline-of
 /* deep-link targets land with clearance and a rule above them */
 :target{scroll-margin-top:96px}
 .anchor-rule{border-top:2px solid var(--yellow);padding-top:var(--s5);margin-top:var(--s5)}
+
+/* ===== Offerings v2 components (2026-09-07) =====
+   Shared by offerings.html and the offering pages. Infographics are built in HTML
+   with these classes, never pasted as images. */
+
+/* Chevron-tabbed journey cards, from the July-2022 brochure p5 template:
+   a coloured chevron tab over a pale box. Text on the tab is ink (brown fails on pink). */
+.chev-row{display:grid;gap:var(--s3);margin:var(--s4) 0;align-items:stretch}
+@media(min-width:700px){.chev-row{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.chev-row.cols-4{grid-template-columns:repeat(4,1fr)}.chev-row.cols-5{grid-template-columns:repeat(5,1fr)}}
+.chev{display:flex;flex-direction:column;min-width:0}
+.chev-tab{position:relative;padding:14px 36px 14px 18px;color:var(--ink);font-family:var(--font-head);font-size:20px;line-height:1.2;
+  clip-path:polygon(0 0,calc(100% - 22px) 0,100% 50%,calc(100% - 22px) 100%,0 100%)}
+.chev-tab small{display:block;font-family:var(--font-body);font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:3px;color:var(--ink)}
+.chev-body{flex:1;padding:var(--s3) var(--s2);border:1.5px solid rgba(34,30,31,.5);border-top:0;
+  border-radius:0 0 6px 3px / 0 0 4px 7px;transform:rotate(-.15deg)}
+.chev:nth-child(even) .chev-body{transform:rotate(.15deg);border-radius:0 0 3px 6px / 0 0 7px 4px}
+.chev-body h3{font-size:18px;margin:0 0 4px;line-height:1.25}
+.chev-body h3 a{color:var(--brown)}
+.chev-body p{margin:0 0 var(--s2);font-size:16px;line-height:1.45}
+.chev-body p:last-child{margin-bottom:0}
+.chev-teal .chev-tab{background:#99D5CC}.chev-teal .chev-body{background:#E4F4F0}
+.chev-yellow .chev-tab{background:#F9E286}.chev-yellow .chev-body{background:#FCF4D4}
+.chev-lilac .chev-tab{background:#ABA3D0}.chev-lilac .chev-body{background:#E7E4F2}
+.chev-pink .chev-tab{background:#F0739D}.chev-pink .chev-body{background:#FBDDE7}
+.chev-green .chev-tab{background:#C4E39A}.chev-green .chev-body{background:#EBF4DE}
+.chev-tab.quote{font-style:italic}
+
+/* Numbered process steps (the brochure's 4-stage wheels, laid out as cards) */
+.steps{display:grid;gap:var(--s3);margin:var(--s3) 0;padding:0;list-style:none;counter-reset:step}
+@media(min-width:700px){.steps{grid-template-columns:1fr 1fr}}
+.step{position:relative;padding:var(--s3) var(--s3) var(--s3) 76px;background:var(--white);border-radius:var(--radius-card);box-shadow:var(--shadow);margin:0}
+.step::before{counter-increment:step;content:counter(step);position:absolute;left:22px;top:22px;width:38px;height:38px;border-radius:50%;
+  display:grid;place-items:center;font-family:var(--font-head);font-size:21px;color:var(--ink);background:var(--yellow)}
+.step:nth-child(2)::before{background:var(--coral)}
+.step:nth-child(3)::before{background:var(--tint-assessment)}
+.step:nth-child(4)::before{background:#C4E39A}
+.step:nth-child(5)::before{background:var(--tint-teachers)}
+.step h3{margin:0 0 6px;font-size:20px}
+.step p,.step ul{margin:0}
+.step ul{padding-left:18px}
+.step li{margin-bottom:4px}
+
+/* Three tiles: hearts-on / heads-on / hands-on, or teachers / students / school */
+.triad{display:grid;gap:var(--s2);margin:var(--s3) 0}
+@media(min-width:700px){.triad{grid-template-columns:repeat(3,1fr)}}
+.triad>div{padding:var(--s2) var(--s3) var(--s3);border-radius:var(--radius-card);background:var(--white);box-shadow:var(--shadow);border-top:6px solid var(--coral)}
+.triad>div:nth-child(2){border-top-color:var(--blue)}
+.triad>div:nth-child(3){border-top-color:var(--green)}
+.triad h3{margin:0 0 6px;font-size:19px}
+.triad p,.triad ul{margin:0}
+.triad ul{padding-left:18px}
+.triad li{margin-bottom:4px}
+
+/* Two columns: Seed2Sapling provides / The school provides */
+.provide{display:grid;gap:var(--s3);margin:var(--s3) 0}
+@media(min-width:700px){.provide{grid-template-columns:1fr 1fr}}
+.provide>div{padding:var(--s3);border-radius:var(--radius-card);background:var(--white);box-shadow:var(--shadow)}
+.provide>div:first-child{background:var(--tint-curriculum)}
+.provide h3{margin:0 0 var(--s1);font-size:20px}
+.provide ul{margin:0;padding-left:20px}
+.provide li{margin-bottom:6px}
+.provide li:last-child{margin-bottom:0}
+
+/* Zone / feature cards, 3 to 6 of them */
+.zones{display:grid;gap:var(--s2);margin:var(--s3) 0}
+@media(min-width:560px){.zones{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.zones{grid-template-columns:repeat(3,1fr)}.zones.cols-2{grid-template-columns:1fr 1fr}.zones.cols-4{grid-template-columns:repeat(4,1fr)}}
+.zone{padding:var(--s2) var(--s3);border-radius:var(--radius-card);background:var(--white);box-shadow:var(--shadow);border-left:6px solid var(--coral)}
+.zone:nth-child(6n+2){border-left-color:var(--blue)}
+.zone:nth-child(6n+3){border-left-color:var(--green)}
+.zone:nth-child(6n+4){border-left-color:var(--yellow)}
+.zone:nth-child(6n+5){border-left-color:var(--tint-leadership)}
+.zone:nth-child(6n+6){border-left-color:#ABA3D0}
+.zone h3{margin:0 0 4px;font-size:18px}
+.zone p,.zone ul{margin:0;font-size:16px}
+.zone ul{padding-left:18px}
+.zone small{display:block;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--brown);margin-bottom:2px}
+
+/* Three big numbers */
+.stat-row{display:grid;gap:var(--s2);margin:var(--s3) 0;text-align:center}
+@media(min-width:560px){.stat-row{grid-template-columns:repeat(3,1fr)}}
+.stat-row>div{padding:var(--s2)}
+.stat-row .n{font-family:var(--font-head);font-size:44px;color:var(--green);line-height:1}
+.stat-row .l{font-size:16px;margin-top:6px}
+
+/* Developmental arc, up to 6 stops */
+.arc{display:grid;gap:var(--s2);margin:var(--s3) 0;padding:0;list-style:none}
+@media(min-width:560px){.arc{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.arc{grid-template-columns:repeat(6,1fr)}}
+.arc li{padding:var(--s2);background:var(--white);border-radius:var(--radius-card);box-shadow:var(--shadow);border-top:6px solid var(--green);margin:0}
+.arc li:nth-child(1){border-top-color:#C4E39A}
+.arc li:nth-child(2){border-top-color:var(--yellow)}
+.arc li:nth-child(3){border-top-color:var(--coral)}
+.arc li:nth-child(4){border-top-color:var(--blue)}
+.arc li:nth-child(5){border-top-color:#ABA3D0}
+.arc li small{display:block;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--brown)}
+.arc li h3{margin:2px 0 6px;font-size:17px;line-height:1.25}
+.arc li p{margin:0;font-size:15px}
+
+/* Learn2Learn strip on the offerings index */
+.l2l-strip{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s3);align-items:center;justify-content:space-between;
+  margin:var(--s3) 0 0;padding:var(--s3);border-radius:var(--radius-card);background:var(--green);color:var(--cream)}
+.l2l-strip p{margin:0;font-size:18px;line-height:1.4}
+.l2l-strip strong{font-family:var(--font-head);font-weight:400;font-size:22px;display:block}
+.l2l-strip a.btn{white-space:nowrap}
