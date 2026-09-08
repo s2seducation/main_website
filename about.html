@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>About Seed2Sapling Education - researchers who became educators</title>
-<meta name="description" content="Founded in Bengaluru in 2018 by researchers from IISc and NUS. Our co-founders served on the NCF National Focus Group and the National Textbook writing team.">
+<meta name="description" content="Founded in Bengaluru in 2018 by researchers who moved from labs into classrooms. Our founders have contributed to NCF focus groups and NCERT textbook teams.">
 <link rel="canonical" href="https://www.s2seducation.com/about.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -63,9 +63,29 @@
   transition:opacity .18s ease;pointer-events:none;overflow:hidden}
 .tm-photo:hover .tm-bio,.tm-photo:focus .tm-bio,.tm-photo.open .tm-bio{opacity:.95}
 @media(max-width:699px){.tm-bio{font-size:14px;line-height:1.35;padding:10px}}
+/* partner tabs (about page only); logo-wall rules copied from the homepage wall */
+.logo-wall{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--s4) var(--s2);
+  list-style:none;padding:0;margin:0 0 var(--s4)}
+@media(min-width:700px){.logo-wall{grid-template-columns:repeat(5,1fr);gap:var(--s4) var(--s3)}}
+.logo-wall li{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;margin:0}
+.logo-tile{height:68px;display:flex;align-items:center;justify-content:center}
+.logo-wall img{max-height:68px;width:auto;max-width:150px;object-fit:contain}
+.logo-name{font-size:14px;line-height:1.3;color:var(--brown);max-width:180px}
+.logo-group-head{font-size:16px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--brown);text-align:center;margin:var(--s4) 0 var(--s3)}
+.ptab-list{display:flex;flex-wrap:wrap;gap:8px;margin:var(--s3) 0 var(--s4);border-bottom:1px solid var(--tint-spaces);padding-bottom:12px}
+.ptab{font:inherit;font-weight:700;font-size:17px;color:var(--brown);background:var(--cream-alt);
+  border:1px solid var(--tint-spaces);border-radius:999px;padding:8px 18px;cursor:pointer}
+.ptab[aria-selected="true"]{background:var(--green);color:var(--cream);border-color:var(--green)}
+.ptab:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.ptab-fallback-head{display:none}
+.no-js .ptab-list{display:none}
+.no-js .ptab-panel[hidden]{display:block}
+.no-js .ptab-fallback-head{display:block}
+@media(max-width:699px){.ptab{font-size:15px;padding:7px 14px}}
 </style>
 </head>
-<body>
+<body class="no-js">
 
 <header class="site-header">
   <div class="container">
@@ -94,10 +114,12 @@
 <section class="band band-cream">
   <div class="container hero">
     <h1>We started with one question</h1>
-    <p class="lead measure">What would a science book look like if it began with a question instead of a definition?</p>
-    <p class="measure">Seed2Sapling was founded in Bengaluru in 2018 by researchers from IISc Bangalore and NUS Singapore who had spent years in laboratories and wanted to know why so little of that way of thinking reached a school classroom. In a lab you notice something, you argue about what it means, you design a test, and you change your mind when the evidence disagrees. In most classrooms a child is asked to recite a definition instead.</p>
-    <p class="measure">So we built the books, the kits, the teacher practice and the spaces that let a school teach the first way. Our co-founders have since served on the NCF National Focus Group and on the National Textbook writing team, which means the method matches what NCF-SE 2023 now asks of every school in the country.</p>
-    <p class="measure mb0">We are not a school and we are not a test-prep brand. We are the academic partner a school works with over years.</p>
+    <p class="lead measure">What if a science book began not with a definition to remember, but with a question children could not resist exploring?</p>
+    <p class="measure">Seed2Sapling was founded in Bengaluru in 2018 by researchers from IISc Bangalore and NUS Singapore who moved from laboratories into classrooms. In research, you observe, question, test, debate, and change your mind when evidence challenges you. They wondered why so little of this way of thinking reached children in schools.</p>
+    <p class="measure">Our early work with schools taught us that a book or a one-time workshop could not transform learning. Meaningful change needed thoughtful resources, sustained teacher development, supportive school leadership, and classrooms where children could explore, make mistakes, and think for themselves.</p>
+    <p class="measure">Since then, we have grown into a diverse team of researchers, educators, subject experts, teacher mentors, curriculum writers, designers, and technologists. Together, we create experiential books, learning kits, assessments, teacher-learning experiences, and learning spaces while working alongside more than 50 schools. Through this work, we help schools bring the vision of NEP 2020 and NCF-SE 2023 into everyday classroom learning and practice; shaping how teachers plan, facilitate, assess, and reflect.</p>
+    <p class="measure">Our founders have also contributed to national curriculum and textbook development through NCF focus-group work and NCERT textbook-development and review teams.</p>
+    <p class="measure mb0">We are not a school, a test-prep brand, or simply a resource provider. We are a long-term academic partner helping schools build a culture of joyful, rigorous, and meaningful learning.</p>
   </div>
 </section>
 
@@ -113,6 +135,7 @@
       <li><span class="num">40+</span><span class="lbl">educators</span></li>
     </ul>
     <p class="caption impact-note">"95%+ renew" means: of the schools that complete a first year with us, 95%+ sign again for a second.</p>
+    <p class="impact-note">Most of our long partnerships run through <a href="offerings/learn2learn.html">Learn2Learn</a>, our comprehensive school partnership program.</p>
 
     <div class="video-col">
       <h3>Why schools stay</h3>
@@ -143,32 +166,18 @@
 <section class="band band-cream-alt">
   <div class="container">
     <h2 class="brush-h mt0">Founders</h2>
-    <!-- Founder photos verified against the old site (s2seducation.com/about-us.html):
-         Pankaj and Mrinal now use their real old-site photos. The previous portrait-a/b/c
-         files showed the wrong people (Arun Balaji, an unidentified person, and M Kavya)
-         and are no longer used on this page.
-         PENDING: a higher-resolution photo of Pankaj (current source is only 200px) and
-         any verified photo of Tarun (placeholder initials shown until one is supplied). -->
-    <!-- [TO CONFIRM] Founder title wording and the full current team list with
-         correct spellings and roles. The fact sheet flags this as unverified. -->
     <div class="founder-row">
       <figure>
-        <img src="images/photo-team-pankaj-jain.jpg" width="200" height="201" alt="Dr. Pankaj Jain" loading="lazy">
-        <figcaption><strong>Dr. Pankaj Jain</strong>, Co-founder. PhD, Molecular Biophysics, IISc Bangalore.
-          <span class="founder-bio">Member of the NCERT National Focus Group for "Holistic, Joyful and Engaging Curriculum and Pedagogy" and of the new NCERT textbook development team.</span></figcaption>
+        <img src="images/photo-team-pankaj-jain.jpg" width="200" height="201" alt="Pankaj Jain" loading="lazy">
+        <figcaption><strong>Pankaj Jain</strong><span class="founder-bio">PhD, Molecular Biophysics</span><span class="founder-bio">Founder</span></figcaption>
       </figure>
       <figure>
-        <div class="founder-ph" role="img" aria-label="Photo of Dr. Tarun Choubisa coming soon">TC</div>
-        <figcaption><strong>Dr. Tarun Choubisa</strong>, Co-founder. PhD, Electrical and Computer Engineering, IISc Bangalore.
-          <!-- [TO CONFIRM] Second sentence: the hero on this page says "our co-founders" (plural) served on the
-               NCF National Focus Group and the NCERT textbook team, and Janani confirmed on 2026-08-06 that all
-               co-founders did; the org fact sheet names only Pankaj. Confirm before launch. -->
-          <span class="founder-bio">His research background is in electrical and computer engineering and machine learning. With Pankaj, he served on the NCF National Focus Group and the NCERT textbook development team.</span></figcaption>
+        <img src="images/photo-team-mrinal-shah.jpg" width="800" height="800" alt="Mrinal Shah" loading="lazy">
+        <figcaption><strong>Mrinal Shah</strong><span class="founder-bio">PhD, Microbiology</span><span class="founder-bio">Founder</span></figcaption>
       </figure>
       <figure>
-        <img src="images/photo-team-mrinal-shah.jpg" width="800" height="800" alt="Dr. Mrinal Shah" loading="lazy">
-        <figcaption><strong>Dr. Mrinal Shah</strong>, Founder. PhD, Microbiology.
-          <span class="founder-bio">Ran the Competency-Based Assessment webinar in May 2026.</span></figcaption>
+        <div class="founder-ph" role="img" aria-label="Photo of Tarun Choubisa coming soon">TC</div>
+        <figcaption><strong>Tarun Choubisa</strong><span class="founder-bio">PhD, ECE / Machine Learning</span><span class="founder-bio">Founder</span></figcaption>
       </figure>
     </div>
     <h2 class="brush-h">Our team</h2>
@@ -222,13 +231,6 @@
           <p class="tm-bio">Brings a Master's in Chemical Sciences to the S2S academic team.</p>
         </div>
         <figcaption><strong>Trupti Rekha Pradhan</strong>Master's in Chemical Sciences</figcaption>
-      </figure>
-      <figure>
-        <div class="tm-photo" tabindex="0">
-          <img src="images/photo-team-gowri-satya.jpg" width="341" height="341" alt="Gowri Satya" loading="lazy">
-          <p class="tm-bio">Brings a BE in Computer Science to the S2S team.</p>
-        </div>
-        <figcaption><strong>Gowri Satya</strong>BE, Computer Science</figcaption>
       </figure>
       <figure>
         <div class="tm-photo" tabindex="0">
@@ -317,6 +319,80 @@
         </div>
         <figcaption><strong>Kriti Bakshi</strong>B.Des, Textile</figcaption>
       </figure>
+    </div>
+  </div>
+</section>
+
+<!-- Partners: every partner logo, in four groups. Tabs need JS; without it all four groups show stacked. -->
+<section class="band band-white" id="partners">
+  <div class="container">
+    <h2 class="brush-h mt0">Our partners</h2>
+    <div class="ptabs">
+      <div class="ptab-list" role="tablist" aria-label="Partner groups">
+        <button type="button" class="ptab" role="tab" id="ptab-schools" aria-controls="ppanel-schools" aria-selected="true" tabindex="0">School partners</button>
+        <button type="button" class="ptab" role="tab" id="ptab-experimental" aria-controls="ppanel-experimental" aria-selected="false" tabindex="-1">Experimental schools</button>
+        <button type="button" class="ptab" role="tab" id="ptab-government" aria-controls="ppanel-government" aria-selected="false" tabindex="-1">Government organizations</button>
+        <button type="button" class="ptab" role="tab" id="ptab-ngos" aria-controls="ppanel-ngos" aria-selected="false" tabindex="-1">NGOs</button>
+      </div>
+      <div class="ptab-panel" id="ppanel-schools" role="tabpanel" aria-labelledby="ptab-schools">
+        <h3 class="logo-group-head ptab-fallback-head">School partners</h3>
+        <ul class="logo-wall">
+          <li><span class="logo-tile"><img src="images/logo-school-cambridge-group-of-schools.png" width="337" height="400" alt="Cambridge Group of Schools" loading="lazy"></span><span class="logo-name">Cambridge Group of Schools</span></li>
+          <li><span class="logo-tile"><img src="images/logo-school-corpus-christi.png" width="104" height="104" alt="Corpus Christi School, Nagercoil" loading="lazy"></span><span class="logo-name">Corpus Christi School, Nagercoil</span></li>
+          <li><span class="logo-tile"><img src="images/logo-school-deens-academy.png" width="169" height="153" alt="Deens Academy" loading="lazy"></span><span class="logo-name">Deens Academy</span></li>
+          <li><span class="logo-tile"><img src="images/logo-school-delhi-public-school.png" width="215" height="255" alt="Delhi Public School" loading="lazy"></span><span class="logo-name">Delhi Public School</span></li>
+          <li><span class="logo-tile"><img src="images/logo-school-freedom-international-school.png" width="400" height="209" alt="Freedom International School" loading="lazy"></span><span class="logo-name">Freedom International School</span></li>
+          <li><span class="logo-tile"><img src="images/logo-school-greenwood-high.png" width="496" height="702" alt="Greenwood High" loading="lazy"></span><span class="logo-name">Greenwood High</span></li>
+          <li><span class="logo-tile"><img src="images/logo-school-inventure-academy.png" width="459" height="166" alt="Inventure Academy" loading="lazy"></span><span class="logo-name">Inventure Academy</span></li>
+          <li><span class="logo-tile"><img src="images/logo-school-kaveri-group-of-institutes.png" width="307" height="221" alt="Kaveri Group of Institutes" loading="lazy"></span><span class="logo-name">Kaveri Group of Institutes</span></li>
+          <li><span class="logo-tile"><img src="images/logo-school-kunskapsskolan-international-school.png" width="736" height="339" alt="Kunskapsskolan International School" loading="lazy"></span><span class="logo-name">Kunskapsskolan International School</span></li>
+          <li><span class="logo-tile"><img src="images/logo-school-legacy-school-bangalore.png" width="681" height="250" alt="Legacy School Bangalore" loading="lazy"></span><span class="logo-name">Legacy School Bangalore</span></li>
+          <li><span class="logo-tile"><img src="images/logo-school-lodha-world-school.png" width="278" height="250" alt="Lodha World School" loading="lazy"></span><span class="logo-name">Lodha World School</span></li>
+          <li><span class="logo-tile"><img src="images/logo-school-magnus-global-school.png" width="400" height="70" alt="Magnus Global School" loading="lazy"></span><span class="logo-name">Magnus Global School</span></li>
+          <li><span class="logo-tile"><img src="images/logo-school-mahatma-group-of-schools.png" width="230" height="48" alt="Mahatma Group of Schools" loading="lazy"></span><span class="logo-name">Mahatma Group of Schools</span></li>
+          <li><span class="logo-tile"><img src="images/logo-school-unidentified-school-crest-confirm-name.png" width="114" height="125" alt="Partner school (name to be confirmed)" loading="lazy"></span><span class="logo-name">Partner school (name to be confirmed)</span></li>
+          <li><span class="logo-tile"><img src="images/logo-school-unidentified-school-seal-confirm-name.png" width="274" height="282" alt="Partner school (name to be confirmed)" loading="lazy"></span><span class="logo-name">Partner school (name to be confirmed)</span></li>
+          <li><span class="logo-tile"><img src="images/logo-school-purnapramati.png" width="982" height="982" alt="Purnapramati" loading="lazy"></span><span class="logo-name">Purnapramati</span></li>
+          <li><span class="logo-tile"><img src="images/logo-school-rashtrotthana-parishat.png" width="431" height="429" alt="Rashtrotthana Parishat" loading="lazy"></span><span class="logo-name">Rashtrotthana Parishat</span></li>
+          <li><span class="logo-tile"><img src="images/logo-school-sis-international-school-confirm-name.png" width="270" height="187" alt="SIS International School" loading="lazy"></span><span class="logo-name">SIS International School</span></li>
+          <li><span class="logo-tile"><img src="images/logo-school-smt-sulochanadevi-singhania-school.png" width="633" height="476" alt="Smt. Sulochanadevi Singhania School" loading="lazy"></span><span class="logo-name">Smt. Sulochanadevi Singhania School</span></li>
+          <li><span class="logo-tile"><img src="images/logo-school-sri-vidya-mandir-education-society.png" width="794" height="791" alt="Sri Vidya Mandir Education Society" loading="lazy"></span><span class="logo-name">Sri Vidya Mandir Education Society</span></li>
+          <li><span class="logo-tile"><img src="images/logo-school-shubham-vidya-mandir.png" width="400" height="71" alt="Subham Vidya Mandir" loading="lazy"></span><span class="logo-name">Subham Vidya Mandir</span></li>
+          <li><span class="logo-tile"><img src="images/logo-school-svadhyaya-self-learning-school.png" width="552" height="144" alt="Svadhyaya Self Learning School" loading="lazy"></span><span class="logo-name">Svadhyaya Self Learning School</span></li>
+          <li><span class="logo-tile"><img src="images/logo-school-the-aalam-school-coimbatore.png" width="424" height="252" alt="The Aalam School, Coimbatore" loading="lazy"></span><span class="logo-name">The Aalam School, Coimbatore</span></li>
+          <li><span class="logo-tile"><img src="images/logo-school-the-shri-ram-group.png" width="370" height="400" alt="The Shri Ram Group of Schools" loading="lazy"></span><span class="logo-name">The Shri Ram Group of Schools</span></li>
+          <li><span class="logo-tile"><img src="images/logo-school-vidya-vardhaka-sangha-bangalore.png" width="368" height="357" alt="Vidya Vardhaka Sangha, Bengaluru" loading="lazy"></span><span class="logo-name">Vidya Vardhaka Sangha, Bengaluru</span></li>
+          <li><span class="logo-tile"><img src="images/logo-school-vidyaniketan.png" width="180" height="189" alt="Vidyaniketan School" loading="lazy"></span><span class="logo-name">Vidyaniketan School</span></li>
+          <li><span class="logo-tile"><img src="images/logo-school-vijay-international-school.png" width="109" height="146" alt="Vijay International School" loading="lazy"></span><span class="logo-name">Vijay International School</span></li>
+          <li><span class="logo-tile"><img src="images/logo-school-vishwa-vidyapeeth-group-of-schools.png" width="1231" height="203" alt="Vishwa Vidyapeeth Group of Schools" loading="lazy"></span><span class="logo-name">Vishwa Vidyapeeth Group of Schools</span></li>
+        </ul>
+      </div>
+      <div class="ptab-panel" id="ppanel-experimental" role="tabpanel" aria-labelledby="ptab-experimental" hidden>
+        <h3 class="logo-group-head ptab-fallback-head">Experimental schools</h3>
+        <ul class="logo-wall">
+          <li><span class="logo-tile"><img src="images/logo-school-shrividya-forest-school.png" width="400" height="285" alt="Shrividya Forest School, Udaipur" loading="lazy"></span><span class="logo-name">Shrividya Forest School, Udaipur</span></li>
+          <li><span class="logo-tile"><img src="images/logo-school-the-heritage-school.png" width="447" height="191" alt="The Heritage School" loading="lazy"></span><span class="logo-name">The Heritage School</span></li>
+        </ul>
+      </div>
+      <div class="ptab-panel" id="ppanel-government" role="tabpanel" aria-labelledby="ptab-government" hidden>
+        <h3 class="logo-group-head ptab-fallback-head">Government organizations</h3>
+        <ul class="logo-wall">
+          <li><span class="logo-tile"><img src="images/logo-org-diksha.png" width="190" height="200" alt="DIKSHA" loading="lazy"></span><span class="logo-name">DIKSHA</span></li>
+          <li><span class="logo-tile"><img src="images/logo-org-indian-academy-of-sciences.png" width="293" height="222" alt="Indian Academy of Sciences" loading="lazy"></span><span class="logo-name">Indian Academy of Sciences</span></li>
+          <li><span class="logo-tile"><img src="images/logo-org-pm-evidya.png" width="237" height="204" alt="PM eVIDYA" loading="lazy"></span><span class="logo-name">PM eVIDYA</span></li>
+        </ul>
+      </div>
+      <div class="ptab-panel" id="ppanel-ngos" role="tabpanel" aria-labelledby="ptab-ngos" hidden>
+        <h3 class="logo-group-head ptab-fallback-head">NGOs</h3>
+        <ul class="logo-wall">
+          <li><span class="logo-tile"><img src="images/logo-org-agastya-international-foundation.png" width="2000" height="632" alt="Agastya International Foundation" loading="lazy"></span><span class="logo-name">Agastya International Foundation</span></li>
+          <li><span class="logo-tile"><img src="images/logo-org-caring-with-colour-manasi-kirloskar-initiative.png" width="177" height="177" alt="Caring with Colour, a Manasi Kirloskar initiative" loading="lazy"></span><span class="logo-name">Caring with Colour, a Manasi Kirloskar initiative</span></li>
+          <li><span class="logo-tile"><img src="images/logo-org-param-foundation.png" width="400" height="59" alt="Param Foundation" loading="lazy"></span><span class="logo-name">Param Foundation</span></li>
+          <li><span class="logo-tile"><img src="images/logo-org-unidentified-sustainability-org-confirm-name.png" width="246" height="165" alt="Sustainability partner" loading="lazy"></span><span class="logo-name">Sustainability partner</span></li>
+          <li><span class="logo-tile"><img src="images/logo-org-the-academy-trust.png" width="336" height="204" alt="The Academy Trust" loading="lazy"></span><span class="logo-name">The Academy Trust</span></li>
+          <li><span class="logo-tile"><img src="images/logo-org-yuvaka-sangha.png" width="200" height="200" alt="Yuvaka Sangha" loading="lazy"></span><span class="logo-name">Yuvaka Sangha</span></li>
+        </ul>
+      </div>
     </div>
   </div>
 </section>
@@ -468,6 +544,28 @@
     c.addEventListener('click',function(){
       cards.forEach(function(o){if(o!==c){o.classList.remove('open');}});
       c.classList.toggle('open');
+    });
+  });
+})();
+</script>
+<script>
+/* partner tabs: JS is present, so switch to tab behaviour (the no-js class kept all panels visible) */
+(function(){
+  document.body.classList.remove('no-js');
+  var box=document.querySelector('.ptabs'); if(!box) return;
+  var tabs=[].slice.call(box.querySelectorAll('.ptab'));
+  function pick(t){
+    tabs.forEach(function(b){
+      var on=b===t; b.setAttribute('aria-selected',on?'true':'false'); b.tabIndex=on?0:-1;
+      var p=document.getElementById(b.getAttribute('aria-controls'));
+      if(p){p.hidden=!on;}
+    });
+  }
+  tabs.forEach(function(b,i){
+    b.addEventListener('click',function(){pick(b);});
+    b.addEventListener('keydown',function(e){
+      var j=e.key==='ArrowRight'?i+1:e.key==='ArrowLeft'?i-1:e.key==='Home'?0:e.key==='End'?tabs.length-1:null;
+      if(j===null) return; e.preventDefault(); j=(j+tabs.length)%tabs.length; pick(tabs[j]); tabs[j].focus();
     });
   });
 })();
