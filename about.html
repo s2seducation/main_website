@@ -52,24 +52,10 @@
 .team-grid img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:50%}
 .team-grid figcaption{font-size:16px;color:var(--brown);margin-top:var(--s1);line-height:1.35}
 .team-grid figcaption strong{display:block;font-size:17px}
-/* team photo placeholder: a reserved slot until the group photo is taken */
-.team-photo-slot{position:relative;margin:var(--s4) 0 var(--s2);background:var(--tint-spaces);
-  border-radius:var(--radius-card);box-shadow:var(--shadow);overflow:hidden;
-  min-height:300px;display:flex;align-items:center;justify-content:center;
-  padding:var(--s4) 140px}
-.tps-cloud{background:url(images/illustration-ponder-cloud-tight.png) no-repeat center;
-  background-size:100% 100%;padding:40px 48px;text-align:center;max-width:440px}
-.tps-cloud p{margin:0;font-family:var(--font-head);font-size:21px;line-height:1.3;color:var(--brown)}
-.tps-kid{position:absolute;bottom:0;width:auto}
-.tps-kid-l{left:20px;height:190px}
-.tps-kid-r{right:20px;height:180px}
-@media(max-width:699px){
-  .team-photo-slot{min-height:0;padding:var(--s3) 88px var(--s5)}
-  .tps-kid-l{left:8px;height:115px}
-  .tps-kid-r{right:8px;height:108px}
-  .tps-cloud{padding:26px 30px}
-  .tps-cloud p{font-size:17px}
-}
+/* the team group photo, full width of the text column */
+.team-photo{margin:var(--s4) 0 var(--s2)}
+.team-photo img{width:100%;height:auto;border-radius:var(--radius-card);box-shadow:var(--shadow);display:block}
+.team-photo figcaption{font-size:16px;color:var(--brown);margin-top:var(--s2);text-align:center}
 /* initials stand-in for team members whose photo has not come in yet;
    same circle as .team-grid img so the grid stays even */
 .tm-ph{width:100%;aspect-ratio:1/1;border-radius:50%;background:var(--cream-alt);
@@ -192,17 +178,13 @@
     </div>
     <h2 class="brush-h">Our team</h2>
     <!-- Team list and photos updated 8 Sep 2026 from the team's own photo folder.
-         Still without a photo, shown as initials: Hansa, Ruchi Jain,
-         Manas, Deepak Jain. Captions carrying only a name
+         Still without a photo, shown as initials: Hansa and Deepak Jain.
+         Captions carrying only a name
          need a role or qualification line from the team. -->
-    <!-- PENDING: team group photo. This block reserves the space for a photo of
-         the whole team together; swap the placeholder below for the real image
-         when it is taken. -->
-    <div class="team-photo-slot">
-      <img class="tps-kid tps-kid-l" src="images/illustration-child-thinking-1.png" width="579" height="900" alt="" aria-hidden="true" loading="lazy">
-      <div class="tps-cloud"><p>Team photo coming here soon</p></div>
-      <img class="tps-kid tps-kid-r" src="images/illustration-child-thinking-2-tight.png" width="334" height="565" alt="" aria-hidden="true" loading="lazy">
-    </div>
+    <figure class="team-photo">
+      <img src="images/photo-team-group.jpg" width="1800" height="829" alt="The Seed2Sapling team together at the S2S Learning Festival" loading="lazy">
+      <figcaption>The team at our Learning Festival.</figcaption>
+    </figure>
     <div class="team-grid">
       <figure>
         <img src="images/photo-team-aiswarya-km-2026.jpg" width="600" height="600" alt="Aiswarya K M" loading="lazy">
@@ -312,11 +294,11 @@
         <figcaption><strong>Hansa</strong></figcaption>
       </figure>
       <figure>
-        <div class="tm-ph" role="img" aria-label="Photo of Ruchi Jain coming soon">RJ</div>
+        <img src="images/photo-team-ruchi-jain.jpg" width="600" height="600" alt="Ruchi Jain" loading="lazy">
         <figcaption><strong>Ruchi Jain</strong></figcaption>
       </figure>
       <figure>
-        <div class="tm-ph" role="img" aria-label="Photo of Manas coming soon">M</div>
+        <img src="images/photo-team-manas.jpg" width="600" height="600" alt="Manas" loading="lazy">
         <figcaption><strong>Manas</strong></figcaption>
       </figure>
       <figure>
