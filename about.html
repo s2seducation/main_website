@@ -34,17 +34,30 @@
 .video-col{max-width:860px;margin:0 auto}
 /* intro paragraphs run wider than the site-wide 56ch measure: the hero has no second column */
 .hero .measure{max-width:900px}
-.founder-row{display:grid;gap:var(--s4);grid-template-columns:repeat(3,1fr);max-width:760px;margin:var(--s4) 0 0}
-/* all founder and team photos masked to the same circle (seven sources carry a
-   baked-in circular matte, so squares and circles were mixing in one row) */
-.founder-row img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:50%}
-@media(max-width:699px){.founder-row{gap:var(--s2)}.founder-row figcaption{font-size:15px}.founder-row figcaption strong{font-size:16px}}
-.founder-ph{width:100%;aspect-ratio:1/1;border-radius:50%;background:var(--cream-alt);border:1px solid var(--tint-spaces);
-  display:flex;align-items:center;justify-content:center;font-family:var(--font-head);
-  font-size:56px;color:var(--green)}
-.founder-row figcaption{font-size:17px;color:var(--brown)}
-.founder-row figcaption strong{font-size:18px}
-.founder-bio{display:block;margin-top:6px;font-size:16px}
+/* founders: one per row, circular portrait beside the bio. The bios run to
+   about 90 words, so three narrow grid columns were not an option. */
+.founder-list{margin:var(--s4) 0 0;display:grid;gap:var(--s5)}
+.founder{display:grid;gap:var(--s3);align-items:start}
+.founder-portrait{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:50%;display:block}
+.founder-body{min-width:0}
+.founder-name{font-size:clamp(21px,2.4vw,25px);margin:0}
+.founder-meta{margin:6px 0 0;font-size:16px;color:var(--brown);line-height:1.45}
+.founder-blurb{margin:var(--s2) 0 0;max-width:58ch}
+.founder-link{margin:var(--s2) 0 0;font-size:16px}
+.founder-link a{color:var(--blue)}
+@media(min-width:700px){
+  .founder{grid-template-columns:190px 1fr;gap:var(--s4)}
+  .founder-portrait{width:190px}
+}
+@media(max-width:699px){
+  /* phone: portrait centred above the text, name and degree centred with it,
+     the bio itself left-aligned so it stays readable */
+  .founder{justify-items:center;gap:var(--s2)}
+  .founder-portrait{width:150px}
+  .founder-body{text-align:left;width:100%}
+  .founder-name,.founder-meta{text-align:center}
+  .founder-name{font-size:22px}
+}
 .team-grid{display:grid;gap:var(--s4) var(--s3);grid-template-columns:repeat(2,1fr);
   margin:var(--s4) 0 0;padding:0;list-style:none}
 @media(min-width:700px){.team-grid{grid-template-columns:repeat(3,1fr)}}
@@ -162,19 +175,34 @@
 <section class="band band-cream-alt">
   <div class="container">
     <h2 class="brush-h mt0">Founders</h2>
-    <div class="founder-row">
-      <figure>
-        <img src="images/photo-team-pankaj-jain.jpg" width="200" height="201" alt="Pankaj Jain" loading="lazy">
-        <figcaption><strong>Pankaj Jain</strong><span class="founder-bio">PhD, Molecular Biophysics</span><span class="founder-bio">Founder</span></figcaption>
-      </figure>
-      <figure>
-        <img src="images/photo-team-mrinal-shah.jpg" width="800" height="800" alt="Mrinal Shah" loading="lazy">
-        <figcaption><strong>Mrinal Shah</strong><span class="founder-bio">PhD, Microbiology</span><span class="founder-bio">Founder</span></figcaption>
-      </figure>
-      <figure>
-        <img src="images/photo-team-tarun-choubisa.jpg" width="600" height="600" alt="Tarun Choubisa" loading="lazy">
-        <figcaption><strong>Tarun Choubisa</strong><span class="founder-bio">PhD, ECE / Machine Learning</span><span class="founder-bio">Founder</span></figcaption>
-      </figure>
+    <div class="founder-list">
+      <article class="founder">
+        <img class="founder-portrait" src="images/photo-team-pankaj-jain.jpg" width="200" height="201" alt="Pankaj Jain" loading="lazy">
+        <div class="founder-body">
+          <h3 class="founder-name">Pankaj Jain</h3>
+          <p class="founder-meta">PhD, Molecular Biophysics<br>Founder</p>
+          <p class="founder-blurb">Pankaj worked on directed evolution for his PhD and postdoctoral research on Neuroscience behind stress at InStem, Bangalore. Along with his research, he has been actively involved in the field of school education for several years. He was the member of the National Focus Group on &lsquo;Holistic, Joyful and Engaging Curriculum and Pedagogy&rsquo;, an input group for the National Curriculum Framework, 2023. He is also a member of the Curricular Area Group on Science (Class 6-12) by National Syllabus and Teaching-Learning Material Committee (NSTC); and part of the new NCERT textbook development team. He is a &lsquo;Mentor for Change&rsquo; for Atal Tinkering Labs and coordinated the mentoring programme for PRODIGY, gifted education programme. A life-long learner and explorer, he aims to achieve an enriched and stress-alleviating environment in the schools.</p>
+          <p class="founder-link"><a href="https://www.linkedin.com/in/pankaj-jain-7252751b/" target="_blank" rel="noopener">Pankaj Jain on LinkedIn</a></p>
+        </div>
+      </article>
+      <article class="founder">
+        <img class="founder-portrait" src="images/photo-team-mrinal-shah.jpg" width="800" height="800" alt="Mrinal Shah" loading="lazy">
+        <div class="founder-body">
+          <h3 class="founder-name">Mrinal Shah</h3>
+          <p class="founder-meta">PhD, Microbiology<br>Founder</p>
+          <p class="founder-blurb">Mrinal did her PhD in microbiology from Mechanobiology Institute at the National University of Singapore. During and since her PhD she has worked with several science education and communication platforms. She has received training in curriculum design and pedagogies. She has interviewed many Indian women scientists and written articles about them which have been published on thelifeofscience.com and magazines like The Wire. She has jointly authored a book chapter exploring the gender gap in Indian science for Brookings India, a policy think tank. She dreams to make science education relevant and engaging for school students.</p>
+          <p class="founder-link"><a href="https://www.linkedin.com/in/mrinal-shah-60590158/" target="_blank" rel="noopener">Mrinal Shah on LinkedIn</a></p>
+        </div>
+      </article>
+      <article class="founder">
+        <img class="founder-portrait" src="images/photo-team-tarun-choubisa.jpg" width="600" height="600" alt="Tarun Choubisa" loading="lazy">
+        <div class="founder-body">
+          <h3 class="founder-name">Tarun Choubisa</h3>
+          <p class="founder-meta">PhD, ECE / Machine Learning<br>Founder</p>
+          <p class="founder-blurb">During his PhD, Tarun developed an algorithm to classify humans and big-cats using machine learning. He is the recipient of Mission10X Dale Carnegie certification for High Impact Teaching Skills and a &lsquo;Mentor for Change&rsquo; for Atal Tinkering Labs. As a Technical Consultant at Programme Office of National Syllabus and Teaching-Learning Material Committee (NSTC), he is actively involved with NCERT for the National Syllabus and part of the new textbook development team. He has coordinated the mentoring program for Gifted Education Project by NIAS and also mentoring a mentee. He is a fellow of &ldquo;Crayons of hope&rdquo;. He is very passionate about improving the life-quality of people by education, awareness and networking.</p>
+          <p class="founder-link"><a href="https://www.linkedin.com/in/lr-tarun-choubisa-0ba56152/" target="_blank" rel="noopener">Tarun Choubisa on LinkedIn</a></p>
+        </div>
+      </article>
     </div>
     <h2 class="brush-h">Our team</h2>
     <!-- Team list and photos updated 8 Sep 2026 from the team's own photo folder.
