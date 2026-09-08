@@ -64,7 +64,7 @@
     <div>
       <!-- FORM BACKEND: replace action with the API Gateway endpoint once Lambda + SES
            is deployed; every submission emails janani@s2seducation.com, cc info@,
-           pankaj@, mrinal@, gaurav@; subject "New website enquiry: [School name], [City]" -->
+           pankaj@, mrinal@, gaurav@; subject "New website enquiry: school, city" -->
       <form method="post" action="#form-endpoint-pending" id="contact-form" novalidate>
         <div class="fgrid">
           <div><label for="f-name">Name</label>
@@ -90,12 +90,13 @@
         <fieldset style="border:0;padding:0;margin:0 0 8px">
           <legend style="font-weight:700;color:var(--brown);margin-bottom:6px">What are you interested in?</legend>
           <ul class="checks">
+            <li><input type="checkbox" id="i-ld" name="interest" value="Leadership"><label for="i-ld">Leadership</label></li>
             <li><input type="checkbox" id="i-tm" name="interest" value="Teachers' mentoring"><label for="i-tm">Teachers' mentoring</label></li>
-            <li><input type="checkbox" id="i-cr" name="interest" value="Curriculum resources"><label for="i-cr">Curriculum resources</label></li>
-            <li><input type="checkbox" id="i-se" name="interest" value="Student experience"><label for="i-se">Student experience</label></li>
+            <li><input type="checkbox" id="i-cr" name="interest" value="Curriculum aligned resources"><label for="i-cr">Curriculum aligned resources</label></li>
             <li><input type="checkbox" id="i-as" name="interest" value="Assessment strategies"><label for="i-as">Assessment strategies</label></li>
             <li><input type="checkbox" id="i-ls" name="interest" value="Learning spaces"><label for="i-ls">Learning spaces</label></li>
-            <li><input type="checkbox" id="i-ld" name="interest" value="Leadership"><label for="i-ld">Leadership</label></li>
+            <li><input type="checkbox" id="i-se" name="interest" value="Student experience"><label for="i-se">Student experience</label></li>
+            <li><input type="checkbox" id="i-l2l" name="interest" value="Learn2Learn (comprehensive school partnership)"><label for="i-l2l">Learn2Learn (comprehensive school partnership)</label></li>
             <li><input type="checkbox" id="i-ns" name="interest" value="Not sure yet"><label for="i-ns">Not sure yet</label></li>
             <li><input type="checkbox" id="i-el" name="interest" value="Something else"><label for="i-el">Something else</label></li>
           </ul>
@@ -241,11 +242,12 @@
   if(s&&location.search){s.value+=' '+location.search;}
   var map={
     'teachers-mentoring':"Teachers' mentoring",
-    'curriculum-resources':'Curriculum resources',
+    'curriculum-resources':'Curriculum aligned resources',
     'student-experience':'Student experience',
     'assessment-strategies':'Assessment strategies',
     'learning-spaces':'Learning spaces',
-    'leadership':'Leadership'
+    'leadership':'Leadership',
+    'learn2learn':'Learn2Learn (comprehensive school partnership)'
   };
   var m=/[?&]interest=([^&#]+)/.exec(location.search);
   if(m){
