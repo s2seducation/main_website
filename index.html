@@ -31,6 +31,11 @@
 </script>
 <style>
 /* homepage-only styles */
+/* Pally Bold (Fontshare, the old site's display face), used only for the two
+   highlighted words in the h1; swaps in over the heading stack */
+@font-face{font-family:"Pally";font-style:normal;font-weight:700;font-display:swap;
+  src:url(fonts/pally-bold.woff2) format("woff2")}
+.hl-pally{font-family:"Pally",var(--font-head);font-weight:700;white-space:nowrap}
 .hero-grid{display:grid;gap:var(--s5);align-items:center}
 /* the tap comes first everywhere: above the headline on phones, the left
    column on desktop, so a visitor meets the question before the pitch */
@@ -127,6 +132,13 @@
 @media(max-width:699px){
   .story-cw{position:static;max-width:none;display:inline-block;margin:10px 8px 0 0;
     font-size:15px}
+  /* on phones the photo sits between the teacher's first question and her
+     "Yes, but where did it go?": the text column dissolves into the grid
+     (display:contents) so its paragraphs and the figure share one order */
+  .story-grid .story-text{display:contents}
+  .story-grid > .story-text > *{order:1}
+  .story-grid .story-fig{order:2}
+  .story-grid .story-after{order:3}
 }
 /* proof numbers: light ground, big Marcellus numerals, brush underline */
 .band-proof-lite{background:var(--tint-curriculum);padding:var(--s5) 0;text-align:center}
@@ -159,7 +171,7 @@
 /* ebook download block */
 .ebook-block{display:grid;gap:var(--s4);align-items:center;background:var(--white);
   border-radius:var(--radius-card);box-shadow:var(--shadow);padding:var(--s4);max-width:820px;
-  margin-top:var(--s5)}
+  margin:var(--s5) auto 0}
 @media(min-width:700px){.ebook-block{grid-template-columns:200px 1fr}}
 .ebook-cover{width:200px;max-width:100%;aspect-ratio:3/4;background:var(--green);border-radius:6px;
   color:var(--cream);display:flex;flex-direction:column;justify-content:center;gap:14px;
@@ -187,10 +199,18 @@
 @media(min-width:700px){.founder-row{grid-template-columns:repeat(3,1fr)}}
 .founder-row img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:var(--radius-card)}
 .founder-row figcaption{font-weight:700;font-size:17px;color:var(--brown)}
-.offer-grid{display:grid;gap:var(--s3);grid-template-columns:1fr}
-@media(min-width:700px){.offer-grid{grid-template-columns:repeat(3,1fr)}}
-.offer-grid h3{font-size:22px}
-.offer-grid a{color:var(--brown)}
+/* the six offering boxes: same .spoke boxes as offerings.html (copied from its
+   inline style). Unlike the offerings index, the item lists stay visible on
+   phones here, so the homepage says what each group holds. */
+.spoke-map{display:grid;gap:var(--s3);margin:var(--s4) 0 0;align-items:stretch}
+@media(min-width:700px){.spoke-map{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.spoke-map{grid-template-columns:1fr 1fr 1fr}}
+.spoke{display:block;border-radius:var(--radius-card);padding:var(--s3);box-shadow:var(--shadow);
+  color:var(--brown);text-decoration:none}
+.spoke h3{font-size:22px;margin:0 0 var(--s1);color:var(--brown)}
+.spoke ul{list-style:none;padding:0;margin:0;font-size:16px;line-height:1.5}
+.spoke li{margin:0 0 4px}
+.spoke:hover h3{text-decoration:underline}
 .contact-grid{display:grid;gap:var(--s5);text-align:left}
 @media(min-width:700px){.contact-grid{grid-template-columns:3fr 2fr}}
 .band-action label{color:var(--cream)}
@@ -202,6 +222,7 @@
 .optin-row label{margin:0;font-weight:400;flex:1;min-width:0}
 .optin-row .error-text{flex-basis:100%;margin:0}
 .band-action .error-text{color:var(--cream)}
+#home-thanks a{color:var(--cream)}
 .band-action{text-align:left}
 .band-action .h-close{margin-bottom:var(--s2)}
 .fgrid{display:grid;gap:0 var(--s3)}
@@ -242,11 +263,11 @@
 <section class="band band-cream hero-sticky">
   <div class="container hero-grid hero">
     <div class="hero-copy">
-      <h1>Creating joyfully challenging classrooms. Building school systems that sustain them.</h1>
-      <p class="lead measure">Seed2Sapling is a multi year academic partner for schools. We work alongside school leadership on learning culture, teacher mentoring, end to end competency based curriculum, assessment design, implementation support and experiential learning spaces all through one team. Our co-founders served on the NCF National Focus Group and are part of the National textbook curriculum development team.</p>
+      <h1>Creating <span class="hl-pally">joyfully challenging</span> classrooms. Building school systems that sustain them.</h1>
+      <p class="lead measure">Seed2Sapling is a multi-year academic partner for schools. We work alongside school leadership on learning culture, teacher mentoring, end-to-end competency-based curriculum, assessment design, implementation support and experiential learning spaces all through one team. Our co-founders served on the NCF National Focus Group and are part of the National textbook curriculum development team.</p>
       <div class="btn-row">
         <a class="btn btn-primary" href="school-partnerships.html">Explore our School Partnerships</a>
-        <a class="btn btn-secondary" href="#">Teaching Division through Inquiry - Teachers resource</a><!-- [PLACEHOLDER] ebook link -->
+        <a class="btn btn-secondary" href="#">Learning Division through Inquiry - Teachers resource</a><!-- [PLACEHOLDER] ebook link -->
       </div>
     </div>
     <div class="hero-tap">
@@ -297,15 +318,15 @@
 <!-- Fold 2 - The classroom story -->
 <section class="band band-cream-alt">
   <div class="container">
-    <div class="grid-2">
-      <div>
+    <div class="grid-2 story-grid">
+      <div class="story-text">
         <p class="eyebrow">In the classroom</p>
         <h2 class="brush-h mt0">Where did the water go?</h2>
         <p class="story-kicker">A classroom discovery of evaporation</p>
         <p class="measure">A teacher wiped the blackboard clean with a wet cloth as the class began. She paused dramatically, pointing at the slowly drying board.</p>
         <p class="measure">"Hey, where did all the water go?" she asked.</p>
-        <p class="measure">"Yes, but where did it go?" she probed further. Did it seep inside the board? Did it just vanish?</p>
-        <p class="measure"><strong>That single question changed the energy of the class.</strong></p>
+        <p class="measure story-after">"Yes, but where did it go?" she probed further. Did it seep inside the board? Did it just vanish?</p>
+        <p class="measure story-after"><strong>That single question changed the energy of the class.</strong></p>
       </div>
       <!-- Brochure v5, "In the classroom": same photo and the same three callout
            boxes, so the children's answers read the way they do in print. -->
@@ -391,7 +412,7 @@
 <!-- Folds 4 and 5 share one band on desktop -->
 <section class="band band-white">
   <div class="container">
-    <h2 class="brush-h mt0">Schools and institutions we work with</h2>
+    <h2 class="brush-h mt0">Some of our partners</h2>
     <p class="lead">50+ schools across India. 95%+ renew, year on year.</p>
 
     <!-- Corpus Christi caveat (from the logo-sourcing round): the logo is from
@@ -408,7 +429,7 @@
       <li><span class="logo-tile"><img src="images/logo-school-vishwa-vidyapeeth-group-of-schools.png" width="1231" height="203" alt="Vishwa Vidyapeeth Group of Schools" loading="lazy"></span><span class="logo-name">Vishwa Vidyapeeth Group of Schools</span></li>
       <li><span class="logo-tile"><img src="images/logo-school-lodha-world-school.png" width="278" height="250" alt="Lodha World School" loading="lazy"></span><span class="logo-name">Lodha World School</span></li>
       <li><span class="logo-tile"><img src="images/logo-school-mahatma-group-of-schools.png" width="230" height="48" alt="Mahatma Group of Schools" loading="lazy"></span><span class="logo-name">Mahatma Group of Schools</span></li>
-      <li><span class="logo-tile"><img src="images/logo-school-corpus-christi.png" width="104" height="104" alt="Corpus Christi School" loading="lazy"></span><span class="logo-name">Corpus Christi School</span></li>
+      <li><span class="logo-tile"><img src="images/logo-school-corpus-christi.png" width="104" height="104" alt="Corpus Christi School, Nagercoil" loading="lazy"></span><span class="logo-name">Corpus Christi School, Nagercoil</span></li>
       <li><span class="logo-tile"><img src="images/logo-school-smt-sulochanadevi-singhania-school.png" width="633" height="476" alt="Smt. Sulochanadevi Singhania School" loading="lazy"></span><span class="logo-name">Smt. Sulochanadevi Singhania School</span></li>
       <li><span class="logo-tile"><img src="images/logo-school-shrividya-forest-school.png" width="400" height="285" alt="Shrividya Forest School, Udaipur" loading="lazy"></span><span class="logo-name">Shrividya Forest School, Udaipur</span></li>
       <li><span class="logo-tile"><img src="images/logo-school-deens-academy.png" width="169" height="153" alt="Deens Academy" loading="lazy"></span><span class="logo-name">Deens Academy</span></li>
@@ -424,6 +445,7 @@
       <li><span class="logo-tile"><img src="images/logo-org-param-foundation.png" width="400" height="59" alt="Param Foundation" loading="lazy"></span><span class="logo-name">Param Foundation</span></li>
       <li><span class="logo-tile"><img src="images/logo-org-the-academy-trust.png" width="336" height="204" alt="The Academy Trust" loading="lazy"></span><span class="logo-name">The Academy Trust</span></li>
     </ul>
+    <p class="center"><a class="arrow-link" href="about.html#partners">See all our partners</a></p>
 
     <figure class="map-india">
       <img src="images/india-map-schools.png" width="1141" height="1400" alt="Map of India with circles marking our partner schools; larger circles mean more schools in that city." loading="lazy">
@@ -432,7 +454,7 @@
 
     <!-- Fold 5 - Who we are -->
     <h2 class="brush-h">Researchers who became educators</h2>
-    <p class="measure">Seed2Sapling was founded in 2018 by researchers from IISc Bangalore and NUS Singapore who wanted to know what a science book would look like if it began with a question instead of a definition. Our co-founders have served on the NCF National Focus Group and on the National Textbook writing team. We are now a team of 40+ passionate educators.</p>
+    <p class="measure">Seed2Sapling was founded in 2018 by researchers from IISc Bangalore and NUS Singapore who wanted to know what a science book would look like if it began with a question instead of a definition. Our founders have also contributed to national curriculum and textbook development through NCF focus-group work and NCERT textbook-development and review teams. We are now a team of 40+ passionate educators.</p>
     <div class="founder-row">
       <!-- Founder photos verified against the old site (s2seducation.com/about-us.html):
            Pankaj and Mrinal now use their real old-site photos. The previous portrait-a/b/c
@@ -452,31 +474,41 @@
 <section class="band band-cream">
   <div class="container">
     <h2 class="brush-h mt0">One academic partner for the whole school</h2>
-    <div class="offer-grid">
-      <div class="tint-card tint-teachers-bg">
-        <h3><a href="offerings.html#teachers-mentoring">Teachers' mentoring</a></h3>
-        <p class="mb0">Competency assessment, CPD workshops and a facilitator in your classrooms, chapter by chapter.</p>
-      </div>
-      <div class="tint-card tint-curriculum-bg">
-        <h3><a href="offerings.html#curriculum-resources">Curriculum resources</a></h3>
-        <p class="mb0">Anubhooti textbooks, Ponderbooks, materials and kits, and the Nurture app, K-12.</p>
-      </div>
-      <div class="tint-card tint-student-bg">
-        <h3><a href="offerings.html#student-experience">Student experience</a></h3>
-        <p class="mb0">STEAM, gardening and tinkering clubs, and an admissions process built on reasoning.</p>
-      </div>
-      <div class="tint-card tint-assessment-bg">
-        <h3><a href="offerings.html#assessment-strategies">Assessment strategies</a></h3>
-        <p class="mb0">Competency-based question banks, question paper review, baseline and endline.</p>
-      </div>
-      <div class="tint-card tint-spaces-bg">
-        <h3><a href="offerings.html#learning-spaces">Learning spaces</a></h3>
-        <p class="mb0">Math Lab, Tinker Den, life-sized installations, learning gardens and science labs.</p>
-      </div>
-      <div class="tint-card tint-leadership-bg">
-        <h3><a href="offerings.html#leadership">Leadership</a></h3>
-        <p class="mb0">Visioning and goal setting, school culture, parent engagement, impact tracking and teacher recruitment.</p>
-      </div>
+    <!-- Exact replica of the six boxes on offerings.html (Sep 2026 round): same order,
+         headings, item lists and tints; each box links to its group anchor there.
+         Headings are h3 here because the section's h2 sits above. -->
+    <div class="spoke-map">
+      <a class="spoke tint-leadership-bg" href="offerings.html#leadership">
+        <h3>Leadership</h3>
+        <ul><li>Visioning and goal setting</li><li>Mistake-friendly enabling culture</li><li>Impact tracking and review</li><li>Parent engagement</li><li>Teacher recruitment and onboarding</li><li>Admissions process redesign</li></ul>
+      </a>
+      <a class="spoke tint-teachers-bg" href="offerings.html#teachers-mentoring">
+        <h3>Teachers' mentoring</h3>
+        <ul><li>Dialogue on Learning: CPD workshops</li><li>Teachers' PCK competency assessment</li><li>Pedagogical mentoring and conceptual depth</li><li>In-Classroom Learning and Reflection</li></ul>
+      </a>
+      <a class="spoke tint-curriculum-bg" href="offerings.html#curriculum-resources">
+        <h3>Curriculum aligned resources</h3>
+        <ul><li>Experiential learning textbooks</li><li>Ponderbook (pedagogy and assessment tool)</li><li>Exploratory materials and kits</li><li>Interactive teacher resources</li><li>Complete Early Years curriculum</li></ul>
+      </a>
+      <a class="spoke tint-assessment-bg" href="offerings.html#assessment-strategies">
+        <h3>Assessment strategies</h3>
+        <ul><li>Competency-based question bank</li><li>Question paper review</li><li>Baseline and endline</li><li>Holistic Progress Card</li></ul>
+      </a>
+      <a class="spoke tint-spaces-bg" href="offerings.html#learning-spaces">
+        <h3>Learning spaces</h3>
+        <ul><li>Math Lab</li><li>Tinker Den</li><li>Life-sized installations</li><li>Garden Learning Lab</li><li>STEM Discovery Lab</li><li>Integrated Learning Studio</li></ul>
+      </a>
+      <a class="spoke tint-student-bg" href="offerings.html#student-experience">
+        <h3>Student experience</h3>
+        <ul><li>Student clubs</li><li>Gardening, robotics, computational thinking and AI</li><li>Maths and science tinkering, design thinking</li><li>Paper explorations, kolams and rangolis, cooking</li><li>Music, folktales, weather investigations</li><li>Inquiry and research, creative reading, and more</li></ul>
+      </a>
+    </div>
+
+    <!-- The one Learn2Learn box, copied from the strip under the boxes on offerings.html
+         (.l2l-strip lives in css/s2s.css); heading per Pankaj's OFFER.40 wording. -->
+    <div class="l2l-strip">
+      <p><strong>Learn2Learn Comprehensive School Partnership Program, our signature program</strong>Learn2Learn works with multiple stakeholders in the school, leadership, teachers, students and parents, and brings curriculum, assessment, teacher mentoring, and leadership and culture work together for whole-school transformation.</p>
+      <a class="btn btn-primary" href="offerings/learn2learn.html">About Learn2Learn</a>
     </div>
     <p style="margin-top:24px"><a class="arrow-link" href="offerings.html">See everything we offer</a></p>
   </div>
@@ -490,7 +522,7 @@
     <div class="contact-grid">
       <!-- FORM BACKEND: replace action with the API Gateway endpoint once the
            Lambda + SES function is deployed. See section 12 of the content pack. -->
-      <form method="post" action="#form-endpoint-pending" novalidate>
+      <form method="post" action="#form-endpoint-pending" id="home-form" novalidate>
         <div class="fgrid">
           <div><label for="f-name">Name</label>
           <input type="text" id="f-name" name="name" required autocomplete="name"></div>
@@ -515,12 +547,13 @@
         <fieldset style="border:0;padding:0;margin:0 0 8px">
           <legend style="font-weight:700;color:var(--cream);margin-bottom:6px">What are you interested in?</legend>
           <ul class="checks">
+            <li><input type="checkbox" id="i-ld" name="interest" value="Leadership"><label for="i-ld">Leadership</label></li>
             <li><input type="checkbox" id="i-tm" name="interest" value="Teachers' mentoring"><label for="i-tm">Teachers' mentoring</label></li>
-            <li><input type="checkbox" id="i-cr" name="interest" value="Curriculum resources"><label for="i-cr">Curriculum resources</label></li>
-            <li><input type="checkbox" id="i-se" name="interest" value="Student experience"><label for="i-se">Student experience</label></li>
+            <li><input type="checkbox" id="i-cr" name="interest" value="Curriculum resources"><label for="i-cr">Curriculum aligned resources</label></li>
             <li><input type="checkbox" id="i-as" name="interest" value="Assessment strategies"><label for="i-as">Assessment strategies</label></li>
             <li><input type="checkbox" id="i-ls" name="interest" value="Learning spaces"><label for="i-ls">Learning spaces</label></li>
-            <li><input type="checkbox" id="i-ld" name="interest" value="Leadership"><label for="i-ld">Leadership</label></li>
+            <li><input type="checkbox" id="i-se" name="interest" value="Student experience"><label for="i-se">Student experience</label></li>
+            <li><input type="checkbox" id="i-l2l" name="interest" value="learn2learn"><label for="i-l2l">Learn2Learn (comprehensive school partnership)</label></li>
             <li><input type="checkbox" id="i-ns" name="interest" value="Not sure yet"><label for="i-ns">Not sure yet</label></li>
             <li><input type="checkbox" id="i-el" name="interest" value="Something else"><label for="i-el">Something else</label></li>
           </ul>
@@ -536,6 +569,13 @@
         <button class="btn btn-on-dark" type="submit">Partner with us</button>
         <p class="consent" style="margin-top:16px">How we handle what you send: see our <a href="privacy.html">privacy policy</a>.</p>
       </form>
+      <!-- Confirmation, shown in place of the form once validation passes (same
+           pattern and wording as contact.html; no backend yet). -->
+      <div id="home-thanks" hidden>
+        <h3 class="mt0" id="home-thanks-h" tabindex="-1">Thank you. Your enquiry is with us.</h3>
+        <p>Someone from our team will write to you within two working days, from an @s2seducation.com address.</p>
+        <p class="mb0">In a hurry, WhatsApp us on <a href="https://wa.me/919902346354">+91 99023 46354</a>.</p>
+      </div>
       <div class="contact-aside">
         <p><strong>Seed2Sapling Education Pvt Ltd</strong><br>
         No: 29, 4th Floor, 7th Cross Road, Ranna Rd, Pampa Extension,<br>
@@ -561,7 +601,7 @@
           <li><a href="offerings.html">Everything we offer</a></li>
           <li><a href="offerings/learn2learn.html">Learn2Learn: comprehensive school partnership program</a></li>
           <li><a href="contact.html">Partner with us</a></li>
-          <li><a href="#">Teaching Division through Inquiry - Teachers resource</a></li><!-- [PLACEHOLDER] ebook link -->
+          <li><a href="#">Learning Division through Inquiry - Teachers resource</a></li><!-- [PLACEHOLDER] ebook link -->
         </ul>
       </div>
       <div class="fcol">
@@ -747,7 +787,10 @@
   function total(){return wrapEl.offsetHeight-window.innerHeight+hdr;}
   if(pinned){
     wrapEl.classList.add('pinned');
-    function size(){wrapEl.style.height=Math.round(window.innerHeight*(steps*0.55+1))+'px';}
+    /* pin length: 0.4 viewport of scroll per question (was 0.55; at 1440x900 the
+       page stood still for ~1,575px of wheel before it began to move, which read
+       as "takes a few seconds to start scrolling"). This number is the lever. */
+    function size(){wrapEl.style.height=Math.round(window.innerHeight*(steps*0.4+1))+'px';}
     size();
     window.addEventListener('resize',function(){measureHdr();size();});
     /* pin runs from (hero top hits the header) to (hero bottom hits the viewport
@@ -769,29 +812,69 @@
   }
   syncNav();
 })();
-/* contact-form opt-in: the form cannot submit without the consent box ticked.
-   Same error pattern as the contact page (field-error wrap + role=alert text). */
+/* contact form: never POSTs (no backend yet), validates like contact.html
+   (required fields, email pattern, role=alert error text, aria-describedby),
+   requires the consent box, then shows the confirmation in place. */
 (function(){
-  var form=document.querySelector('.band-action form');
+  var form=document.getElementById('home-form');
+  var thanks=document.getElementById('home-thanks');
   var box=document.getElementById('f-optin');
-  if(!form||!box){return;}
-  form.addEventListener('submit',function(ev){
-    var old=document.getElementById('f-optin-error');
-    if(old){old.parentNode.removeChild(old);}
-    box.parentNode.classList.remove('field-error');
-    box.removeAttribute('aria-describedby');
-    if(!box.checked){
-      ev.preventDefault();
-      var d=document.createElement('div');
-      d.className='error-text';
-      d.id='f-optin-error';
-      d.setAttribute('role','alert');
-      d.textContent='Please tick this box so we can contact you about your enquiry.';
-      box.parentNode.appendChild(d);
-      box.parentNode.classList.add('field-error');
-      box.setAttribute('aria-describedby','f-optin-error');
-      box.focus();
+  if(!form||!thanks||!box){return;}
+  var fields=[
+    {id:'f-name',msg:'Enter your name'},
+    {id:'f-school',msg:'Enter your school or organisation'},
+    {id:'f-role',msg:'Choose the role closest to yours'},
+    {id:'f-city',msg:'Enter your city'},
+    {id:'f-email',msg:'Enter an email address we can reply to'},
+    {id:'f-phone',msg:'Enter a phone number we can reach you on'}
+  ];
+  function clearErrors(){
+    var olds=form.querySelectorAll('.error-text');
+    for(var i=0;i<olds.length;i++){olds[i].parentNode.removeChild(olds[i]);}
+    var wraps=form.querySelectorAll('.field-error');
+    for(var j=0;j<wraps.length;j++){wraps[j].classList.remove('field-error');}
+    for(var k=0;k<fields.length;k++){
+      var el=document.getElementById(fields[k].id);
+      if(el){el.removeAttribute('aria-describedby');}
     }
+    box.removeAttribute('aria-describedby');
+  }
+  function markError(el,msg){
+    el.parentNode.classList.add('field-error');
+    var d=document.createElement('div');
+    d.className='error-text';
+    d.id=el.id+'-error';
+    d.setAttribute('role','alert');
+    d.textContent=msg;
+    el.parentNode.appendChild(d);
+    el.setAttribute('aria-describedby',d.id);
+  }
+  form.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    clearErrors();
+    var firstBad=null;
+    for(var i=0;i<fields.length;i++){
+      var el=document.getElementById(fields[i].id);
+      if(!el){continue;}
+      var v=el.value.replace(/^\s+|\s+$/g,'');
+      var bad=(v==='');
+      if(!bad&&fields[i].id==='f-email'&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){bad=true;}
+      if(bad){
+        markError(el,fields[i].msg);
+        if(!firstBad){firstBad=el;}
+      }
+    }
+    if(!box.checked){
+      markError(box,'Please tick this box so we can contact you about your enquiry.');
+      if(!firstBad){firstBad=box;}
+    }
+    if(firstBad){firstBad.focus();return;}
+    /* NO BACKEND YET: when the API Gateway endpoint exists, POST the form data
+       here (fetch, then show the confirmation on a 2xx response). */
+    form.hidden=true;
+    thanks.hidden=false;
+    var h=document.getElementById('home-thanks-h');
+    if(h){h.focus();}
   });
 })();
 /* proof numbers: count up when the band scrolls into view. Markup already holds
