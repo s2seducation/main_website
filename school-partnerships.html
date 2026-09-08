@@ -48,53 +48,6 @@
   .jc-5 img{height:100px;left:-14px}
 }
 .video-band{margin-top:var(--s5)}
-
-/* journey map: one dotted line growing down the page, a card either side of it.
-   The SVG line is drawn by the small script at the foot of the page from the
-   real marker positions, so it stays aligned at every width. Decorative only:
-   with scripts off the cards simply sit on the plain background. */
-.journey{position:relative;max-width:1100px;margin:0 auto;padding-top:var(--s2)}
-.journey-line{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0}
-.journey-line path{fill:none;stroke:var(--green);stroke-opacity:.45;stroke-width:4;
-  stroke-linecap:round;stroke-dasharray:.5 14}
-.j-place{position:relative;z-index:1;display:grid;grid-template-columns:1fr 96px 1fr;
-  align-items:start;scroll-margin-top:calc(96px + var(--s3))}
-.j-place+.j-place{margin-top:var(--s6)}
-.j-marker{grid-column:2;grid-row:1;width:60px;height:60px;margin:var(--s2) auto 0;border-radius:50%;
-  background:var(--green);display:flex;align-items:center;justify-content:center;
-  box-shadow:0 0 0 7px var(--cream-alt)}
-.j-marker svg{width:38px;height:38px}
-.j-marker .mkf{fill:var(--cream)}
-.j-marker .mks{fill:none;stroke:var(--cream);stroke-width:1.7;stroke-linecap:round}
-.j-marker .mkd{fill:var(--green)}
-.j-card{background:var(--white);border-radius:var(--radius-card);box-shadow:var(--shadow);
-  padding:var(--s3) var(--s4) var(--s4)}
-.j-left .j-card{grid-column:1;grid-row:1}
-.j-right .j-card{grid-column:3;grid-row:1}
-/* the step photo sits across the line from its card, vertically centred */
-.j-photo{margin:0;grid-row:1;align-self:center;justify-self:center;width:min(100%,440px)}
-.j-left .j-photo{grid-column:3}
-.j-right .j-photo{grid-column:1}
-.j-photo img{width:100%;height:auto;display:block;border-radius:var(--radius-card);
-  box-shadow:var(--shadow)}
-.j-card h2{margin-top:var(--s1);font-size:clamp(24px,2.3vw,28px)}
-.j-card .quote{margin-bottom:0}
-.looks-like{background:var(--cream);border-radius:var(--radius-card);padding:var(--s2) var(--s3);
-  margin:0 0 var(--s3)}
-.looks-like p{margin:0 0 var(--s1)}
-.looks-like .links{font-size:16px}
-@media(max-width:699px){
-  /* strict single column: line down the left edge, every card to its right */
-  .j-place{grid-template-columns:44px 1fr;column-gap:var(--s2)}
-  .j-left .j-card,.j-right .j-card{grid-column:2;grid-row:2}
-  .j-photo,.j-left .j-photo,.j-right .j-photo{grid-column:2;grid-row:1;width:100%;
-    margin:0 0 var(--s2)}
-  .j-marker{grid-column:1;grid-row:1;width:40px;height:40px;margin:2px 0 0;
-    box-shadow:0 0 0 5px var(--cream-alt)}
-  .j-marker svg{width:25px;height:25px}
-  .j-place+.j-place{margin-top:var(--s5)}
-  .j-card{padding:var(--s2) var(--s2) var(--s3)}
-}
 </style>
 </head>
 <body>
