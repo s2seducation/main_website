@@ -186,10 +186,10 @@
     <div class="res-form-grid">
 
       <div>
-        <!-- FORM BACKEND: set ENDPOINT in the script at the foot of this page to the
-             Google Apps Script web app URL (see website/tools/form-backend/README.md).
-             Until it is set, the form validates, shows the confirmation and serves the
-             download, but nothing is recorded. -->
+        <!-- FORM BACKEND: the answers are posted into the Google Form
+             "S2S teacher resource downloads" (S2S_Media, seed2sapling_main_v3).
+             Field ids and the post URL are in website/tools/form-backend/form.json;
+             rebuild them with build_form.py. Nothing here needs a login. -->
         <form method="post" action="#form-endpoint-pending" id="resource-form" novalidate>
           <div class="fgrid">
             <div><label for="f-name">Name</label>
@@ -227,7 +227,7 @@
         <div id="thanks" hidden>
           <h3 class="mt0" id="thanks-h" tabindex="-1">Here it is. Happy reading.</h3>
           <p class="dl-btn"><a class="btn btn-primary" href="resources/S2S_Learning_Division_through_Inquiry.pdf" download>Download the PDF (32 pages, 5&nbsp;MB)</a></p>
-          <p class="measure">A copy is also on its way to your inbox, so you can find it again later. If it has not arrived in a few minutes, check your spam folder, or write to <a href="mailto:info@s2seducation.com">info@s2seducation.com</a> and we will send it across.</p>
+          <p class="measure">Save it somewhere you will find it again. If the download does not start, write to <a href="mailto:info@s2seducation.com">info@s2seducation.com</a> and we will send it across.</p>
           <p class="mb0"><strong>While you are here:</strong> <a class="arrow-link" href="offerings/anubhooti-textbooks.html">See the Anubhooti textbooks</a> &#183; <a class="arrow-link" href="school-partnerships.html">How a partnership works</a></p>
         </div>
       </div>
@@ -355,12 +355,23 @@
 /* download form: validation, POST to the sheet, in-place confirmation */
 (function(){
   /* ---------------------------------------------------------------
-     ENDPOINT: paste the Google Apps Script web app URL between the
-     quotes (it looks like https://script.google.com/macros/s/AKfy.../exec).
-     Setup instructions: website/tools/form-backend/README.md
-     Leave empty to test the page without recording anything.
+     Answers are posted into the Google Form "S2S teacher resource
+     downloads" (S2S_Media folder, seed2sapling_main_v3 shared drive).
+     The teacher never sees a Google page: we post in the background and
+     show our own confirmation. Regenerate these ids with
+     website/tools/form-backend/build_form.py, which also writes form.json.
      --------------------------------------------------------------- */
-  var ENDPOINT='';
+  var ENDPOINT='https://docs.google.com/forms/d/e/1FAIpQLSevJq-Rzc7LCnCLvnZdYrmclln1Dx-rSo2IOVXDc97aDBDUBQ/formResponse';
+  var FIELDS={
+    name:    'entry.918916315',
+    email:   'entry.1216635387',
+    school:  'entry.875061490',
+    role:    'entry.1012412032',
+    phone:   'entry.297453802',
+    whatsapp:'entry.1685583368',
+    resource:'entry.1465889428',
+    source:  'entry.1296967392'
+  };
 
   var form=document.getElementById('resource-form');
   var thanks=document.getElementById('thanks');
@@ -396,7 +407,10 @@
     el.parentNode.appendChild(d);
     el.setAttribute('aria-describedby',d.id);
   }
+  var shown=false;
   function show(){
+    if(shown){return;}   /* the post and the safety timer both call this */
+    shown=true;
     form.hidden=true;
     thanks.hidden=false;
     var h=document.getElementById('thanks-h');
@@ -439,16 +453,20 @@
     var btn=form.querySelector('button[type="submit"]');
     if(btn){btn.disabled=true;btn.textContent='Sending…';}
 
+    /* honeypot: a bot filled the hidden field. Show the panel, record nothing. */
+    if(payload.website){show();return;}
     if(!ENDPOINT){show();return;}
-    /* text/plain keeps this a simple request, so no CORS preflight */
-    fetch(ENDPOINT,{
-      method:'POST',
-      headers:{'Content-Type':'text/plain;charset=utf-8'},
-      body:JSON.stringify(payload)
-    }).then(function(){show();}).catch(function(){
-      /* never hold the download hostage to the network */
-      show();
-    });
+    var body=new URLSearchParams();
+    for(var k in FIELDS){
+      if(Object.prototype.hasOwnProperty.call(FIELDS,k)){body.append(FIELDS[k],payload[k]||'');}
+    }
+    /* Google sends no CORS headers, so the reply cannot be read. no-cors posts
+       it anyway; the download below never waits on the answer. */
+    fetch(ENDPOINT,{method:'POST',mode:'no-cors',body:body})
+      .then(function(){show();})
+      .catch(function(){show();});
+    /* and in case the browser blocks fetch entirely, do not leave them hanging */
+    setTimeout(show,1500);
   });
 })();
 </script>
