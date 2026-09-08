@@ -12,6 +12,16 @@
 <link rel="stylesheet" href="../css/s2s.css">
 <style>
 .l2l-hero{background:#EBF4DE}
+/* three depths (restored 2026-09-08) */
+.depths{display:grid;gap:var(--s3);margin:var(--s3) 0}
+@media(min-width:700px){.depths{grid-template-columns:repeat(3,1fr)}}
+.depth{background:var(--white);border-radius:var(--radius-card);box-shadow:var(--shadow);padding:var(--s3)}
+.depth h3{margin:0 0 2px}
+.depth .sub{font-style:italic;margin:0 0 var(--s2);font-size:15px}
+.depth p{margin:0}
+/* four stat tiles */
+@media(min-width:560px){.stat-row.cols-4{grid-template-columns:1fr 1fr}}
+@media(min-width:900px){.stat-row.cols-4{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 <body>
@@ -54,6 +64,7 @@
           <li><a href="#why">Why Learn2Learn?</a></li>
           <li><a href="#how">How it works</a></li>
           <li><a href="#receives">What your school receives</a></li>
+          <li><a href="#depths">Three depths</a></li>
         </ul>
       </div>
       <img src="../images/illustration-partnership-two-teachers.png" width="459" height="347" alt="Hand-drawn illustration of two teachers working together">
@@ -68,8 +79,8 @@
     <h2 class="brush-h mt0" id="what">What is Learn2Learn?</h2>
     <div class="measure">
       <p>We at S2S believe that the key role of schooling is to provide a conducive environment in which every child constructs their own knowledge. Learning is most effective when students become active knowledge creators instead of passive knowledge consumers. Our goal is to inspire students to be independent thinkers and learners.</p>
-      <p>Learn2Learn is our customised, year-on-year program for doing this across a whole school. We help teachers bring active, inquiry- and discovery-based learning into their classrooms while teaching their prescribed syllabus within their regular schedule, in line with the National Education Policy 2020. Along the way we use science and maths to develop skills beyond the curriculum: observation, experimentation, problem solving and critical thinking.</p>
-      <p>Everything else on our <a href="../offerings.html">offerings page</a> can be taken on its own. Learn2Learn is all of it taken together, with the assessment and leadership work included, for schools that resonate with this philosophy and want the whole of it. Most schools that stay with us end up here.</p>
+      <p>Learn2Learn is our customised, year-on-year program for doing this across a whole school. We help teachers bring active, inquiry- and discovery-based learning into their classrooms while teaching their prescribed syllabus within their regular schedule, in line with the National Education Policy 2020.</p>
+      <p>Everything else on our <a href="../offerings.html">offerings page</a> can be taken on its own. Learn2Learn is several parts of it taken together, with the assessment and leadership work included, for schools that resonate with this philosophy and want the whole of it. Most schools that stay with us end up here.</p>
     </div>
 
     <!-- Part 3 -->
@@ -102,11 +113,13 @@
 <text font-size="27" fill="#6D3F18" font-family="var(--font-head)" letter-spacing=".04em"><textPath href="#l2l-arc0" startOffset="50%" text-anchor="middle">Teachers</textPath></text>
 <path d="M420.89,243.00 A486,486 0 0 1 -420.89,243.00 L-208.71,120.50 A241,241 0 0 0 208.71,120.50 Z" fill="#FBEFC4"/>
 <path d="M206.11,119.00 A238,238 0 0 1 -206.11,119.00 L-129.90,75.00 A150,150 0 0 0 129.90,75.00 Z" fill="#F9E286"/>
-<line x1="82.43" y1="226.47" x2="166.22" y2="456.69" stroke="#FBF3E7" stroke-width="1.5" stroke-linecap="butt"/>
-<line x1="-82.43" y1="226.47" x2="-166.22" y2="456.69" stroke="#FBF3E7" stroke-width="1.5" stroke-linecap="butt"/>
-<text x="233.65" y="273.46" text-anchor="middle" font-size="20" fill="#6D3F18" font-weight="500" font-family="var(--font-body)" transform="rotate(50.00 233.65 278.46)"><tspan x="233.65" dy="0.00">Anubhooti textbooks</tspan><tspan x="233.65" dy="24.00">or Ponderbooks</tspan></text>
-<text x="0.00" y="370.50" text-anchor="middle" font-size="20" fill="#6D3F18" font-weight="500" font-family="var(--font-body)" transform="rotate(270.00 0.00 363.50)"><tspan x="0.00" dy="0.00">Exploratory kits</tspan></text>
-<text x="-233.65" y="261.46" text-anchor="middle" font-size="20" fill="#6D3F18" font-weight="500" font-family="var(--font-body)" transform="rotate(310.00 -233.65 278.46)"><tspan x="-233.65" dy="0.00">Competency-based</tspan><tspan x="-233.65" dy="24.00">assessments,</tspan><tspan x="-233.65" dy="24.00">baseline and endline</tspan></text>
+<line x1="120.50" y1="208.71" x2="243.00" y2="420.89" stroke="#FBF3E7" stroke-width="1.5" stroke-linecap="butt"/>
+<line x1="0.00" y1="241.00" x2="0.00" y2="486.00" stroke="#FBF3E7" stroke-width="1.5" stroke-linecap="butt"/>
+<line x1="-120.50" y1="208.71" x2="-243.00" y2="420.89" stroke="#FBF3E7" stroke-width="1.5" stroke-linecap="butt"/>
+<text x="257.03" y="252.03" text-anchor="middle" font-size="20" fill="#6D3F18" font-weight="500" font-family="var(--font-body)" transform="rotate(45.00 257.03 257.03)"><tspan x="257.03" dy="0.00">Anubhooti textbooks</tspan><tspan x="257.03" dy="24.00">or Ponderbooks</tspan></text>
+<text x="94.08" y="358.11" text-anchor="middle" font-size="20" fill="#6D3F18" font-weight="500" font-family="var(--font-body)" transform="rotate(75.00 94.08 351.11)"><tspan x="94.08" dy="0.00">Exploratory kits</tspan></text>
+<text x="-94.08" y="334.11" text-anchor="middle" font-size="20" fill="#6D3F18" font-weight="500" font-family="var(--font-body)" transform="rotate(285.00 -94.08 351.11)"><tspan x="-94.08" dy="0.00">Competency-based</tspan><tspan x="-94.08" dy="24.00">assessments,</tspan><tspan x="-94.08" dy="24.00">baseline and endline</tspan></text>
+<text x="-257.03" y="252.03" text-anchor="middle" font-size="20" fill="#6D3F18" font-weight="500" font-family="var(--font-body)" transform="rotate(315.00 -257.03 257.03)"><tspan x="-257.03" dy="0.00">A joyfully challenging</tspan><tspan x="-257.03" dy="24.00">learning!</tspan></text>
 <text font-size="27" fill="#6D3F18" font-family="var(--font-head)" letter-spacing=".04em"><textPath href="#l2l-arc1" startOffset="50%" text-anchor="middle">Students</textPath></text>
 <path d="M-420.89,243.00 A486,486 0 0 1 -0.00,-486.00 L-0.00,-241.00 A241,241 0 0 0 -208.71,120.50 Z" fill="#DDD9EC"/>
 <path d="M-206.11,119.00 A238,238 0 0 1 -0.00,-238.00 L-0.00,-150.00 A150,150 0 0 0 -129.90,75.00 Z" fill="#ABA3D0"/>
@@ -141,6 +154,7 @@
 <li>Anubhooti textbooks or Ponderbooks</li>
 <li>Exploratory kits</li>
 <li>Competency-based assessments, baseline and endline</li>
+<li>A joyfully challenging learning!</li>
 </ul></div>
 <div class="wl" style="background:#DDD9EC;border-left:8px solid #ABA3D0"><h3>School and leadership</h3><ul>
 <li>Visioning and goal setting</li>
@@ -167,7 +181,7 @@
       <li class="step"><h3>Next</h3><p>An action plan for the following chapter, and the assessment that goes with it.</p></li>
     </ol>
     <div class="measure">
-      <p>The year opens with an intense orientation phase: a day-long workshop where the whole cycle is experienced once and the year is planned, together with a combined session with management, teachers and coordinators on the role each plays in the learning process. After that comes the guided phase, carried by the fortnightly rhythm of teachers' circles, mentoring meetings and classroom visits, in which the program gradually becomes teacher-driven.</p>
+      <p>The year opens with an intense orientation phase: where the whole cycle is experienced once and the year is planned. It is combined with a goal setting cum action plan session with management, teachers and coordinators on the role each plays in the learning process. After that comes the guided phase, carried by the fortnightly rhythm of teachers' circles, mentoring meetings and classroom visits, in which the program gradually becomes teacher-driven.</p>
       <p>Over the years we hope to develop not just conceptual understanding among students but their higher-order skills too. That asks for an attitudinal change among teachers and schools, which is a gradual process that succeeds only with the whole-hearted dedication of everyone involved. So we suggest a school runs Learn2Learn for at least three to four consecutive years. Our aim is not only to assist teachers but gradually to empower them to design and independently implement their own topics in the constructivist pedagogy, with a pool of mentor teachers who can carry it without us in the room.</p>
     </div>
 
@@ -201,6 +215,29 @@
       </div>
     </div>
 
+    <!-- Three depths: restored 2026-09-08 (Pankaj, L2L.65; decision 11): brief, 2-3 sentences each, no per-depth lists, no pricing -->
+    <h2 class="brush-h" id="depths">Three depths</h2>
+    <div class="measure">
+      <p>Schools take Learn2Learn at one of three depths, and each one includes everything in the one before it. It is scoped to your teacher numbers and grade bands.</p>
+    </div>
+    <div class="depths">
+      <div class="depth">
+        <h3>Induction</h3>
+        <p class="sub">Orienting teachers</p>
+        <p>The school meets the pedagogy for the first time. Teachers experience it in Dialogue on Learning sessions and carry it into their own classrooms with the Nurture app resources and a few days of facilitation, while a baseline and endline shows where students began and ended the year.</p>
+      </div>
+      <div class="depth">
+        <h3>Foundation</h3>
+        <p class="sub">Conceptual depth and pedagogical mentoring</p>
+        <p>The fortnightly rhythm begins. Every chapter is discussed before it is taught, our facilitators are in classrooms through the year with a reflection conversation after each visit, and the mentoring starts from where each teacher is. Leadership sees a quarterly progress review.</p>
+      </div>
+      <div class="depth">
+        <h3>Deepening</h3>
+        <p class="sub">Visioning, culture and assessment depth</p>
+        <p>Competency-based assessment is built into the school's own formative and summative cycle, with question papers co-designed with teachers. Leadership joins through visioning, goal setting and role mapping, and impact is tracked against targets set together, with a written end-of-year report.</p>
+      </div>
+    </div>
+
     <!-- Part 6 -->
     <h2 class="brush-h">Putting it in place</h2>
     <div class="measure">
@@ -210,13 +247,14 @@
 
     <!-- Part 7 -->
     <h2 class="brush-h">From the classroom</h2>
-    <div class="measure">
-      <p>What our students say, in their own self-assessment at the end of a year of Learn2Learn:</p>
+    <div class="stat-row cols-4">
+      <div><div class="n">92%</div><div class="l">Teachers' reported increase in curiosity</div></div>
+      <div><div class="n">84%</div><div class="l">Teachers' reported increase in subject interest</div></div>
+      <div><div class="n">87%</div><div class="l">Students' reported increase in opportunities to think</div></div>
+      <div><div class="n">81%</div><div class="l">Students' reported increased experimentation</div></div>
     </div>
-    <div class="stat-row">
-      <div><div class="n">85%</div><div class="l">Opportunity to think and explore</div></div>
-      <div><div class="n">87%</div><div class="l">Level of experimentation</div></div>
-      <div><div class="n">88%</div><div class="l">Level of enjoyment</div></div>
+    <div class="measure">
+      <p>We measure the same dimensions on both sides of the classroom. When a teacher starts asking more and telling less, it builds learners' competencies.</p>
     </div>
     <!-- Film 3, the group film from The Heritage School, is the primary asset. Upload the cut to
          YouTube (unlisted is fine), then replace YOUTUBE_ID_PENDING. -->
@@ -226,7 +264,7 @@
           title="Science educators at The Heritage School on working with Seed2Sapling"
           loading="lazy" allowfullscreen></iframe>
       </div>
-      <figcaption>"Before taking an activity to a child, the team took us through it ourselves, from step one." Science educators, The Heritage School, Vasant Kunj, Delhi</figcaption>
+      <figcaption>"Before taking an activity to a child, the team took us through it ourselves, from step one."<br><strong>Science educators</strong>, The Heritage School, Vasant Kunj, Delhi</figcaption>
     </figure>
     <blockquote class="quote">
       <p>"I am learning every day from the children as they share their observations with great enthusiasm. They have become curious and inquisitive learners, and I have become a more patient listener and encouraging guide."</p>
@@ -249,7 +287,7 @@
 <section class="band band-action center" style="text-align:center">
   <div class="container">
     <h2 class="h-close mt0">Let's talk about what your school needs</h2>
-    <a class="btn btn-on-dark" href="../contact.html">Partner with us</a>
+    <a class="btn btn-on-dark" href="../contact.html?interest=learn2learn">Partner with us</a>
     <p class="also"><strong>Also worth looking at:</strong> <a href="../school-partnerships.html">How a partnership works</a> &#183; <a href="teachers-mentoring.html">Teachers' mentoring</a> &#183; <a href="leadership.html">Leadership: visioning, culture and impact</a></p>
   </div>
 </section>

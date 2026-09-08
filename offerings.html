@@ -12,6 +12,9 @@
 <link rel="stylesheet" href="css/s2s.css">
 <style>
 /* offerings index only */
+.l2l-strip .strip-text{flex:1 1 420px;min-width:0}
+.l2l-strip .strip-title{margin:0 0 8px}
+.l2l-strip .strip-title strong{margin:0}
 .spoke-map{display:grid;gap:var(--s3);margin:var(--s4) 0 0;align-items:stretch}
 @media(min-width:700px){.spoke-map{grid-template-columns:1fr 1fr}}
 @media(min-width:1000px){.spoke-map{grid-template-columns:1fr 1fr 1fr}}
@@ -36,6 +39,11 @@
 .group-head h2{margin:0;padding:10px 20px;border-radius:var(--radius-card)}
 .group-head img{height:120px;width:190px;object-fit:cover;border-radius:var(--radius-card)}
 .group-intro{font-style:italic;margin-top:var(--s2)}
+.cover-intro{display:flex;flex-wrap:wrap;gap:var(--s3);align-items:center}
+.cover-intro .group-intro{flex:1 1 380px;margin-top:var(--s2)}
+.cover-row{display:flex;gap:12px;margin-top:var(--s2)}
+.cover-row img{height:120px;width:auto;border-radius:4px;box-shadow:var(--shadow)}
+@media(min-width:700px){.cover-row img{height:180px}}
 .offer-cards{display:grid;gap:var(--s3);margin-top:var(--s3)}
 @media(min-width:700px){.offer-cards{grid-template-columns:1fr 1fr}}
 .offer-card{background:var(--white);border-radius:var(--radius-card);box-shadow:var(--shadow);padding:var(--s3)}
@@ -88,9 +96,18 @@
     <h1>Everything your school can work with S2S on</h1>
     <p class="lead measure">Each School partner customizes their partnership with us based on the goals we have for the year.</p>
 
+    <!-- Learn2Learn strip: moved ABOVE the six boxes on 2026-09-08 (decision 18); wording per Pankaj's OFFER.40. -->
+    <div class="l2l-strip">
+      <div class="strip-text">
+        <p class="strip-title"><strong>Learn2Learn Comprehensive School Partnership Program</strong></p>
+        <p>Our signature program works with multiple stakeholders in the school, leadership, teachers, students and parents, and brings curriculum, assessment, teacher mentoring, and leadership and culture work together for whole-school transformation.</p>
+      </div>
+      <a class="btn btn-primary" href="#learn2learn">About Learn2Learn</a>
+    </div>
+
     <!-- Six clickable group boxes. Order per the copy-review doc (Sep 2026): Leadership
          first, then Teachers' mentoring, then the rest. Learn2Learn is no longer inside
-         the Teachers box; it has its own strip below and its own section at the foot. -->
+         the Teachers box; it has its own strip above and its own section at the foot. -->
     <div class="spoke-map">
       <a class="spoke tint-leadership-bg" href="#leadership">
         <h2>Leadership</h2>
@@ -118,10 +135,6 @@
       </a>
     </div>
 
-    <div class="l2l-strip">
-      <p><strong>Comprehensive School Partnership Program</strong>Learn2Learn, our signature program, works with multiple stakeholders in the school, leadership, teachers, students and parents, and brings curriculum, assessment, teacher mentoring, and leadership and culture work together for whole-school transformation.</p>
-      <a class="btn btn-primary" href="#learn2learn">About Learn2Learn</a>
-    </div>
   </div>
 </section>
 
@@ -148,16 +161,16 @@
          Content is the existing leadership + teacher offerings, cut to a line or two each;
          the detail lives on the two pages. Order inside the teacher cards follows the
          review doc: Dialogue on Learning first, PCK second, mentoring third, In-Classroom fourth. -->
-    <!-- Leadership: its own journey of four chevron cards (brochure p5 template). Sep 2026 round 4:
+    <!-- Leadership: its own journey of five chevron cards (brochure p5 template). Sep 2026 round 4:
          Janani asked for Leadership and Teachers' mentoring as two separate blocks, Leadership first. -->
     <div class="journey-head" id="leadership">
       <h2 class="tint-leadership-bg">Leadership</h2>
       <img src="images/photo-group6-leadership.jpg" width="1200" height="800" alt="A facilitator addressing a hall of children and teachers" loading="lazy">
     </div>
-    <p class="group-intro measure">What changes in a classroom holds only when the school around it moves too. So we work with leadership as a journey of its own, in four parts. Each part can also be taken on its own.</p>
+    <p class="group-intro measure">What changes in a classroom holds only when the school around it moves too. So we work with leadership as a journey of its own, in five parts. Each part can also be taken on its own.</p>
     <p class="measure">The detailed page: <a href="offerings/leadership.html">Leadership: visioning, culture and impact</a>.</p>
 
-    <div class="chev-row cols-4">
+    <div class="chev-row cols-5">
       <article class="chev chev-teal">
         <div class="chev-tab"><small>With management</small>Set the direction</div>
         <div class="chev-body">
@@ -170,8 +183,20 @@
         <div class="chev-body">
           <h3><a href="offerings/leadership.html#culture">Mistake-friendly enabling culture</a></h3>
           <p>A classroom where a wrong answer is worth staying with needs a school that works the same way. We work with leadership on what decides this: observation and appraisal, staff meetings, timetable control, and what the school says to parents about marks. Mostly a series of small permissions rather than a policy document.</p>
+        </div>
+      </article>
+      <article class="chev chev-green">
+        <div class="chev-tab"><small>With parents</small>Parent engagement</div>
+        <div class="chev-body">
           <h3><a href="offerings/parent-engagement.html">Parent engagement</a></h3>
-          <p>A session for parents on why their child is being taught this way, what a mistake-friendly classroom looks like from the outside, and what will and will not change on a report card.</p>
+          <p>Bringing parents into the partnership, so that the way a child learns at school is understood and supported at home. A session for parents, run with the school, on why their child is being taught this way and what will and will not change on a report card.</p>
+        </div>
+      </article>
+      <article class="chev chev-pink">
+        <div class="chev-tab"><small>With leadership</small>Review what changed</div>
+        <div class="chev-body">
+          <h3><a href="offerings/leadership.html#impact">Impact tracking and review</a></h3>
+          <p>Quarterly reviews with your leadership through the year, and a written end-of-year report: what was run, what changed in classrooms, what the baseline and endline assessment shows. Written for a management committee.</p>
         </div>
       </article>
       <article class="chev chev-lilac">
@@ -181,13 +206,6 @@
           <p>Competency-based tests, values-aligned interviews, and individual onboarding and mentoring, so new teachers arrive already aligned to your pedagogy.</p>
           <h3><a href="offerings/admissions.html">Admissions process redesign</a></h3>
           <p>An admissions process built on reasoning over recall, with observation-based tasks and mistake-friendly assessment, and a reception space that shows visiting parents your pedagogy through children's own work.</p>
-        </div>
-      </article>
-      <article class="chev chev-pink">
-        <div class="chev-tab"><small>With leadership</small>Review what changed</div>
-        <div class="chev-body">
-          <h3><a href="offerings/leadership.html#impact">Impact tracking and review</a></h3>
-          <p>Quarterly reviews with your leadership through the year, and a written end-of-year report: what was run, what changed in classrooms, what the baseline and endline assessment shows. Written for a management committee.</p>
         </div>
       </article>
     </div>
@@ -239,7 +257,13 @@
       <h2 class="tint-curriculum-bg">Curriculum aligned resources</h2>
       <img src="images/photo-group2-curriculum-resources.jpg" width="963" height="482" alt="Children working with Anubhooti books in class" loading="lazy">
     </div>
-    <p class="group-intro measure">Resources for classrooms where children observe, question and build the concept for themselves, K-12. Discovery-based and inquiry-driven, and at the same time curriculum-oriented.</p>
+    <div class="cover-intro">
+      <p class="group-intro measure">Resources for classrooms where children observe, question and build the concept for themselves, K-12. Discovery-based and inquiry-driven, and at the same time curriculum-oriented.</p>
+      <div class="cover-row" aria-label="Anubhooti textbook covers">
+        <img src="images/cover-anubhooti-maths-preview.jpg" width="453" height="600" alt="Cover of Anubhooti, an experiential learning textbook for Maths: children playing carrom and hopscotch" loading="lazy">
+        <img src="images/cover-anubhooti-science-preview.jpg" width="453" height="600" alt="Cover of Anubhooti, an experiential learning textbook for Science: three children watching birds with binoculars" loading="lazy">
+      </div>
+    </div>
     <div class="offer-cards">
       <div class="offer-card">
         <h3><a href="offerings/anubhooti-textbooks.html">Experiential learning textbooks</a></h3>
@@ -448,11 +472,13 @@
 <text font-size="27" fill="#6D3F18" font-family="var(--font-head)" letter-spacing=".04em"><textPath href="#l2l-arc0" startOffset="50%" text-anchor="middle">Teachers</textPath></text>
 <path d="M420.89,243.00 A486,486 0 0 1 -420.89,243.00 L-208.71,120.50 A241,241 0 0 0 208.71,120.50 Z" fill="#FBEFC4"/>
 <path d="M206.11,119.00 A238,238 0 0 1 -206.11,119.00 L-129.90,75.00 A150,150 0 0 0 129.90,75.00 Z" fill="#F9E286"/>
-<line x1="82.43" y1="226.47" x2="166.22" y2="456.69" stroke="#FBF3E7" stroke-width="1.5" stroke-linecap="butt"/>
-<line x1="-82.43" y1="226.47" x2="-166.22" y2="456.69" stroke="#FBF3E7" stroke-width="1.5" stroke-linecap="butt"/>
-<text x="233.65" y="273.46" text-anchor="middle" font-size="20" fill="#6D3F18" font-weight="500" font-family="var(--font-body)" transform="rotate(50.00 233.65 278.46)"><tspan x="233.65" dy="0.00">Anubhooti textbooks</tspan><tspan x="233.65" dy="24.00">or Ponderbooks</tspan></text>
-<text x="0.00" y="370.50" text-anchor="middle" font-size="20" fill="#6D3F18" font-weight="500" font-family="var(--font-body)" transform="rotate(270.00 0.00 363.50)"><tspan x="0.00" dy="0.00">Exploratory kits</tspan></text>
-<text x="-233.65" y="261.46" text-anchor="middle" font-size="20" fill="#6D3F18" font-weight="500" font-family="var(--font-body)" transform="rotate(310.00 -233.65 278.46)"><tspan x="-233.65" dy="0.00">Competency-based</tspan><tspan x="-233.65" dy="24.00">assessments,</tspan><tspan x="-233.65" dy="24.00">baseline and endline</tspan></text>
+<line x1="120.50" y1="208.71" x2="243.00" y2="420.89" stroke="#FBF3E7" stroke-width="1.5" stroke-linecap="butt"/>
+<line x1="0.00" y1="241.00" x2="0.00" y2="486.00" stroke="#FBF3E7" stroke-width="1.5" stroke-linecap="butt"/>
+<line x1="-120.50" y1="208.71" x2="-243.00" y2="420.89" stroke="#FBF3E7" stroke-width="1.5" stroke-linecap="butt"/>
+<text x="257.03" y="252.03" text-anchor="middle" font-size="20" fill="#6D3F18" font-weight="500" font-family="var(--font-body)" transform="rotate(45.00 257.03 257.03)"><tspan x="257.03" dy="0.00">Anubhooti textbooks</tspan><tspan x="257.03" dy="24.00">or Ponderbooks</tspan></text>
+<text x="94.08" y="358.11" text-anchor="middle" font-size="20" fill="#6D3F18" font-weight="500" font-family="var(--font-body)" transform="rotate(75.00 94.08 351.11)"><tspan x="94.08" dy="0.00">Exploratory kits</tspan></text>
+<text x="-94.08" y="334.11" text-anchor="middle" font-size="20" fill="#6D3F18" font-weight="500" font-family="var(--font-body)" transform="rotate(285.00 -94.08 351.11)"><tspan x="-94.08" dy="0.00">Competency-based</tspan><tspan x="-94.08" dy="24.00">assessments,</tspan><tspan x="-94.08" dy="24.00">baseline and endline</tspan></text>
+<text x="-257.03" y="252.03" text-anchor="middle" font-size="20" fill="#6D3F18" font-weight="500" font-family="var(--font-body)" transform="rotate(315.00 -257.03 257.03)"><tspan x="-257.03" dy="0.00">A joyfully challenging</tspan><tspan x="-257.03" dy="24.00">learning!</tspan></text>
 <text font-size="27" fill="#6D3F18" font-family="var(--font-head)" letter-spacing=".04em"><textPath href="#l2l-arc1" startOffset="50%" text-anchor="middle">Students</textPath></text>
 <path d="M-420.89,243.00 A486,486 0 0 1 -0.00,-486.00 L-0.00,-241.00 A241,241 0 0 0 -208.71,120.50 Z" fill="#DDD9EC"/>
 <path d="M-206.11,119.00 A238,238 0 0 1 -0.00,-238.00 L-0.00,-150.00 A150,150 0 0 0 -129.90,75.00 Z" fill="#ABA3D0"/>
@@ -487,6 +513,7 @@
 <li>Anubhooti textbooks or Ponderbooks</li>
 <li>Exploratory kits</li>
 <li>Competency-based assessments, baseline and endline</li>
+<li>A joyfully challenging learning!</li>
 </ul></div>
 <div class="wl" style="background:#DDD9EC;border-left:8px solid #ABA3D0"><h3>School and leadership</h3><ul>
 <li>Visioning and goal setting</li>
@@ -502,7 +529,7 @@
       <p class="measure">Schools grow Learn2Learn over three to four years, scoped to their teacher numbers and grade bands. The full picture is on the <a href="offerings/learn2learn.html">Learn2Learn page</a>.</p>
       <blockquote class="quote">
         <p>"I can vouch for the immense changes that this team has brought, with their willingness to challenge traditional teaching and learning methods, and in the process have empowered both the teachers and the students. The technique of creating curiosity, questioning previously held beliefs and testing the accuracy of established truths through exciting but rigorous scientific and mathematical procedures has propelled both the teachers and students on a path of discovery."</p>
-        <footer><strong>Anita Manoj</strong>, Headmistress, Vidyaniketan School</footer>
+        <footer><strong>Anita Manoj</strong>, Principal, Vidyaniketan School</footer>
       </blockquote>
       <p class="btn-row"><a class="btn btn-primary" href="offerings/learn2learn.html">Read about Learn2Learn</a> <a class="btn btn-secondary" href="contact.html">Talk to us</a></p>
     </section>
