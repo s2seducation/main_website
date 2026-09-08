@@ -135,7 +135,12 @@
 /* the classroom story: the brochure prints the children's own answers as small
    callout boxes over the photo, so they are set as real text over the image and
    stacked underneath it on narrow screens where an overlay would be unreadable */
-.story-kicker{font-weight:700;color:var(--brown);margin:0 0 var(--s2)}
+/* the two big questions the brochure sets in display type: the teacher's
+   opening question above the photo and the closing line under it */
+.story-q{font-family:var(--font-head);font-size:clamp(24px,3.2vw,30px);
+  line-height:1.25;color:var(--brown);margin:var(--s3) 0 var(--s2);text-wrap:balance}
+.story-q-end{margin-bottom:0}
+.story-eyebrow{color:var(--brown)}   /* the brochure prints this kicker in brown, not green */
 .story-fig{position:relative;margin:0}
 .story-fig img{display:block}
 .story-cw{position:absolute;margin:0;background:var(--white);color:var(--ink);
@@ -151,8 +156,11 @@
      (display:contents) so its paragraphs and the figure share one order */
   .story-grid .story-text{display:contents}
   .story-grid > .story-text > *{order:1}
-  .story-grid .story-fig{order:2}
+  .story-grid .story-fig{order:2;margin:var(--s2) 0}
   .story-grid .story-after{order:3}
+  /* every paragraph is its own grid item here, so the 32px grid gap would stack
+     on top of the paragraph margins - let the margins do the spacing */
+  .story-grid{row-gap:0}
 }
 /* proof numbers: light ground, big Marcellus numerals, brush underline */
 .band-proof-lite{background:var(--tint-curriculum);padding:var(--s5) 0;text-align:center}
@@ -337,16 +345,17 @@
   <div class="container">
     <div class="grid-2 story-grid">
       <div class="story-text">
-        <p class="eyebrow">In the classroom</p>
-        <h2 class="brush-h mt0">Where did the water go?</h2>
-        <p class="story-kicker">A classroom discovery of evaporation</p>
-        <p class="measure">A teacher wiped the blackboard clean with a wet cloth as the class began. She paused dramatically, pointing at the slowly drying board.</p>
-        <p class="measure">"Hey, where did all the water go?" she asked.</p>
-        <p class="measure story-after">"Yes, but where did it go?" she probed further. Did it seep inside the board? Did it just vanish?</p>
-        <p class="measure story-after"><strong>That single question changed the energy of the class.</strong></p>
+        <h2 class="eyebrow story-eyebrow mt0">A classroom discovery of evaporation</h2>
+        <p class="measure mt0">The teacher wiped the blackboard clean with a wet cloth as the class began. She paused dramatically, pointing at the slowly drying board.</p>
+        <p class="story-q">Where did the water go?</p>
+        <p class="measure story-after">&ldquo;Yes, but where did it go?&rdquo; she probed further.<br>Did it seep inside the board?<br>Did it just vanish? How can we find it out?</p>
+        <p class="measure story-after"><strong>That single question changed the energy of the class. Teacher facilitated student designed investigations that led the classroom to discover-</strong></p>
+        <p class="story-q story-q-end story-after">Where did the water really go!</p>
       </div>
-      <!-- Brochure v5, "In the classroom": same photo and the same three callout
-           boxes, so the children's answers read the way they do in print. -->
+      <!-- Brochure v6 page 2, "A classroom discovery of evaporation": same photo and
+           the same three callout boxes, and the beats run in the brochure's order -
+           setup, the teacher's question, the children's answers on the photo, her
+           probe, then the closing line. -->
       <figure class="story-fig">
         <img class="img-round" src="images/photo-blackboard-story.jpg" width="961" height="519" alt="Children crowding at the blackboard, peeping behind it to find where the water went" loading="lazy">
         <p class="story-cw cw-1">I think it seeped inside the board.</p>
