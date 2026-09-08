@@ -3,9 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How a school partnership with S2S grows - Seed2Sapling Education</title>
+<title>How a school partnership with S2S grows - Seed2Sapling</title>
 <meta name="description" content="From first workshop to schoolwide alignment. See what changes for teachers and students along the way, and what a partnership includes.">
 <link rel="canonical" href="https://www.s2seducation.com/school-partnerships.html">
+<link rel="icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Seed2Sapling Education">
+<meta property="og:title" content="How a school partnership with S2S grows - Seed2Sapling">
+<meta property="og:description" content="From first workshop to schoolwide alignment. See what changes for teachers and students along the way, and what a partnership includes.">
+<meta property="og:url" content="https://www.s2seducation.com/school-partnerships.html">
+<meta property="og:image" content="https://www.s2seducation.com/images/og-default.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Marcellus&display=swap">
@@ -33,17 +45,17 @@
 .jcard::after{content:"";position:absolute;top:calc(50% - 6px);right:-20px;width:11px;height:11px;
   border-top:2.5px solid var(--brown);border-right:2.5px solid var(--brown);transform:rotate(45deg)}
 .jcard:last-child::after{display:none}
-.jcard img{position:absolute;left:-18px;bottom:-16px;width:auto}
+.jcard img{position:absolute;left:-12px;bottom:-12px;width:auto}   /* overhang capped at half the 28px gap */
 .jc-1{background:#F7DCD2;border-color:#E6B9AA}
 .jc-2{background:#DFF0DB;border-color:#B8D5B0}
 .jc-3{background:#D9EAF6;border-color:#B1CDE3}
 .jc-4{background:#F3DCEE;border-color:#DDB8D5}
 .jc-5{background:#F9DACC;border-color:#E9B6A0}
-.jc-1 img{height:64px;left:-24px}
+.jc-1 img{height:64px}
 .jc-2 img{height:80px}
 .jc-3 img{height:82px}
-.jc-4 img{height:90px;left:-14px}
-.jc-5 img{height:104px;left:-52px;bottom:-16px}
+.jc-4 img{height:90px}
+.jc-5 img{height:96px}
 @media(max-width:1199px){
   .jcard{flex-basis:calc(33.333% - 18.7px)}
   /* the third box ends row one, so its cue points down to the next row */
@@ -55,8 +67,10 @@
   .jcard{flex-basis:100%;padding:var(--s2) var(--s2) 48px}
   .jcard::after,.jc-3::after{top:auto;bottom:-19px;right:calc(50% - 6px);transform:rotate(135deg)}
   .jcard p{font-size:16px}
-  .jc-5{padding-bottom:96px}
-  .jc-5 img{height:100px;left:-14px}
+  /* phones: glyphs sit inside the card so the screen edge never clips them */
+  .jcard img{left:16px;bottom:-10px}
+  .jc-5{padding-bottom:84px}
+  .jc-5 img{height:88px}
 }
 /* line under the h1, set like a kicker */
 .j-tag{font-family:var(--font-body);font-weight:700;font-size:18px;letter-spacing:.02em;color:var(--green);margin:0 0 var(--s2)}
@@ -70,6 +84,7 @@
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 
 <header class="site-header">
   <div class="container">
@@ -92,7 +107,7 @@
   </div>
 </header>
 
-<main>
+<main id="main">
 
 <section class="band band-cream">
   <div class="container">
@@ -302,7 +317,7 @@
           <li><a href="offerings.html">Everything we offer</a></li>
           <li><a href="offerings/learn2learn.html">Learn2Learn: comprehensive school partnership program</a></li>
           <li><a href="contact.html">Partner with us</a></li>
-          <li><a href="#">Teaching Division through Inquiry - Teachers resource</a></li><!-- [PLACEHOLDER] ebook link -->
+          <li><a href="#">Learning Division through Inquiry - Teachers resource</a></li><!-- [PLACEHOLDER] ebook link -->
         </ul>
       </div>
       <div class="fcol">
@@ -377,6 +392,7 @@
       <p>&copy; <span id="year">2026</span> Seed2Sapling Education Pvt Ltd</p>
       <a href="https://www.linkedin.com/company/seed2sapling-education">LinkedIn</a>
       <a href="https://www.youtube.com/channel/UCWhYF3Ys0ByDnTb1JpzqAhA">YouTube</a>
+      <a href="https://www.instagram.com/seed2sapling/" target="_blank" rel="noopener">Instagram</a>
       <a href="privacy.html">Privacy</a>
     </div>
   </div>
@@ -399,8 +415,8 @@
    curving into the open side beside each card. Redraws on resize. */
 (function(){
   var wrap=document.getElementById('journey');if(!wrap)return;
-  var svg=document.getElementById('journeyLine');
-  var path=svg.querySelector('path');
+  var svg=document.getElementById('journeyLine');if(!svg)return;
+  var path=svg.querySelector('path');if(!path)return;
   var markers=wrap.querySelectorAll('.j-marker');
   function draw(){
     var w=wrap.offsetWidth,h=wrap.offsetHeight;

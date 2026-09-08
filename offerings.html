@@ -3,9 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Leadership, teacher mentoring, curriculum, assessment and learning spaces - Seed2Sapling</title>
-<meta name="description" content="Everything your school can work with Seed2Sapling on: leadership and teachers' mentoring, curriculum aligned resources, student clubs, assessment strategies, learning spaces, and Learn2Learn, our comprehensive school partnership program.">
+<title>Offerings for schools - Seed2Sapling Education</title>
+<meta name="description" content="Everything your school can work with Seed2Sapling on: leadership, teachers' mentoring, curriculum, student clubs, assessment, learning spaces and Learn2Learn.">
 <link rel="canonical" href="https://www.s2seducation.com/offerings.html">
+<link rel="icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Seed2Sapling Education">
+<meta property="og:title" content="Offerings for schools - Seed2Sapling Education">
+<meta property="og:description" content="Everything your school can work with Seed2Sapling on: leadership, teachers' mentoring, curriculum, student clubs, assessment, learning spaces and Learn2Learn.">
+<meta property="og:url" content="https://www.s2seducation.com/offerings.html">
+<meta property="og:image" content="https://www.s2seducation.com/images/og-default.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Marcellus&display=swap">
@@ -23,18 +35,22 @@
 .spoke h2{font-size:22px;margin:0 0 var(--s1);color:var(--brown)}
 .spoke ul{list-style:none;padding:0;margin:0;font-size:16px;line-height:1.5}
 .spoke li{margin:0 0 4px}
+/* click affordance: the whole box is one link, so the heading carries an arrow
+   and the box lifts on hover */
+.spoke h2::after{content:"→";margin-left:8px;color:var(--green)}
+.spoke{transition:transform .15s ease,box-shadow .15s ease}
+.spoke:hover,.spoke:focus-visible{transform:translateY(-2px);box-shadow:0 4px 12px rgba(109,63,24,.18)}
 .spoke:hover h2{text-decoration:underline}
 @media(max-width:699px){
-  /* below 700px the grid becomes a stacked list of the six group names */
-  .spoke ul{display:none}
+  /* below 700px the boxes stack; the item lists stay visible */
   .spoke{padding:var(--s2) var(--s3)}
-  .spoke h2{margin:0}
 }
 :target{scroll-margin-top:calc(var(--hdr,89px) + 24px)}
 .router{max-width:760px}
 .router ul{list-style:none;padding:0}
 .router li{margin-bottom:10px}
 .router .to{font-weight:700}
+@media(max-width:699px){.router .to{display:inline-block;padding:8px 0}}
 .group-head{display:flex;gap:var(--s3);align-items:center;flex-wrap:wrap;margin-top:var(--s5)}
 .group-head h2{margin:0;padding:10px 20px;border-radius:var(--radius-card)}
 .group-head img{height:120px;width:190px;object-fit:cover;border-radius:var(--radius-card)}
@@ -67,6 +83,7 @@
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 
 <header class="site-header">
   <div class="container">
@@ -89,7 +106,7 @@
   </div>
 </header>
 
-<main>
+<main id="main">
 
 <section class="band band-cream" style="padding-bottom:0">
   <div class="container">
@@ -556,7 +573,7 @@
           <li><a href="offerings.html">Everything we offer</a></li>
           <li><a href="offerings/learn2learn.html">Learn2Learn: comprehensive school partnership program</a></li>
           <li><a href="contact.html">Partner with us</a></li>
-          <li><a href="#">Teaching Division through Inquiry - Teachers resource</a></li><!-- [PLACEHOLDER] ebook link -->
+          <li><a href="#">Learning Division through Inquiry - Teachers resource</a></li><!-- [PLACEHOLDER] ebook link -->
         </ul>
       </div>
       <div class="fcol">
@@ -631,6 +648,7 @@
       <p>&copy; <span id="year">2026</span> Seed2Sapling Education Pvt Ltd</p>
       <a href="https://www.linkedin.com/company/seed2sapling-education">LinkedIn</a>
       <a href="https://www.youtube.com/channel/UCWhYF3Ys0ByDnTb1JpzqAhA">YouTube</a>
+      <a href="https://www.instagram.com/seed2sapling/" target="_blank" rel="noopener">Instagram</a>
       <a href="privacy.html">Privacy</a>
     </div>
   </div>

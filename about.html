@@ -3,9 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>About Seed2Sapling Education - researchers who became educators</title>
+<title>About us: researchers who became educators - Seed2Sapling</title>
 <meta name="description" content="Founded in Bengaluru in 2018 by researchers who moved from labs into classrooms. Our founders have contributed to NCF focus groups and NCERT textbook teams.">
 <link rel="canonical" href="https://www.s2seducation.com/about.html">
+<link rel="icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Seed2Sapling Education">
+<meta property="og:title" content="About us: researchers who became educators - Seed2Sapling">
+<meta property="og:description" content="Founded in Bengaluru in 2018 by researchers who moved from labs into classrooms. Our founders have contributed to NCF focus groups and NCERT textbook teams.">
+<meta property="og:url" content="https://www.s2seducation.com/about.html">
+<meta property="og:image" content="https://www.s2seducation.com/images/og-default.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Marcellus&display=swap">
@@ -20,10 +32,12 @@
 .impact .lbl{font-size:16px;color:var(--brown)}
 .impact-note{text-align:center;max-width:920px;margin:var(--s3) auto 0}
 .video-col{max-width:860px;margin:0 auto}
-.founder-row{display:grid;gap:var(--s4);grid-template-columns:1fr;max-width:760px;margin:var(--s4) 0 0}
-@media(min-width:700px){.founder-row{grid-template-columns:repeat(3,1fr)}}
-.founder-row img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:var(--radius-card)}
-.founder-ph{width:100%;aspect-ratio:3/4;border-radius:var(--radius-card);background:var(--cream-alt);
+.founder-row{display:grid;gap:var(--s4);grid-template-columns:repeat(3,1fr);max-width:760px;margin:var(--s4) 0 0}
+/* all founder and team photos masked to the same circle (seven sources carry a
+   baked-in circular matte, so squares and circles were mixing in one row) */
+.founder-row img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:50%}
+@media(max-width:699px){.founder-row{gap:var(--s2)}.founder-row figcaption{font-size:15px}.founder-row figcaption strong{font-size:16px}}
+.founder-ph{width:100%;aspect-ratio:1/1;border-radius:50%;background:var(--cream-alt);border:1px solid var(--tint-spaces);
   display:flex;align-items:center;justify-content:center;font-family:var(--font-head);
   font-size:56px;color:var(--green)}
 .founder-row figcaption{font-size:17px;color:var(--brown)}
@@ -33,7 +47,7 @@
   margin:var(--s4) 0 0;padding:0;list-style:none}
 @media(min-width:700px){.team-grid{grid-template-columns:repeat(3,1fr)}}
 @media(min-width:1000px){.team-grid{grid-template-columns:repeat(4,1fr)}}
-.team-grid img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:var(--radius-card)}
+.team-grid img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:50%}
 .team-grid figcaption{font-size:16px;color:var(--brown);margin-top:var(--s1);line-height:1.35}
 .team-grid figcaption strong{display:block;font-size:17px}
 /* team photo placeholder: a reserved slot until the group photo is taken */
@@ -56,13 +70,13 @@
 }
 /* team bios: shown on hover, keyboard focus, or tap. The name and
    qualification stay visible below the photo as before. */
-.tm-photo{position:relative;cursor:pointer;border-radius:var(--radius-card)}
-.tm-bio{position:absolute;inset:0;margin:0;display:flex;align-items:center;
-  background:var(--green);color:var(--cream);border-radius:var(--radius-card);
-  padding:var(--s2);font-size:15px;line-height:1.4;opacity:0;
+.tm-photo{position:relative;cursor:pointer;border-radius:50%}
+.tm-bio{position:absolute;inset:0;margin:0;display:flex;align-items:center;text-align:center;
+  background:var(--green);color:var(--cream);border-radius:50%;
+  padding:16%;font-size:15px;line-height:1.35;opacity:0;
   transition:opacity .18s ease;pointer-events:none;overflow:hidden}
 .tm-photo:hover .tm-bio,.tm-photo:focus .tm-bio,.tm-photo.open .tm-bio{opacity:.95}
-@media(max-width:699px){.tm-bio{font-size:14px;line-height:1.35;padding:10px}}
+@media(max-width:699px){.tm-bio{font-size:12px;line-height:1.3;padding:14%}}
 /* partner tabs (about page only); logo-wall rules copied from the homepage wall */
 .logo-wall{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--s4) var(--s2);
   list-style:none;padding:0;margin:0 0 var(--s4)}
@@ -86,6 +100,7 @@
 </style>
 </head>
 <body class="no-js">
+<a class="skip-link" href="#main">Skip to content</a>
 
 <header class="site-header">
   <div class="container">
@@ -108,7 +123,7 @@
   </div>
 </header>
 
-<main>
+<main id="main">
 
 <!-- Hero -->
 <section class="band band-cream">
@@ -443,7 +458,7 @@
           <li><a href="offerings.html">Everything we offer</a></li>
           <li><a href="offerings/learn2learn.html">Learn2Learn: comprehensive school partnership program</a></li>
           <li><a href="contact.html">Partner with us</a></li>
-          <li><a href="#">Teaching Division through Inquiry - Teachers resource</a></li><!-- [PLACEHOLDER] ebook link -->
+          <li><a href="#">Learning Division through Inquiry - Teachers resource</a></li><!-- [PLACEHOLDER] ebook link -->
         </ul>
       </div>
       <div class="fcol">
@@ -518,6 +533,7 @@
       <p>&copy; <span id="year">2026</span> Seed2Sapling Education Pvt Ltd</p>
       <a href="https://www.linkedin.com/company/seed2sapling-education">LinkedIn</a>
       <a href="https://www.youtube.com/channel/UCWhYF3Ys0ByDnTb1JpzqAhA">YouTube</a>
+      <a href="https://www.instagram.com/seed2sapling/" target="_blank" rel="noopener">Instagram</a>
       <a href="privacy.html">Privacy</a>
     </div>
   </div>
