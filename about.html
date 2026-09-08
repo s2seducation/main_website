@@ -68,15 +68,11 @@
   .tps-cloud{padding:26px 30px}
   .tps-cloud p{font-size:17px}
 }
-/* team bios: shown on hover, keyboard focus, or tap. The name and
-   qualification stay visible below the photo as before. */
-.tm-photo{position:relative;cursor:pointer;border-radius:50%}
-.tm-bio{position:absolute;inset:0;margin:0;display:flex;align-items:center;text-align:center;
-  background:var(--green);color:var(--cream);border-radius:50%;
-  padding:16%;font-size:15px;line-height:1.35;opacity:0;
-  transition:opacity .18s ease;pointer-events:none;overflow:hidden}
-.tm-photo:hover .tm-bio,.tm-photo:focus .tm-bio,.tm-photo.open .tm-bio{opacity:.95}
-@media(max-width:699px){.tm-bio{font-size:12px;line-height:1.3;padding:14%}}
+/* initials stand-in for team members whose photo has not come in yet;
+   same circle as .team-grid img so the grid stays even */
+.tm-ph{width:100%;aspect-ratio:1/1;border-radius:50%;background:var(--cream-alt);
+  border:1px solid var(--tint-spaces);display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-head);font-size:clamp(30px,5vw,42px);color:var(--brown)}
 /* partner tabs (about page only); logo-wall rules copied from the homepage wall */
 .logo-wall{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--s4) var(--s2);
   list-style:none;padding:0;margin:0 0 var(--s4)}
@@ -191,15 +187,15 @@
         <figcaption><strong>Mrinal Shah</strong><span class="founder-bio">PhD, Microbiology</span><span class="founder-bio">Founder</span></figcaption>
       </figure>
       <figure>
-        <div class="founder-ph" role="img" aria-label="Photo of Tarun Choubisa coming soon">TC</div>
+        <img src="images/photo-team-tarun-choubisa.jpg" width="600" height="600" alt="Tarun Choubisa" loading="lazy">
         <figcaption><strong>Tarun Choubisa</strong><span class="founder-bio">PhD, ECE / Machine Learning</span><span class="founder-bio">Founder</span></figcaption>
       </figure>
     </div>
     <h2 class="brush-h">Our team</h2>
-    <!-- Team list, roles and photos taken from the old site (s2seducation.com/about-us.html,
-         last published Nov 2024). Confirm the list is current before launch.
-         Note: real photos of Pankaj and Mrinal from the old site are saved as
-         images/photo-team-pankaj-jain.jpg and images/photo-team-mrinal-shah.jpg. -->
+    <!-- Team list and photos updated 8 Sep 2026 from the team's own photo folder.
+         Still without a photo, shown as initials: Ramesh Atloori, Hemalatha, Hansa,
+         Ruchi Jain, Manas, Vishwanath, Deepak Jain. Captions carrying only a name
+         need a role or qualification line from the team. -->
     <!-- PENDING: team group photo. This block reserves the space for a photo of
          the whole team together; swap the placeholder below for the real image
          when it is taken. -->
@@ -208,131 +204,129 @@
       <div class="tps-cloud"><p>Team photo coming here soon</p></div>
       <img class="tps-kid tps-kid-r" src="images/illustration-child-thinking-2-tight.png" width="334" height="565" alt="" aria-hidden="true" loading="lazy">
     </div>
-    <!-- Starter bios only, composed from each member's qualification line on the
-         old site. Team: replace each .tm-bio sentence with a real one-or-two
-         sentence bio in the member's own words. -->
     <div class="team-grid">
       <figure>
-        <div class="tm-photo" tabindex="0">
-          <img src="images/photo-team-vyshnavi-ramesh.jpg" width="480" height="480" alt="Vyshnavi Ramesh" loading="lazy">
-          <p class="tm-bio">Brings a PhD in Educational Technology to the S2S academic team.</p>
-        </div>
-        <figcaption><strong>Vyshnavi Ramesh</strong>PhD in Educational Technology</figcaption>
+        <img src="images/photo-team-aiswarya-km-2026.jpg" width="600" height="600" alt="Aiswarya K M" loading="lazy">
+        <figcaption><strong>Aiswarya K M</strong>MSc, Physics</figcaption>
       </figure>
       <figure>
-        <div class="tm-photo" tabindex="0">
-          <img src="images/photo-team-nagesh-gs.jpg" width="513" height="513" alt="Nagesh G S" loading="lazy">
-          <p class="tm-bio">Brings an M.Tech in Computational and Data Science to the S2S team.</p>
-        </div>
-        <figcaption><strong>Nagesh G S</strong>M.Tech, Computational and Data Science</figcaption>
+        <img src="images/photo-team-amal-s-kumar.jpg" width="600" height="600" alt="Amal S. Kumar" loading="lazy">
+        <figcaption><strong>Amal S. Kumar</strong></figcaption>
       </figure>
       <figure>
-        <div class="tm-photo" tabindex="0">
-          <img src="images/photo-team-govindaprasath-e.jpg" width="519" height="533" alt="Govindaprasath E" loading="lazy">
-          <p class="tm-bio">Brings an M.Des in Product Design and Manufacturing to the S2S design team.</p>
-        </div>
-        <figcaption><strong>Govindaprasath E</strong>M.Des, Product Design and Manufacturing</figcaption>
+        <img src="images/photo-team-amish-suresh.jpg" width="600" height="600" alt="Amish Suresh" loading="lazy">
+        <figcaption><strong>Amish Suresh</strong></figcaption>
       </figure>
       <figure>
-        <div class="tm-photo" tabindex="0">
-          <img src="images/photo-team-hari-kumar.jpg" width="800" height="800" alt="Hari Kumar" loading="lazy">
-          <p class="tm-bio">Brings an M.Tech in Computational and Data Science to the S2S team.</p>
-        </div>
+        <img src="images/photo-team-avni-sejwal.jpg" width="600" height="600" alt="Avni Sejwal" loading="lazy">
+        <figcaption><strong>Avni Sejwal</strong></figcaption>
+      </figure>
+      <figure>
+        <img src="images/photo-team-deepika-thakur.jpg" width="600" height="600" alt="Deepika Thakur" loading="lazy">
+        <figcaption><strong>Deepika Thakur</strong></figcaption>
+      </figure>
+      <figure>
+        <img src="images/photo-team-gaurav.jpg" width="600" height="600" alt="Gaurav" loading="lazy">
+        <figcaption><strong>Gaurav</strong></figcaption>
+      </figure>
+      <figure>
+        <img src="images/photo-team-hari-kumar-2026.jpg" width="600" height="600" alt="Hari Kumar" loading="lazy">
         <figcaption><strong>Hari Kumar</strong>M.Tech, Computational and Data Science</figcaption>
       </figure>
       <figure>
-        <div class="tm-photo" tabindex="0">
-          <img src="images/photo-team-trupti-rekha-pradhan.jpg" width="454" height="454" alt="Trupti Rekha Pradhan" loading="lazy">
-          <p class="tm-bio">Brings a Master's in Chemical Sciences to the S2S academic team.</p>
-        </div>
-        <figcaption><strong>Trupti Rekha Pradhan</strong>Master's in Chemical Sciences</figcaption>
+        <img src="images/photo-team-janani-eswar.jpg" width="600" height="600" alt="Janani Eswar" loading="lazy">
+        <figcaption><strong>Janani Eswar</strong></figcaption>
       </figure>
       <figure>
-        <div class="tm-photo" tabindex="0">
-          <img src="images/photo-team-shilpa-parag.jpg" width="800" height="800" alt="Shilpa Parag" loading="lazy">
-          <p class="tm-bio">Brings an M.Sc. in Biotechnology to the S2S academic team.</p>
-        </div>
-        <figcaption><strong>Shilpa Parag</strong>M.Sc., Biotechnology</figcaption>
+        <img src="images/photo-team-kriti-bakshi-2026.jpg" width="600" height="600" alt="Kriti Bakshi" loading="lazy">
+        <figcaption><strong>Kriti Bakshi</strong>B.Des, Textile</figcaption>
       </figure>
       <figure>
-        <div class="tm-photo" tabindex="0">
-          <img src="images/photo-team-reddy-lohith.jpg" width="593" height="483" alt="Reddy Lohith" loading="lazy">
-          <p class="tm-bio">Brings a B.Sc and a B.Ed in Mathematics to the S2S academic team.</p>
-        </div>
-        <figcaption><strong>Reddy Lohith</strong>B.Sc and B.Ed in Mathematics</figcaption>
+        <img src="images/photo-team-mahalakshmi-g.jpg" width="600" height="600" alt="Mahalakshmi G" loading="lazy">
+        <figcaption><strong>Mahalakshmi G</strong></figcaption>
       </figure>
       <figure>
-        <div class="tm-photo" tabindex="0">
-          <img src="images/photo-team-arun-balaji.jpg" width="593" height="483" alt="Arun Balaji" loading="lazy">
-          <p class="tm-bio">Brings an MA in Mass Communication to the S2S team.</p>
-        </div>
-        <figcaption><strong>Arun Balaji</strong>MA, Mass Communication</figcaption>
-      </figure>
-      <figure>
-        <div class="tm-photo" tabindex="0">
-          <img src="images/photo-team-patle-quatchita-ratna.jpg" width="592" height="483" alt="Patle Quatchita Ratna" loading="lazy">
-          <p class="tm-bio">Brings an MA in Education (Math) to the S2S academic team.</p>
-        </div>
+        <img src="images/photo-team-patle-quatchita-ratna-2026.jpg" width="600" height="600" alt="Patle Quatchita Ratna" loading="lazy">
         <figcaption><strong>Patle Quatchita Ratna</strong>MA, Education (Math)</figcaption>
       </figure>
       <figure>
-        <div class="tm-photo" tabindex="0">
-          <img src="images/photo-team-m-kavya.jpg" width="582" height="475" alt="M Kavya" loading="lazy">
-          <p class="tm-bio">Brings an MSc in Food Science and Technology to the S2S team.</p>
-        </div>
-        <figcaption><strong>M Kavya</strong>MSc, Food Science and Technology</figcaption>
+        <img src="images/photo-team-rachitha-prabhu-p.jpg" width="600" height="600" alt="Rachitha Prabhu P" loading="lazy">
+        <figcaption><strong>Rachitha Prabhu P</strong></figcaption>
       </figure>
       <figure>
-        <div class="tm-photo" tabindex="0">
-          <img src="images/photo-team-jyothi-v-nair.jpg" width="600" height="600" alt="Jyothi V Nair" loading="lazy">
-          <p class="tm-bio">Brings a PhD in Molecular and Chemical Ecology to the S2S academic team.</p>
-        </div>
+        <img src="images/photo-team-sathvika-krishnan.jpg" width="600" height="600" alt="Sathvika Krishnan" loading="lazy">
+        <figcaption><strong>Sathvika Krishnan</strong></figcaption>
+      </figure>
+      <figure>
+        <img src="images/photo-team-trishti-gupta.jpg" width="600" height="600" alt="Trishti Gupta" loading="lazy">
+        <figcaption><strong>Trishti Gupta</strong></figcaption>
+      </figure>
+      <figure>
+        <img src="images/photo-team-vidhya-vijayanandh.jpg" width="600" height="600" alt="Vidhya Vijayanandh" loading="lazy">
+        <figcaption><strong>Vidhya Vijayanandh</strong></figcaption>
+      </figure>
+      <figure>
+        <img src="images/photo-team-vignesh-dave.jpg" width="600" height="600" alt="Vignesh Dave" loading="lazy">
+        <figcaption><strong>Vignesh Dave</strong></figcaption>
+      </figure>
+      <figure>
+        <img src="images/photo-team-jyothi-v-nair.jpg" width="600" height="600" alt="Jyothi V Nair" loading="lazy">
         <figcaption><strong>Jyothi V Nair</strong>PhD, Molecular and Chemical Ecology</figcaption>
       </figure>
       <figure>
-        <div class="tm-photo" tabindex="0">
-          <img src="images/photo-team-ganesh.jpg" width="450" height="450" alt="Ganesh" loading="lazy">
-          <p class="tm-bio">Office Admin, keeping the S2S office running day to day.</p>
-        </div>
+        <img src="images/photo-team-m-kavya.jpg" width="582" height="475" alt="M Kavya" loading="lazy">
+        <figcaption><strong>M Kavya</strong>MSc, Food Science and Technology</figcaption>
+      </figure>
+      <figure>
+        <img src="images/photo-team-ganesh.jpg" width="450" height="450" alt="Ganesh" loading="lazy">
         <figcaption><strong>Ganesh</strong>Office Admin</figcaption>
       </figure>
       <figure>
-        <div class="tm-photo" tabindex="0">
-          <img src="images/photo-team-sanskruti-karnawat.jpg" width="436" height="387" alt="Sanskruti Karnawat" loading="lazy">
-          <p class="tm-bio">Brings an integrated M.Sc. in Mathematics to the S2S academic team.</p>
-        </div>
+        <img src="images/photo-team-sanskruti-karnawat.jpg" width="436" height="387" alt="Sanskruti Karnawat" loading="lazy">
         <figcaption><strong>Sanskruti Karnawat</strong>Int. M.Sc., Mathematics</figcaption>
       </figure>
       <figure>
-        <div class="tm-photo" tabindex="0">
-          <img src="images/photo-team-md-umar-farooq.jpg" width="600" height="600" alt="MD Umar Farooq" loading="lazy">
-          <p class="tm-bio">Material Incharge, looking after the materials S2S works with.</p>
-        </div>
+        <img src="images/photo-team-md-umar-farooq.jpg" width="600" height="600" alt="MD Umar Farooq" loading="lazy">
         <figcaption><strong>MD Umar Farooq</strong>Material Incharge</figcaption>
       </figure>
       <figure>
         <!-- Old site's qualification line for Shanker was garbled
              ("B.DBE CSE DSATM, MSc Educational Psychologyes"); kept only the
              legible part. Confirm the full qualification with the team. -->
-        <div class="tm-photo" tabindex="0">
-          <img src="images/photo-team-shanker-mahadev.jpg" width="600" height="600" alt="Shanker Mahadev" loading="lazy">
-          <p class="tm-bio">Brings an MSc in Educational Psychology to the S2S academic team.</p>
-        </div>
+        <img src="images/photo-team-shanker-mahadev.jpg" width="600" height="600" alt="Shanker Mahadev" loading="lazy">
         <figcaption><strong>Shanker Mahadev</strong>MSc, Educational Psychology</figcaption>
       </figure>
       <figure>
-        <div class="tm-photo" tabindex="0">
-          <img src="images/photo-team-aiswarya-km.jpg" width="598" height="605" alt="Aiswarya K M" loading="lazy">
-          <p class="tm-bio">Brings an MSc in Physics to the S2S academic team.</p>
-        </div>
-        <figcaption><strong>Aiswarya K M</strong>MSc, Physics</figcaption>
+        <img src="images/photo-team-shilpa-parag.jpg" width="800" height="800" alt="Shilpa Parag" loading="lazy">
+        <figcaption><strong>Shilpa Parag</strong>M.Sc., Biotechnology</figcaption>
       </figure>
       <figure>
-        <div class="tm-photo" tabindex="0">
-          <img src="images/photo-team-kriti-bakshi.jpg" width="592" height="483" alt="Kriti Bakshi" loading="lazy">
-          <p class="tm-bio">Brings a B.Des in Textile to the S2S design team.</p>
-        </div>
-        <figcaption><strong>Kriti Bakshi</strong>B.Des, Textile</figcaption>
+        <div class="tm-ph" role="img" aria-label="Photo of Ramesh Atloori coming soon">RA</div>
+        <figcaption><strong>Ramesh Atloori</strong></figcaption>
+      </figure>
+      <figure>
+        <div class="tm-ph" role="img" aria-label="Photo of Hemalatha coming soon">H</div>
+        <figcaption><strong>Hemalatha</strong></figcaption>
+      </figure>
+      <figure>
+        <div class="tm-ph" role="img" aria-label="Photo of Hansa coming soon">H</div>
+        <figcaption><strong>Hansa</strong></figcaption>
+      </figure>
+      <figure>
+        <div class="tm-ph" role="img" aria-label="Photo of Ruchi Jain coming soon">RJ</div>
+        <figcaption><strong>Ruchi Jain</strong></figcaption>
+      </figure>
+      <figure>
+        <div class="tm-ph" role="img" aria-label="Photo of Manas coming soon">M</div>
+        <figcaption><strong>Manas</strong></figcaption>
+      </figure>
+      <figure>
+        <div class="tm-ph" role="img" aria-label="Photo of Vishwanath coming soon">V</div>
+        <figcaption><strong>Vishwanath</strong></figcaption>
+      </figure>
+      <figure>
+        <div class="tm-ph" role="img" aria-label="Photo of Deepak Jain coming soon">DJ</div>
+        <figcaption><strong>Deepak Jain</strong></figcaption>
       </figure>
     </div>
   </div>
@@ -467,9 +461,6 @@
           <li><a href="offerings/leadership.html#visioning">Visioning and goal setting</a></li>
           <li><a href="offerings/leadership.html#culture">Mistake-friendly enabling culture</a></li>
           <li><a href="offerings/leadership.html#impact">Impact tracking and review</a></li>
-          <li><a href="offerings/parent-engagement.html">Parent engagement</a></li>
-          <li><a href="offerings/teacher-recruitment.html">Teacher recruitment and onboarding</a></li>
-          <li><a href="offerings/admissions.html">Admissions process redesign</a></li>
         </ul>
       </div>
       <div class="fcol">
@@ -549,19 +540,6 @@
     h.addEventListener('click',function(){
       if(window.innerWidth<700){h.classList.toggle('open');}});});
   var y=document.getElementById('year');if(y){y.textContent=new Date().getFullYear();}
-})();
-</script>
-<script>
-/* about page only: tap or click toggles a team member's bio overlay.
-   Hover and keyboard focus need no JS (handled in CSS). */
-(function(){
-  var cards=document.querySelectorAll('.tm-photo');
-  cards.forEach(function(c){
-    c.addEventListener('click',function(){
-      cards.forEach(function(o){if(o!==c){o.classList.remove('open');}});
-      c.classList.toggle('open');
-    });
-  });
 })();
 </script>
 <script>

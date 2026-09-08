@@ -48,6 +48,21 @@
   .press-item.has-thumb{flex-direction:column;gap:var(--s2)}
   .press-thumb{flex:none;width:100%;max-width:320px;order:-1}
 }
+/* featured press card: the Nature Careers feature pulled out above the "In the press" list */
+.press-featured{display:grid;gap:var(--s4);align-items:center;background:var(--white);
+  border-radius:var(--radius-card);box-shadow:var(--shadow);border-top:3px solid var(--yellow);
+  padding:var(--s4);margin:0 0 var(--s5)}
+.press-featured .press-thumb{display:block;border-radius:6px;overflow:hidden;
+  aspect-ratio:16/9;max-width:480px}
+.press-featured .press-thumb img{width:100%;height:100%;object-fit:cover;display:block;border-radius:6px}
+.press-featured .kicker{margin:0 0 var(--s1);font-size:13px;font-weight:700;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--brown)}
+.press-featured .eyebrow{margin:0 0 var(--s1)}
+.press-featured h3{margin:0 0 var(--s2);font-size:24px}
+.press-featured h3 a{color:var(--brown);text-decoration:none}
+.press-featured h3 a:hover{color:var(--green);text-decoration:underline}
+.press-featured p{margin:0;max-width:60ch}
+@media(min-width:700px){.press-featured{grid-template-columns:40% 1fr}}
 /* playlist links on the blue band */
 .playlist-links{list-style:none;padding:0;margin:0}
 .playlist-links li{display:flex;gap:var(--s3);align-items:flex-start;margin-bottom:var(--s3);max-width:68ch}
@@ -103,6 +118,18 @@
     <h2 class="brush-h mt0">Press coverage</h2>
     <p class="measure">Independent reporting on our work, each linking to the original.</p>
 
+    <div class="press-featured">
+      <a class="press-thumb" href="https://www.nature.com/articles/d41586-023-03612-3" target="_blank" rel="noopener"><img src="images/media-thumbs/nature-careers.jpg" width="480" height="270" alt="A scientist-turned-teacher working with students outdoors, from the Nature Careers feature" loading="lazy"></a>
+      <div class="press-body">
+        <p class="kicker">Featured</p>
+        <p class="eyebrow">Nature Careers &middot; November 2023</p>
+        <h3><a href="https://www.nature.com/articles/d41586-023-03612-3" target="_blank" rel="noopener">Why these PhD scientists swapped research for secondary-school teaching</a></h3>
+        <p>A Nature Careers feature on scientists who moved into school teaching profiled founder Pankaj Jain and S2S.</p>
+        <!-- Per the inventory: this is a journalism feature, not a peer-reviewed Nature research
+             paper. Do not describe it as a Nature publication. -->
+      </div>
+    </div>
+
     <h3>In the press</h3>
     <ul class="press-list">
       <li class="press-item has-thumb">
@@ -120,16 +147,6 @@
           <p>Coverage of the five-day public mathematics fair jointly organised by S2S, The Academy Trust and Vishwa Vidyapeeth, with support reported from the Karnataka State Council for Science and Technology.</p>
         </div>
         <a class="press-thumb" href="https://timesofindia.indiatimes.com/city/bengaluru/demystifying-maths-ganitha-mela-2023-a-week-long-mathematics-fair/articleshow/105972991.cms" target="_blank" rel="noopener"><img src="images/media-thumbs/toi-ganitha-mela.jpg" width="480" height="270" alt="Children playing a board game at Ganitha Mela, from the Times of India report" loading="lazy"></a>
-      </li>
-      <li class="press-item has-thumb">
-        <div class="press-body">
-          <p class="eyebrow">Nature Careers &middot; November 2023</p>
-          <h4><a href="https://www.nature.com/articles/d41586-023-03612-3" target="_blank" rel="noopener">Why these PhD scientists swapped research for secondary-school teaching</a></h4>
-          <p>A Nature Careers feature on scientists who moved into school teaching profiled founder Pankaj Jain and S2S.</p>
-          <!-- Per the inventory: this is a journalism feature, not a peer-reviewed Nature research
-               paper. Do not describe it as a Nature publication. -->
-        </div>
-        <a class="press-thumb" href="https://www.nature.com/articles/d41586-023-03612-3" target="_blank" rel="noopener"><img src="images/media-thumbs/nature-careers.jpg" width="480" height="270" alt="A scientist-turned-teacher working with students outdoors, from the Nature Careers feature" loading="lazy"></a>
       </li>
       <li class="press-item has-thumb">
         <div class="press-body">
@@ -402,9 +419,6 @@
           <li><a href="offerings/leadership.html#visioning">Visioning and goal setting</a></li>
           <li><a href="offerings/leadership.html#culture">Mistake-friendly enabling culture</a></li>
           <li><a href="offerings/leadership.html#impact">Impact tracking and review</a></li>
-          <li><a href="offerings/parent-engagement.html">Parent engagement</a></li>
-          <li><a href="offerings/teacher-recruitment.html">Teacher recruitment and onboarding</a></li>
-          <li><a href="offerings/admissions.html">Admissions process redesign</a></li>
         </ul>
       </div>
       <div class="fcol">
