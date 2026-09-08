@@ -196,12 +196,9 @@
   border-radius:var(--radius-card);box-shadow:var(--shadow);padding:var(--s4);max-width:820px;
   margin:var(--s5) auto 0}
 @media(min-width:700px){.ebook-block{grid-template-columns:200px 1fr}}
-.ebook-cover{width:200px;max-width:100%;aspect-ratio:3/4;background:var(--green);border-radius:6px;
-  color:var(--cream);display:flex;flex-direction:column;justify-content:center;gap:14px;
-  padding:20px 18px;margin:0 auto}
-.ebook-cover .ttl{font-family:var(--font-head);font-size:22px;line-height:1.25;display:block}
-.ebook-cover .rule{display:block;width:44%;height:4px;background:var(--yellow);border-radius:2px}
-.ebook-cover .pub{font-size:13px;letter-spacing:.08em;text-transform:uppercase;display:block}
+.ebook-cover{display:block;width:200px;max-width:100%;margin:0 auto}
+.ebook-cover img{width:100%;height:auto;display:block;border:1px solid var(--tint-spaces);
+  border-radius:4px;box-shadow:var(--shadow)}
 .ebook-copy h3{margin-top:0}
 /* logo wall with partner names */
 .logo-wall{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--s4) var(--s2);
@@ -377,17 +374,14 @@
     </div>
 
     <div class="ebook-block">
-      <div class="ebook-cover" aria-hidden="true">
-        <!-- Drawn cover follows the actual PDF cover's "Learning Math the ANUBHOOTI way" formula -->
-        <span class="ttl">Learning Math the ANUBHOOTI way</span>
-        <span class="rule"></span>
-        <span class="pub">Seed2Sapling Education</span>
-      </div>
+      <a class="ebook-cover" href="learning-division-through-inquiry.html">
+        <img src="images/ebook-division-cover.jpg" width="620" height="822" alt="Cover of the resource: Learning Division the Anubhooti way." loading="lazy">
+      </a>
       <div class="ebook-copy">
         <h3>Learning Division through Inquiry</h3>
         <p><strong>How can a simple exploration help children discover multiple methods of division?</strong></p>
-        <p>Download a resource with a real classroom story where students build their own strategies for division, an activity guide to recreate this exploration in your classroom, and competency-based assessment questions to extend their thinking.</p>
-        <p class="mb0"><a class="btn btn-primary" href="#">Download the resource</a></p><!-- [PLACEHOLDER] same form as section 12, hidden source=ebook -->
+        <p>A free 32-page resource for teachers: a real classroom&#39;s journey through division, where children build their own strategies before the algorithm ever appears, and the Anubhooti textbook pages that go with the story.</p>
+        <p class="mb0"><a class="btn btn-primary" href="learning-division-through-inquiry.html">Download the resource</a></p>
       </div>
     </div>
   </div>
@@ -628,7 +622,7 @@
           <li><a href="offerings.html">Everything we offer</a></li>
           <li><a href="offerings/learn2learn.html">Learn2Learn: comprehensive school partnership program</a></li>
           <li><a href="contact.html">Partner with us</a></li>
-          <li><a href="#">Learning Division through Inquiry - Teachers resource</a></li><!-- [PLACEHOLDER] ebook link -->
+          <li><a href="learning-division-through-inquiry.html">Learning Division through Inquiry - Teachers resource</a></li>
         </ul>
       </div>
       <div class="fcol">
