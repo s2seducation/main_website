@@ -47,10 +47,9 @@ SMTP_PORT = int(env("S2S_SMTP_PORT", "587"))
 SMTP_USER = env("S2S_SMTP_USER")            # the mailbox the app password belongs to
 SMTP_PASSWORD = env("S2S_SMTP_PASSWORD")    # the 16-character app password
 MAIL_FROM_NAME = env("S2S_MAIL_FROM_NAME", "Seed2Sapling website")
-MAIL_TO = [a.strip() for a in env("S2S_MAIL_TO", "janani@s2seducation.com").split(",") if a.strip()]
+MAIL_TO = [a.strip() for a in env("S2S_MAIL_TO", "pankaj@s2seducation.com,mrinal@s2seducation.com,gaurav@s2seducation.com").split(",") if a.strip()]
 MAIL_CC = [a.strip() for a in env(
-    "S2S_MAIL_CC",
-    "info@s2seducation.com,pankaj@s2seducation.com,mrinal@s2seducation.com,gaurav@s2seducation.com",
+    "S2S_MAIL_CC", "",
 ).split(",") if a.strip()]
 # 1 = log the email instead of sending it (for testing on a laptop)
 SMTP_DRY_RUN = env("S2S_SMTP_DRY_RUN", "0") == "1"

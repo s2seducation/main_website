@@ -7,8 +7,8 @@ serves the site with nginx.
 ```
 browser ──POST /api/enquiry──▶ nginx (443) ──▶ app.py on 127.0.0.1:8081
                                                 ├─ 1. saves a row in /var/lib/s2s-forms/db.sqlite3
-                                                └─ 2. emails janani@ (cc info@, pankaj@, mrinal@, gaurav@)
-                                                      through Gmail SMTP with an app password
+                                                └─ 2. emails pankaj@, mrinal@, gaurav@
+                                                      from manas@ through Gmail SMTP with an app password
 ```
 
 - Python 3 standard library only: nothing to `pip install`.
@@ -31,8 +31,8 @@ browser ──POST /api/enquiry──▶ nginx (443) ──▶ app.py on 127.0.0
 
 ## 1. Gmail app password
 
-1. Pick the mailbox that will send the emails, ideally a dedicated one such as
-   `website@s2seducation.com` rather than a person's own.
+1. The emails are sent from `manas@s2seducation.com`; the app password is created on
+   that account.
 2. That account needs **2-Step Verification** on.
 3. On Google Workspace, app passwords only appear if the admin allows them. If the
    page in step 4 says the setting is not available, ask whoever administers
